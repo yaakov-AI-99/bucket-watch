@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T19:30+00:00",
+ "updated": "2026-12-06T19:30+00:00",
  "searches_used": 10,
  "fee_pct": 0.1325,
  "items": [
@@ -10,51 +10,61 @@
    "store": "Regal Lynbrook",
    "sale": "2026-11-06",
    "retail": 99,
-   "listings": 46,
-   "low_ask": 170.39,
+   "listings": 43,
+   "low_ask": 175.66,
    "high_ask": 955.0,
-   "median_ask": 325.0,
+   "median_ask": 324.99,
    "units_sold": 65,
    "sold_avg": 349.95,
-   "watchers": 139,
+   "watchers": 128,
    "bids": 0,
    "ask_vs_sold_pct": -7,
    "est_sell": 349.95,
    "basis": "65 sold at an average of $350",
    "confidence": "high",
-   "profit": 199.3,
-   "score": 1004.7,
+   "profit": 200.21,
+   "score": 1004.5,
    "verdict": "buy",
    "top": [
     {
      "title": "Godzilla Minus Zero \u2013 Giant 3D Molded Godzilla Popcorn Bucket IN STOCK SHIPS NOW",
      "price": 349.94,
-     "ship": 34.78,
+     "ship": 20.16,
      "sold": 58,
      "watchers": 0,
      "bids": 0,
      "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/198696410747?_skw=godzilla+minus+zero+popcorn+bucket&itmmeta=01M93TZ5DMKCFTWXCSDVWX2S20&hash=item2e433a9e7b:g:0McAAeSwjQZqxn7~&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde9f8oQfPPhmYd%2F4KL0%2FLIOPFWGBdH1RfAESAIP74QudidhIf%2FsbHhHbV36cDB2Y2YFdiHNR%2BfFFMDITtAcktwiAM6LPVR508AaPU6dl459FPStooBQd1t%2FKyr2bf36YC%2Bur4EwshK76am2c39T6rQ1Hi4i%2FjosQnXvItVTGQdCvCUW1LkKmgLS3RW98G4PMgeSytsQMeG7bgkzLz7jQVd9ngGh4gkvOuLvZ5XwcfZ89UTcgSHZe7ucDJ28wnEppOBUaGmWMssVuISpNIYh2hGWx6jrspt7olSqhgGCj04mWVpinEUY%2FX2vYG%2Fgj5gTqTk4%3D%7Ctkp%3ABk9SR5TX_PrIaA"
+     "link": "https://www.ebay.com/itm/198696410747?_skw=godzilla+minus+zero+popcorn+bucket&itmmeta=01M96DBV7BB5ZTTFFMP9962Y71&hash=item2e433a9e7b:g:0McAAeSwjQZqxn7~&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde%2FJ0PFk0IVE0tkZ8UKJKvZbgk2wHs%2FihkMlVZlngbuuynTxig2%2B2g1uH6TuSG5DiIot1tyQXSOxuK2D4AfcJDKScr0zTUy%2Bc6IrX%2FO8xyWrfxkXj5nB3pFPy3H%2BHrQh%2B8mUpyobbXAuXh0dla5QUqjZBoSC%2FMTjQo0vPRuspQMePDCV5GPb7tRZ%2B2cf%2ByWMvCrqIk454bpUpHlAR1cNFToQ%2Fkso37bMmaVGkLtOPGi4IWF%2FSaM7XOfXznZaLaMwzoKqUDNq3EL60pIKRgO360sU%7Ctkp%3ABk9SR460r83JaA"
     },
     {
      "title": "Godzilla Minus Zero Giant 19.5\u201d Godzilla Popcorn Bucket",
      "price": 349.99,
-     "ship": 46.08,
+     "ship": 25.12,
      "sold": 7,
      "watchers": 0,
      "bids": 0,
      "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/407270691283?_skw=godzilla+minus+zero+popcorn+bucket&itmmeta=01M93TZ5DWTGM3A9NCBH5K6M2B&hash=item5ed33991d3:g:7v0AAeSwHmBqxQKc&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde%2FAfLc7b7KsULEFomjYJKHw3BOGV3ZWeq0DhIeGj0QM%2FPOhalMFEgVvb7BYoTdTIO3IkGRyAvMvZ5VCgZiEIT5DUjvoO1jGha6NfeAxDKIj1PjtwRyPPHFLJXJIv3MXZlxipMZFIn2Oh4QRVWKPZGo2J4amUYqUYf33RJRrjsI81C5EIaUIUpHr%2B9bKNbsZLtYPEb4mkea6ffgwmqrOtpjCLZSHKuNMl1ulCNgz%2BBGGzfBWK62HcohbTiJbATUcPyxIwg442BrYpFQtDDaauijE%7Ctkp%3ABk9SR5jX_PrIaA"
+     "link": "https://www.ebay.com/itm/407270691283?_skw=godzilla+minus+zero+popcorn+bucket&itmmeta=01M96DBV7NKPJA9T0MCACAM12T&hash=item5ed33991d3:g:7v0AAeSwHmBqxQKc&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde8zDvyc24L4jAen1vFj14NFsSFyUfZLfOF9JWptiMkdsedmC9wa77KI4dXekBuC7qorQmgyBysr52TX9SNDGIRYPEsVGTQzbnp%2BF%2FTpQpkL0aBi%2BrocNEwGp6tjUcUynshv5o9QMd68VDlD8ShNIB7KCwAzzzLOv8IsfOYPP8cZnKB1E6puUPajsGH658Z9hpvFL%2B0sE%2BZBnNcjrzEyH70NrLRVSsSLAaWLUlU4Ica5JZtkRHoK5XB%2FPDyPU3cawEI6jCu3z0hv0AntqyB3Y%2FbTEycDNWy8TJA0udrNYeTbLFeHcVoOMEchtkXZ9glsrM0%3D%7Ctkp%3ABk9SR5S0r83JaA"
     },
     {
      "title": "Godzilla Minus Zero Giant 19.5\u201d Godzilla Popcorn Bucket AMC Regal Cinemark",
      "price": 349.99,
-     "ship": 46.08,
+     "ship": 25.12,
      "sold": 0,
-     "watchers": 48,
+     "watchers": 47,
      "bids": 0,
      "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/407270035890?_skw=godzilla+minus+zero+popcorn+bucket&itmmeta=01M93TZ5DV68SYYPH9KFAZX461&hash=item5ed32f91b2:g:9j4AAeSwPGRqxM4P&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2BFkFY1CkG4nWwSdxx9G3fmk2DzWoo592L%2B9vrZNZ1ioxBYHoL5b49MH9%2Fs3yjYZ%2BKFYEUolAKfMyOggcsDUrKw87c6OV9rHM51eujpRs9EkoQfwJiIgPbC%2FHqh1YYXJCgklKnfIjc6bY6cTHWtkYqJ3gmM%2BUcu5cAcMpV36zMDPkMH%2F2QEVK4pC1EVe6xiD%2B16%2B3qTigPV1%2BxBD81UILBf%2BoYVTG8H%2B6Isx5nx3w2b8E1ta%2FwknikXTXCwpq4%2FJoEKJsHniq6FZi%2FJUPB8CA9zjSGU1U23mP88VNl3Kh9pXWsxIIv8N%2Fjrdzg0G7wQmbg%3D%7Ctkp%3ABk9SR5jX_PrIaA"
+     "link": "https://www.ebay.com/itm/407270035890?_skw=godzilla+minus+zero+popcorn+bucket&itmmeta=01M96DBV7RT4GXE4067Z0TD65X&hash=item5ed32f91b2:g:9j4AAeSwPGRqxM4P&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde87aukZ%2Bt9tS9tl07TQaXhUb%2F2Jg6n899f8yUrk0VnOevhlTo1wdCa%2ByrfdnedDDOUSIz0bV5gO4ERNRK8hRS2%2B86ArgDbJcOD4iZHMtLllNEkXL2h1ZJ7ljkyIUolGJeIojKWggM5PcF6mPGO%2B%2BT1VYXfO8V8NC7hP7yr1H%2FRR%2F3lPNkeqSlFnleg60EDXKEdLhc%2FcrAr02h0%2BElMGsGeE%2FlceN5U3546GKA44D0cwTV6OCio7uLNIKibgSMytk3oOqeW9QV6lVOp43oSNMrMm%7Ctkp%3ABk9SR5S0r83JaA"
+    },
+    {
+     "title": "Godzilla Minus Zero \u2013 Giant 3D Molded Godzilla Popcorn Bucket in Hand Fast Ship!",
+     "price": 299.99,
+     "ship": 49.99,
+     "sold": 0,
+     "watchers": 14,
+     "bids": 0,
+     "format": "buy_it_now",
+     "link": "https://www.ebay.com/itm/327481324758?_skw=godzilla+minus+zero+popcorn+bucket&itmmeta=01M96DBV7AAJA1MJCC69SMQN7B&hash=item4c3f6874d6:g:af4AAeSwFD1rCmTM&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2BuUbSZ6mtUC%2Fzotn3yq7RNjCcC0AdiENmMuhx5KKBEXgrkriovClDOoQostkU4mnZx56wv6n40eJIKkoAv%2BlMfnZArjd49zPmgfStbsYp9ru9zimKknrvYxMWVIv0gWwGOhWHUC9oCTINGbKBV2S5MGfVIAd0GAvA%2BsRz0d09NqbHQtfIZq2crm0%2BFWzG2sAElx9e0eZ144MU7U2l7MuVoPlVtr7%2FtrGrOQN4xyNlWtF3K0sHeze0o%2BGyCO1t8ihFjfLluYGmjyU3ZWPmngvWvPdZ2lNkkX4T2Z5%2FLwB4XnyfHgEPWemB1GXs6m%2Fa%2BkL4%3D%7Ctkp%3ABk9SR4y0r83JaA"
     },
     {
      "title": "Godzilla Minus Zero Giant 19.5\" Godzilla Popcorn Bucket NEW/SHIPS NOW",
@@ -64,17 +74,7 @@
      "watchers": 14,
      "bids": 0,
      "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/206728184030?_skw=godzilla+minus+zero+popcorn+bucket&itmmeta=01M93TZ5DKSXFC43F9ATMW4H3S&hash=item3021f5c0de:g:Cf8AAeSwxydrB-Qd&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2B47JtQepr5rofPsmblVXvvxnWaR%2BfEdKlUirCf0sQwKT54WgmdcsYJij48ViDaVmcAeQ5RHedJMXa0EhxT%2BlqXo2O6R%2FvxJCAHTvT7x38VrZrW5ZWLHIqgOvwLSXF2rhszDQg78yRHmTHkMdBOYqL5nCxqMeyNmXvApMPNxZ%2FIdlqipE1tO9pEzKC0mIxi%2FhL4gQCL8gY2CKN%2FqkBJDhKTALek6jObnxFBcVlRZEwcFQOhShs7ylLbOuVvgPfKJz16MwZ9WZAAblgqw5eM8QL--KJllpua1xF37brKnOZ4obF2fa065GXbUbhn6JJ1DqA%3D%7Ctkp%3ABFBMlNf8-sho"
-    },
-    {
-     "title": "Ready to Ship Godzilla Minus Zero \u2013 Giant Godzilla Movie Popcorn Bucket Cinemas",
-     "price": 267.79,
-     "ship": 64.05,
-     "sold": 0,
-     "watchers": 14,
-     "bids": 0,
-     "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/840106029719?_skw=godzilla+minus+zero+popcorn+bucket&itmmeta=01M93TZ5DX4PZ9GM87N1R829GY&hash=itemc39a38b297:g:FA8AAeSwGNBq7~kv&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde9E53OuT6vTe63XcYPFrqovIFFtr46JhO2ThL0Q3disLstLIBqiSajV2owojmgpESQO78VjQQgxqWZocl53OP5vE4iYpy5KB%2Fof%2Fl4rrzbjzAlkTBAyGmiJKM7MYt9CgxfrMYS3KoxDOD%2FSiOK%2F4wCTk7eja1ove6adZArGqvv9OeemNk88W1uj5KHbqmKayPQJ0hiQq7rpbFwmk8KuhNUaOdzVgcrRXoSx5%2FZb3PS9NWCmqXHIMKcHN8fUMEwfJ4OIxu0bZjHhfou%2BpOq8%2BTH0%7Ctkp%3ABk9SR5jX_PrIaA"
+     "link": "https://www.ebay.com/itm/206728184030?_skw=godzilla+minus+zero+popcorn+bucket&itmmeta=01M96DBV7D9H028PG96QJMN94W&hash=item3021f5c0de:g:Cf8AAeSwxydrB-Qd&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2B47JtQepr5rofPsmblVXvvxnWaR%2BfEdKlUirCf0sQwKT54WgmdcsYJij48ViDaVmcAeQ5RHedJMXa0EhxT%2BlqXo2O6R%2FvxJCAHTvT7x38VrZrW5ZWLHIqgOvwLSXF2rhsuwCtTOyD92W6vrONnUAGhFuu2WbmQ%2FBDoWbMq5QsI%2B7zKUBRzfDGzsnnGAweH%2FYBJ59Q2NNDiiDT7pkDAUdj9yVRHMPxaupAvdMzgAd4XZL0TwKN9NpqAQ59QIofoNNtaxsHootC8XUH4Mr1mAc0ALiuzWU3nTFwS%2BRDTuTve6jVPfGonzLAoe6noceZaJlc%3D%7Ctkp%3ABFBMjrSvzclo"
     }
    ],
    "ebay": "https://www.ebay.com/sch/i.html?_nkw=godzilla+minus+zero+popcorn+bucket&LH_Sold=1&LH_Complete=1"
@@ -86,32 +86,22 @@
    "store": "Regal Lynbrook",
    "sale": "2026-11-18",
    "retail": 30,
-   "listings": 68,
+   "listings": 67,
    "low_ask": 25.0,
    "high_ask": 185.0,
-   "median_ask": 73.94,
-   "units_sold": 52,
-   "sold_avg": 81.49,
-   "watchers": 195,
+   "median_ask": 72.95,
+   "units_sold": 26,
+   "sold_avg": 83.06,
+   "watchers": 231,
    "bids": 0,
-   "ask_vs_sold_pct": -9,
-   "est_sell": 81.49,
-   "basis": "52 sold at an average of $81",
+   "ask_vs_sold_pct": -12,
+   "est_sell": 83.06,
+   "basis": "26 sold at an average of $83",
    "confidence": "high",
-   "profit": 38.93,
-   "score": 195.5,
+   "profit": 40.07,
+   "score": 192.1,
    "verdict": "buy",
    "top": [
-    {
-     "title": "Exclusive The Hunger Games Sunrise on the Reaping Regal Popcorn Bucket Book Tin",
-     "price": 95.0,
-     "ship": 9.85,
-     "sold": 19,
-     "watchers": 0,
-     "bids": 0,
-     "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/366849798834?_skw=hunger+games+sunrise+reaping+popcorn&itmmeta=01M93TZ3P7FBSP9Z5KT1K12XK1&hash=item5569f3b2b2:g:CqIAAeSwo~Fq~nNI&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde%2BYg03nopM9QgJRP4W3mKNCw6t%2FYai20iCM0kKtXCfzmFs2EMWRw5Y2JbUNwsp6xttUF93jjuobsRGFRW1oa4U3wbgMF1kVPZGAdK0LkNFh8HPDApLm%2FZCc5pVZFcjzGPFB6k1LjXlR3tshZO6ZyVtrH%2F9LD1nftFEx7oxPwndM2G3MdD6wW8RwZuuw09yTopTHa2k2QdGjtJXCMGao%2FQgClDJfZRGgRmOC8k6RzZkUzsTNjSIl9nRbaYryMmk5w2wdXUieRQDKd%2Bf1XjjJn4uE%7Ctkp%3ABk9SR7i7_PrIaA"
-    },
     {
      "title": "Hunger Games Sunrise On The Reaping 2026 Metal Popcorn Bucket - SHIPS NOW!",
      "price": 38.99,
@@ -120,7 +110,7 @@
      "watchers": 0,
      "bids": 0,
      "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/920134964475?_skw=hunger+games+sunrise+reaping+popcorn&itmmeta=01M93TZ3P7NGW07QSKS55XG5FZ&hash=itemd63c5154fb:g:7WQAAeSwSs1q9b6N&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2Bsud12AoJGHWQ3wV%2FD8vj%2FN1o%2B%2BlO3wQ0JyuYc5%2Fn5MsZpo9vQ2zovehknwy%2FbB20hOSMv5Go16GOn5zXYcJ51k8lswyESULt1DvNtCtG2cmV0TkMHBsNkPXiXTXmsQM70Pgua%2FNpoO5jbtRk%2F%2B%2Bkl9Ykp8hbn5gT52EYp9kCHsP7C2ozxEi5j%2FUoGNdEJ5NhEtd9z18yHH2npK8Y5%2BxluVxpZp17iqiEbVwFyXwSFFV069Xkb5cRTcOZaxd4jL7GFjD8ECcu3DOTXX%2Fuzrg3LWuVS9Et%2Ftl8ICNQETlnqLhLCVoJV5ND1b1FwASquJHQ%3D%7Ctkp%3ABFBMuLv8-sho"
+     "link": "https://www.ebay.com/itm/920134964475?_skw=hunger+games+sunrise+reaping+popcorn&itmmeta=01M96DBSSH3Y3HDK2CAWYS0KNW&hash=itemd63c5154fb:g:7WQAAeSwSs1q9b6N&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2Bsud12AoJGHWQ3wV%2FD8vj%2FN1o%2B%2BlO3wQ0JyuYc5%2Fn5MsZpo9vQ2zovehknwy%2FbB20hOSMv5Go16GOn5zXYcJ51k8lswyESULt1DvNtCtG2cmV0TkMHBsNkPXiXTXmsQM4zWmrgOXdCdT3rf%2FVdv0QybZyHV4lJbc0kVGfHwPhiRkn5Ihdy4SPYPUh%2BTUCqfLNw5zybYw%2Fn0h8ieZo9oo40S9QnC8w%2BWfu6sabSzOTB1iGqHw0LXxSU6c0icIaBm7hVuZxKjCL7xRiKqwBY1tW2ttdLkaLZtWz6M%2FlTdrNpojWiMy9c5lugFGoYFglj41Y%3D%7Ctkp%3ABFBMkp2vzclo"
     },
     {
      "title": "The Hunger Games Sunrise On The Reaping Regal Popcorn Bucket Book Tin",
@@ -130,17 +120,7 @@
      "watchers": 0,
      "bids": 0,
      "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/407368668370?_skw=hunger+games+sunrise+reaping+popcorn&itmmeta=01M93TZ3PAWKYCK79H4RN6C1W9&hash=item5ed91094d2:g:6VMAAeSwgI9q-96-&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde9CONGwkDe2TBB%2BcRdEmqo3bIqgX8SSNUkGWnIEe%2Bqh8V9%2F0ujJKnh2xM6M7tRn2f8oE1AgkVjjyLm5BQLxV--UrdeT2rfxVYw9GsJ1a55RmlVds8rQ3LWBkfxVWP6SuJB0k4C3fl0oazdJaqzydEy2OP2b%2FbvCc7AOgmEWsv6Mq2Nu9aXUXgz%2BlrYOCBVmWZI4NTurQ93UBNRVCUp63tniMQrCzlDludMCw7Nmh6Edr0tfKlHI7rZv7yi%2F6%2FffoVqdAW%2BfH3d7u%2Fbgvv1rJseX%7Ctkp%3ABk9SR7q7_PrIaA"
-    },
-    {
-     "title": "Hunger Games Sunrise On The Reaping 2026 Metal Popcorn Bucket - SHIPS NOW!",
-     "price": 38.99,
-     "ship": 0,
-     "sold": 7,
-     "watchers": 0,
-     "bids": 0,
-     "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/287705198764?_skw=hunger+games+sunrise+reaping+popcorn&itmmeta=01M93TZ3P7W8HBK6T2WM630NJR&hash=item42fc90f0ac:g:tbEAAeSwUxFq65Az&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2FNqzFIUs4nOtOr2m3GUP%2Bw2wlNkIDgNHuBOseuszbPqo96SjEdlx1HZdCgL8ar2pPa3jH5%2BE5kCciyojbjuvaNMUu3wenx8x5EJWXlayR9NfaDomkzg3aGqX6r%2BhDWsqVFUIh6FuX7sZvLhUc%2BTkPVJ3vRx5gvglPuQB3W%2Fd3xNwBIzvKDUN2RVlEoGGQAYxQQOEdeBOm3VBFKT3C4fjsCEO77tDt5InF9YKwbiUHvhJ9chz60rEZqM0G4xDJRmqRJZgSSIS42eRaqAlwL5dn%2BVQO%2F204CQX3X0UvJaTX6WQZAxUtFgW13kFur0oPv9tw%3D%7Ctkp%3ABFBMuLv8-sho"
+     "link": "https://www.ebay.com/itm/407368668370?_skw=hunger+games+sunrise+reaping+popcorn&itmmeta=01M96DBSSPTADPJHYNWB7JRTHZ&hash=item5ed91094d2:g:6VMAAeSwgI9q-96-&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde9CONGwkDe2TBB%2BcRdEmqo3bIqgX8SSNUkGWnIEe%2Bqh8e4l49GlRXZcsq9QGM5NX%2F3KvA5eRRzOp44Zzl580SHsphipjw0AzKntgPQyv%2BoRuyGQEhUqxKgL9D61z3BKS9wtXptxGqS97iVWTqoOami%2FuPRQig1oYBwnPd%2B4uq9ZTWPG%2B7pcM8CEmPTUUZYcMgim7wlgWfo36GUWzyTZj0%2FzEU6I5W4jRq01V0UJpdoyCstMGl6m27kF%2FxwNnSd65jtRfKRdpj3TAIon8yGqFPhG%7Ctkp%3ABk9SR5Sdr83JaA"
     },
     {
      "title": "The Hunger Games Sunrise On The Reaping Regal Popcorn Bucket & Cup Combo IN HAND",
@@ -150,7 +130,27 @@
      "watchers": 0,
      "bids": 0,
      "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/407325191901?_skw=hunger+games+sunrise+reaping+popcorn&itmmeta=01M93TZ3PANHZMY29X8EBWZ44P&hash=item5ed6792edd:g:tyEAAeSw0nBq4xgD&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2Fto%2FF%2F5Rmgy4XGK2QGuDAFmVYoGVhWNEycYk8R%2FBHgHoZ52%2BGEIQpohxtLUtCDmnOrPWSh7PAZnO%2BUkB8pPVSnJM7U5TZ6m9nlkgoPjpIx1V8Ns1iK9pFWqJIY5aaEGEofqoDL6EFwYR2jDMIgJhl7KnN2hjtKuB2%2BARVLNbHFfhZ%2FpUVLrtHqJJIO3eXWD%2BykpIjUDODvYeAJ63j1LxxiZQAjp8M3PXI%2FGrwhfNsqek8qvmgFGSQg3ngNb1RytTLQrOeNdxa%2Fd8lHkTlhBorF3lUZxwL6S1u3Cho9Mrx5%2Bq3eJ3jbmSIE12tgZT%2Bnbic%3D%7Ctkp%3ABk9SR7q7_PrIaA"
+     "link": "https://www.ebay.com/itm/407325191901?_skw=hunger+games+sunrise+reaping+popcorn&itmmeta=01M96DBSSKMEKNRRSCXXB5VPY6&hash=item5ed6792edd:g:tyEAAeSw0nBq4xgD&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde9J6ZNy1Scdqq2lfpwoJmt4b6XXkKbUOdVLKkjXo5W39AcsXlO4Fdvh07gmBcDDqNnXyvH%2FNAjH86hE4KwsWcuQdElvwVcwRVbFuGzkOZKN97zK1nWCxLjpmT17BWrtPosoj9TPzqNdomN%2B22AOdmzRT0O7uaaH68RknsSfZGTDhjrcs1q0fN2LqW2GM1EXqsSpLh4SSjl0Pw0KlOtLFl4TeA9AuIYhZ87s%2FHLgxl%2FvR5ijB73mopVLWRx1rZJq%2BOs%2FP7lz7u0m5bQJCxTEsS9S%7Ctkp%3ABk9SR5Kdr83JaA"
+    },
+    {
+     "title": "Exclusive The Hunger Games Sunrise on the Reaping Regal Popcorn Bucket Book Tin",
+     "price": 138.99,
+     "ship": 0,
+     "sold": 0,
+     "watchers": 40,
+     "bids": 0,
+     "format": "buy_it_now",
+     "link": "https://www.ebay.com/itm/237199742012?_skw=hunger+games+sunrise+reaping+popcorn&itmmeta=01M96DBSSHCEWXYZTBYHH7TAY6&hash=item373a34d43c:g:qTYAAeSw-fZrA07L&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2FaH%2F2wbk%2BdAjdQ%2BBGYtlrm8lDxPLJ4R49OcFzsAyKDIUY1qF6mSZi7KsMFo29eMp9aYc0UV8seQxAKer5CgZCk%2FG3Cx5lp2hPY09n8%2FOhtasdebtLejveRL5qMenQCGRtOUSxNm8dQef9Pu3jOksU7cdcHvYQ2t34nynyjip%2BN8NT8sVJtUZsDFZCMVSqeNT%2Bv%2FVtb4Xq%2FYmUfiZFiHVZ0nR3cbwhG3McvMGXJJT99kY4gWNkpmOZzqrplxAFMWbJ94aDuBFMACm7ZbfMmjD41RsPu%2Fm0YSKJe%2BFrucmSilAlIi5qAC4S1trXot6PGkxg%3D%7Ctkp%3ABFBMkp2vzclo"
+    },
+    {
+     "title": "Hunger Games Sunrise On The Reaping 2026 Metal Popcorn Bucket - SHIPS NOW!",
+     "price": 38.99,
+     "ship": 0,
+     "sold": 0,
+     "watchers": 22,
+     "bids": 0,
+     "format": "buy_it_now",
+     "link": "https://www.ebay.com/itm/287705198764?_skw=hunger+games+sunrise+reaping+popcorn&itmmeta=01M96DBSSJMGMYSNJ0DE68JJBC&hash=item42fc90f0ac:g:tbEAAeSwUxFq65Az&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde9HhT55S9UDHpaBvRdDe4fPaAaVjNqJB0iQ8DHzvfMQLGDb%2FhGgqYkp3fPQ4EorkBpZRNqJ%2F6Bt1XtvH8OR9Slt4Dl3u9uIjDIz9JByQRbbYOyQ0Lnw7PXTwyGopn8X25zBHomNcNf0XiTgzWJMwoerbe93wsCJQE2Kz5fBYO7eYzBqz6aSNvSfaNpQdFGX9NVz9niGxiawq0ISAZghPlniKu%2FPN2%2BIvDd9G2o%2BlPSodCLIMMFQYQOkqaRpaRnzBkwmlLPjsb84K4Dj1mgws6LrLQH9W4nrm8a0m48ygP%2BzSkYk4T%2B4qtL0QRz64UmHyAk%3D%7Ctkp%3ABk9SR5Kdr83JaA"
     }
    ],
    "ebay": "https://www.ebay.com/sch/i.html?_nkw=hunger+games+sunrise+reaping+popcorn&LH_Sold=1&LH_Complete=1"
@@ -162,31 +162,31 @@
    "store": "Regal Lynbrook",
    "sale": "2026-12-17",
    "retail": 60,
-   "listings": 32,
+   "listings": 34,
    "low_ask": 69.0,
    "high_ask": 249.99,
-   "median_ask": 122.5,
-   "units_sold": 20,
+   "median_ask": 118.99,
+   "units_sold": 21,
    "sold_avg": 120.0,
-   "watchers": 57,
+   "watchers": 58,
    "bids": 0,
-   "ask_vs_sold_pct": 2,
+   "ask_vs_sold_pct": -1,
    "est_sell": 120.0,
-   "basis": "20 sold at an average of $120",
+   "basis": "21 sold at an average of $120",
    "confidence": "high",
-   "profit": 41.93,
-   "score": 166.8,
+   "profit": 41.59,
+   "score": 167.0,
    "verdict": "buy",
    "top": [
     {
      "title": "Avengers Doomsday Light Up Doctor Doom Bust Popcorn Bucket Presale 12/18 Regal",
      "price": 120.0,
-     "ship": 13.71,
-     "sold": 20,
+     "ship": 16.93,
+     "sold": 21,
      "watchers": 0,
      "bids": 0,
      "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/206703574264?_skw=doctor+doom+statue+popcorn+bucket&itmmeta=01M93TZ21VEV665R3WSW9MAZFZ&hash=item30207e3cf8:g:PqQAAeSwiTdq-fnE&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2F0eKDMI8Yftu3FkuTVAbyf%2B3VInpqE0axjrz4O6mGKVxUbHt8%2BmNkenXgORZtIqrxqjZx6lFLU%2BqzBJ7ftTpxhRRKEqASQNdov2pw1%2F937uj9GRkCsE4gqbC9V7qFAt5JA3oIdlk%2BVYuCfPyhtZOsHSASX975GVs2WVqtI4LGLvOerc5r0jptRX6bhsMqEFYZl0s7KCuSQOE9X8s1tPgypT9xY%2Bi9TtsEU3fJ3gno6k2bgeDDqYZB1TEV9K47nSpPh90mXM9ZcmhL3g40%2Fdnc0rUIpJed9FhOCOpGvWEyoR98f3RS11uJL2P%2FaZlbsS6A%3D%7Ctkp%3ABFBMpqH8-sho"
+     "link": "https://www.ebay.com/itm/206703574264?_skw=doctor+doom+statue+popcorn+bucket&itmmeta=01M96DBQZ4R6ZT5C17EZMZ65XB&hash=item30207e3cf8:g:PqQAAeSwiTdq-fnE&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde8YI7uwTkzCVJx9B%2BgFEY2tRFu5rWemzfL95zAO5i%2BtLPVrybGJ5ElCV78kA4OSkcWoSgA3vWSEn%2FDSLUX4MCfxwoN4STn6%2FywwO2rrLT%2BOEbZy4o%2Ftp7pTa6JoMwjGQB4%2BlvAaonCtvcoa0oB%2BSzMctHrnIxTKLL2OhLBvI2X9rTUurr44lSc7JMv6gh7XsqRvWsGJ2W%2FKzVq60Rm3xDjaBE8j%2BVwwVk9q%2F76pKRVqGBk5fEACw%2BJxZINMTzRKAb9PuI2Pyw4icwN4aFTMHA1W%7Ctkp%3ABk9SR4aAr83JaA"
     },
     {
      "title": "Avengers: Doomsday - Doctor Doom Helmet / Bust Popcorn Bucket pre order 16Dec",
@@ -196,17 +196,27 @@
      "watchers": 19,
      "bids": 0,
      "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/336878219713?_skw=doctor+doom+statue+popcorn+bucket&itmmeta=01M93TZ220MPY843QMJP0FGZDT&hash=item4e6f81b1c1:g:2mQAAeSwLDBq6omN&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde8nHYeKt8ucy6Fnb3f9xC1lvDCTO%2Bb21AVxR5urprGsOZFtxJBHGLH0qwTBs7o2vSYfgiu96Q1CJ7MDXqztds%2FFqYRCZlMiuYYdUBnLJX0MK8ais1aQKwj%2B%2Fp1TIjGTCgBBY5ADw7LvxJPCD7Ee9LxAZhvr%2BbdctDpbmqhatSw54%2FLN9G9N2uh0cJho3WCOO7jp4Y1rJmPSgTHnUrHxWqlht8BwoMxt4Eh1Qam7mf%2BY4tLdLp1DeLHejOQb50tjqRuyXdip%2FG9YCTP%2FiiwVsYuMm%2BbI%2BdXOaSYJ5ZY6%2BPyox7C1a%2BFdCaFoaPGfQDCZ3gM%3D%7Ctkp%3ABk9SR6ih_PrIaA"
+     "link": "https://www.ebay.com/itm/336878219713?_skw=doctor+doom+statue+popcorn+bucket&itmmeta=01M96DBQZHZMXJ2SXNGSETSZQ7&hash=item4e6f81b1c1:g:2mQAAeSwLDBq6omN&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde8MeE%2BZwnd4i%2F2YcFmnFYrqhJ9DNzHdlEA1h5DgM2PwHPWqtLadF8uFNaSJ0UetqQfuPBRngu0rzh9KKCrWbkJnhz5BXAi%2FqIsg9aPWyL9z%2B%2BxGW0JhJqh7VrI%2BGJJMpeJGlG3VkXr79RNqZ%2Fhk9iTBfwqV%2F8nzFy3EFlcMrcr70jhNthBWwV0x%2Bi1csR%2FpfvHiDs%2FfPHPgHj%2By5R2mXKmemJz3aq73G3sJ4UYUh6vvnLuTbfc0GILzpS2Y7R%2FMifemV1RqXNxNV9CxHJNdUK1T%7Ctkp%3ABk9SR5CAr83JaA"
     },
     {
      "title": "Avengers Doomsday Doctor Doom Statue Popcorn Bucket Presale 12/18",
      "price": 115.0,
-     "ship": 13.71,
+     "ship": 16.93,
      "sold": 0,
-     "watchers": 14,
+     "watchers": 16,
      "bids": 0,
      "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/800970401276?_skw=doctor+doom+statue+popcorn+bucket&itmmeta=01M93TZ21VTAVHXHR76YSAM8AX&hash=itemba7d8e65fc:g:IH0AAeSwhh9rCIMN&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde9OMfCX2peUJSTsxkv%2BRT9fm3%2BaCprEQThDw6jaYTKkH6cC3wx%2FYiA7WjdovviUfnLXDj7jYfhAgvtGiXxdhML6WSGiMKaXHyb2jUmHAZv9qrAXXMkxpb%2F5KME1u0Q5GL2z3CnnBMd%2F7jBll1yLcGPYOXpEr0BV45gijI34NEclLikHsZ8o9xmez7fCDle0S7oRypGSPYHhtuYNUVCC5lqPmGmqwMrjGf9Z5viVRKcQhkFgPTZyADsr8aWASuFPgcEPDzJdMx46DS2jxBG2X66v5ZXMS1FQ2AInVMcjbHv7w8pk7KDAqadi4u%2FMDlbUIdc%3D%7Ctkp%3ABFBMpqH8-sho"
+     "link": "https://www.ebay.com/itm/800970401276?_skw=doctor+doom+statue+popcorn+bucket&itmmeta=01M96DBQZ2A10K3BRZ8QT8SPCM&hash=itemba7d8e65fc:g:IH0AAeSwhh9rCIMN&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde%2B0nq5RI5OGyUjt20Tt9d98JSLZRka7deYVKCv4z8qNhiK0XE7pMBCCScigpr4ZrO4TBih0bFm1NhQ6jhrghMNxxlGXRcF9fy8%2Fqt24MIX%2BXrp1rZlyS3NLdbr5N3XBqxQr31VEqs%2BSl4GpQwMCoWbKZxV7mWs%2FNOgBpQybY8rHq9iw%2FnBd8jQ2jg4mX86Stduq4LDD5VUwXKOVnOW19UN0aRSq4v2zpw%2B7QIwMvAHLAJ1rzR9rv1hsx%2BxpcReRoadKaa5UdvzEqnnjttpGQiGk%7Ctkp%3ABk9SR4KAr83JaA"
+    },
+    {
+     "title": "Avengers Doomsday Light Up Doctor Doom Bust Popcorn Bucket Presale 12/18 NEW",
+     "price": 110.0,
+     "ship": 16.93,
+     "sold": 0,
+     "watchers": 11,
+     "bids": 0,
+     "format": "accepts_offers",
+     "link": "https://www.ebay.com/itm/206743492811?_skw=doctor+doom+statue+popcorn+bucket&itmmeta=01M96DBQZ5KX22427C284CFE7V&hash=item3022df58cb:g:NGMAAeSwSj9q-fgY&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde%2F4QK%2BVXe9cxlnwYsZtGyBIHth8qhDkJHnNabBMYh%2BUV%2BIc0hdphSkEYvUjiE%2BJG8xq4nX947Qn2lZvw4Q%2BAWlc%2BpQe2GM8CvzMUzH0LlxULwdIbjE7%2BcWz2Ltjac37PghhhVnVWe0m5WqBn%2FLML32eD1d0QcB2h%2FrwuFJRTm06%2B%2FMySiMc34AdhsegG%2BriZcWbzln7JQkg4TS%2FxNe4Gyu4vbHlgnxZOu23K3FK5x8zljH9MMD9v%2BrR%2BpwEKSY862NhBS6oCEsYQELNiAv5tPYl%7Ctkp%3ABk9SR4aAr83JaA"
     },
     {
      "title": "Avengers Doomsday Doctor Doom Statue Popcorn Bucket Presale 12/14",
@@ -216,17 +226,7 @@
      "watchers": 10,
      "bids": 0,
      "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/407324972813?_skw=doctor+doom+statue+popcorn+bucket&itmmeta=01M93TZ2227F7K9MFJMBEWBVD8&hash=item5ed675d70d:g:9e8AAeSwm6lq43ao&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde8XK6iq370gNCXr%2BpffouO%2BRDHXLR9GbJoJBP9mSVPQSPpLTTH86vW1trRgrFBl8CK4IgR%2FAEShKYVNFHQ1eJZr4hnArSsmV31pdc2n%2BPR3y2oCSFjhp2ouMOg7MAXSJ%2FhouFHbDNIHcNqiY%2BCVABfQiwSVIsWItxfgxRYOuNt4L0F2s1YZyJ9avXlTO9%2FJJqGZONZq3be84sUrgEqSlN%2BGnuGbnlqvSUI9LcqtFuzrujzSO85jdtBcXemVLxjsjwXMxCfv%2BVXOF2FS%2Fma8e1EdJTGAGNqpZG884wGVnSUZLRjhDFJEmUZ25EVyDtcpSFA%3D%7Ctkp%3ABk9SR6qh_PrIaA"
-    },
-    {
-     "title": "Avengers Doomsday Light Up Doctor Doom Bust Popcorn Bucket Presale 12/18 NEW",
-     "price": 110.0,
-     "ship": 13.71,
-     "sold": 0,
-     "watchers": 9,
-     "bids": 0,
-     "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/206743492811?_skw=doctor+doom+statue+popcorn+bucket&itmmeta=01M93TZ21YGNAE0CFZQTS4CETB&hash=item3022df58cb:g:NGMAAeSwSj9q-fgY&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde84Y0oSxfNtt836AU1P1i0khAGCI2vC8KZeFQKq%2BO37VVPxjPRMl4BFNKTVMk8bchGTXDf0lOd7QUAouzb0%2BTpCLM0vTKJOoy1Fq6nzNS1vF9zzVUVTeDJ%2BrngILlm7%2BJDGVSiB64Mq0vaPXIkFh%2FdsnFnFae7A%2FqIlhr3b%2FxCJp0qIS%2BZZJwuGl%2B1%2FeOrRUsA%2FeOQSc1jBVRSxiD%2BFE7fML5l6WfBGGWg2R%2BXfZG1Hdeiu0bZWj0gBy7%2F8cgkjuNbZDy6fR42IGJ7RHa5MdpLIlqeTzPXkXuGuXLSRbHm1zN8OvXiRyEkHz65NjGDxyG4%3D%7Ctkp%3ABk9SR6ih_PrIaA"
+     "link": "https://www.ebay.com/itm/407324972813?_skw=doctor+doom+statue+popcorn+bucket&itmmeta=01M96DBQZ6CG6DHCDF56751AHN&hash=item5ed675d70d:g:9e8AAeSwm6lq43ao&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde%2BqlCiEaOtE%2F0FCUULOjaX9FAbPOMM8Gh7dQtCpVmsa3JNyCzE%2B3oDpuKWmUQJmIZjH0TS%2FeqWi5aYBGflbmRn8IJJ9tKWpxixDQk9NqusYc1hpHGSBB0mJpHgzzFPujXsQ6omdltyc4eHx6wSuhSjTlB%2FuVaFUTbAGF9QQzWwlsfEP2RCwv3%2BDCIUXfnx1fdSmSHlwgUChcWt%2BhXNWzn%2FnpaWPKb%2FHgaIZ%2Fhs17oQ%2F1f%2BY2mArfL2Y90NH%2BuiByvqEoZ1LR6Itg060lof55lZq%7Ctkp%3ABk9SR4aAr83JaA"
     }
    ],
    "ebay": "https://www.ebay.com/sch/i.html?_nkw=doctor+doom+statue+popcorn+bucket&LH_Sold=1&LH_Complete=1"
@@ -238,20 +238,20 @@
    "store": "Regal Lynbrook",
    "sale": "2026-12-17",
    "retail": 40,
-   "listings": 12,
+   "listings": 11,
    "low_ask": 65.0,
    "high_ask": 142.87,
    "median_ask": 110.0,
    "units_sold": 0,
    "sold_avg": null,
-   "watchers": 113,
+   "watchers": 125,
    "bids": 0,
    "ask_vs_sold_pct": null,
    "est_sell": 88.0,
    "basis": "80% of median ask ($110), few confirmed sales",
    "confidence": "low",
-   "profit": 33.98,
-   "score": 62.2,
+   "profit": 34.12,
+   "score": 64.1,
    "verdict": "maybe",
    "top": [
     {
@@ -262,27 +262,37 @@
      "watchers": 54,
      "bids": 0,
      "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/407324979197?_skw=doom+throne+popcorn+bucket&itmmeta=01M93TYYBHXWWB0YX730NMARCX&hash=item5ed675effd:g:oyIAAeSwGFdq43cX&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde8WD9dm7iMTRYq2KByeyo9gmuntzN3JVjSPK6XdAmjFQlWaXXFzhTced%2FPSkE7o6UbtP5amyJW5umWbAKcAb0%2FrfLo7muLd0DbCVVqGrgzPVHLrYQ4pJWhU5vJkt4agOsfKLHGXJ%2FAyRopHfoJkWj4Q83i1I3cFIsfV6ckMeEzDHdh7S8yhVEi3tBidrZm9%2Fzmxn00GIaFhTRDGihlTHWKpEK6vcpYxUyuYL8elmgotqkmlp0XRbInDeqcVdLkkrqhG3xkTjdC2tvWBRB4unyNM%7Ctkp%3ABk9SR5Tm-_rIaA"
-    },
-    {
-     "title": "Avengers Doomsday Doctor Doom Light Up Throne Popcorn Bucket Presale 12/18",
-     "price": 65.0,
-     "ship": 20.98,
-     "sold": 0,
-     "watchers": 17,
-     "bids": 0,
-     "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/800970409851?_skw=doom+throne+popcorn+bucket&itmmeta=01M93TYYBGY1DYQVGKJ0206VZW&hash=itemba7d8e877b:g:aV4AAeSwmlRrCITv&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde8MD0jE9j8Yd%2BY66zo4IZn8tcqJa2TRNcocTIDqOeC1Yo6Q9c6oCWbE6yHaYQ7CS5ymSiuOVmtUR0xt9YC%2BuLyzJJr2nwVYIl1%2FHB8ShA808Bt2lGy1e9Wc3TMED9UFuWQw6wHP5tXMVTw4Mo6hg38nvm9SMaFRF8iPUvRCFGwbevZyDieuyVywQpV5--cFgfRplGZLfFCYz47Rd%2BMXZ9IwfytqT20Ex9LoSIJmd08kx7y4Cbsm1YqEFj%2Fy5TXpzKRspp6oODw4HmEhWQGHknEtRRjieRcyJpipoEjTuY140rOsFAjsCro7DDm1ebR6gSk%3D%7Ctkp%3ABFBMkub7-sho"
+     "link": "https://www.ebay.com/itm/407324979197?_skw=doom+throne+popcorn+bucket&itmmeta=01M96DBMJAZWK471YH1RVVNVF8&hash=item5ed675effd:g:oyIAAeSwGFdq43cX&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2FqVbjjW7aNbuicFQp2G37pRUyOsyadtUhtV%2B%2Bv4bIJ0t4bZm3VAuImsfBwE3EPmjwqAbsJ5Vfc452U8AwXrbdVioJq5lW7r89YDbHX4Uy%2FscgdztrXJ8fHhprNSjmKFLp8NUOBSEnF5qDr5KUC6wELGpESbA2r7RnL0R1AvUqf%2FDulkUcxt1o6Lqqm5qMGC%2BW9xkfNLy7adJUhRxXos6IJXql9T8ReHOoOD%2BVJCwy%2F4qVhRrqXmAZXzhVUcBxxX%2By62i9hiGBXHqUwZy9Yy4rjV8WmY0ALhm%2FY3sj7VKKP53EPvQDJ%2BDRxqsoxAd1Vjkc%3D%7Ctkp%3ABk9SR8bJrs3JaA"
     },
     {
      "title": "Avengers Doomsday Doctor Doom\u2019s Throne Popcorn Bucket Presale 12/18",
      "price": 120.0,
      "ship": 25.0,
      "sold": 0,
-     "watchers": 16,
+     "watchers": 21,
      "bids": 0,
      "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/137979307398?_skw=doom+throne+popcorn+bucket&itmmeta=01M93TYYBFDMPDX1VYQ0T8Q8FE&hash=item2020352586:g:t8MAAeSwgAVrDywP&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde9wrnoA13ajL6h52%2FvC2F9oCK7Nb%2F0dQykXm%2FZ4sE%2FXCirt0ZiCscn9OCmLlN4kornFnCbVmCsPV2Yv%2BhWfvzR2o9fpd4aMJfPHFhRw35b4bS4iwkLHWBjy6%2Bc8eKeQtw9ci5Pu0oJgiDE0yJcbgR98EtRTUMyfGJgFGYtCKP0s2m846g7XxVEBx8mlerDu05260Efwx6GlvJO0eTJ%2Bz08JAymskmwOD68uGtWJmvH5aYXkvcft8QS5eUIku8n2phYmSoC%2BAQcIlid4Bbdxsjr9%7Ctkp%3ABk9SR5Lm-_rIaA"
+     "link": "https://www.ebay.com/itm/137979307398?_skw=doom+throne+popcorn+bucket&itmmeta=01M96DBMJAX9DR6ZQ9C29JWDZ0&hash=item2020352586:g:t8MAAeSwgAVrDywP&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2BEmz%2BWsKFHkGQYYBD6wTcm9mUWMPxnBjt7HCTeXI09Wl%2FQPObffVIRBGH5lhdrAiGNAQ2QkrVJKzGMRTGybSqgEULQ3pY4LmBg02YXbrFMak0GTfV3LYRbY8Z5%2BO1BhUOmY6J2di11AzEh4oO5%2BcqO33vbcoOsatA4K8X%2Br9J2L%2F8zvA%2FzK7uJTqidvgMrgjW2R4nXUGyknxaezjpoqFbnhQ3mBL2eealFQg8hj2Gd78u3SK9Pgv7y6exk2zlQP944wc4xzW%2Fmin0xH%2FZ78%2FTGvlObsWFCYY%2BquDcOhUzWessHkzxqkfTB7rGx%2FpdmQG4%3D%7Ctkp%3ABk9SR8bJrs3JaA"
+    },
+    {
+     "title": "Avengers Doomsday Doctor Doom Light Up Throne Popcorn Bucket Presale 12/18",
+     "price": 65.0,
+     "ship": 13.71,
+     "sold": 0,
+     "watchers": 18,
+     "bids": 0,
+     "format": "accepts_offers",
+     "link": "https://www.ebay.com/itm/800970409851?_skw=doom+throne+popcorn+bucket&itmmeta=01M96DBMJ9R8NEB4CC9N65ZERJ&hash=itemba7d8e877b:g:aV4AAeSwmlRrCITv&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde8MD0jE9j8Yd%2BY66zo4IZn8tcqJa2TRNcocTIDqOeC1Yo6Q9c6oCWbE6yHaYQ7CS5ymSiuOVmtUR0xt9YC%2BuLyzJJr2nwVYIl1%2FHB8ShA808Bt2lGy1e9Wc3TMED9UFuWQLI1AfDMeEsjOwWmwNm0rD9Jv5ghuDspjKtzvogaa1O7Le25XXORphNZJGbveeNYleMO5HcHbeXSwsp%2BCiFg8Yi44naOmZhLQ0C0JfQmNKranfFQrzrnJNAIWbXgnksNX9EBHsuiiLAO9rmyJAlsBwZfduOMuRRwgCA7aqkxTt7YpuhHBwPjs%2FVAwtlxabPJk%3D%7Ctkp%3ABFBMxMmuzclo"
+    },
+    {
+     "title": "Avengers Doomsday Dr. Doom Light Up Throne Popcorn Bucket IN HAND",
+     "price": 65.0,
+     "ship": 7.01,
+     "sold": 0,
+     "watchers": 15,
+     "bids": 0,
+     "format": "buy_it_now",
+     "link": "https://www.ebay.com/itm/820433898882?_skw=doom+throne+popcorn+bucket&itmmeta=01M96DBMJ9EAC1GCYRS2HEPQ3F&hash=itembf05abcd82:g:yLgAAeSw~aVrEkWH&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2BJSmkWnL29NMFgEZSbwLH7Ui%2FnN72AQjoDF0Q1SdmAo259ptMdQbPjOd9GaoXfw29QGpiqXWgdTD0fH03OD%2Bl5zSp3rxkpom3YKy6OtPQTZB4FA%2FJJNDUmLfeLy5u4PYZyPqD3K4wEiU41X8pxJAs8mjN7oc6JvL82LpBB4rfFoJwO8ycmOzOq6RNZnzkQY5FOFKjvaXW6Ca%2F1iktBHm%2BH%2BPl2H4q7yvq3YScRkgu9OUKhHMfFd6r5LRtCZGT3zUztBHg0tT7mFwdB4eQjm7oC7v9z%2FFt%2BiejpXqJw4AAAyFr2LilUJGybE8igpiCs0Ko%3D%7Ctkp%3ABk9SR8TJrs3JaA"
     },
     {
      "title": "PRESALE Disney Avengers Doomsday' Doomstadt Throne Popcorn Bucket 2026 Brand New",
@@ -292,17 +302,7 @@
      "watchers": 10,
      "bids": 0,
      "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/960242788313?_skw=doom+throne+popcorn+bucket&itmmeta=01M93TYYBHP9WWMP42PSZR9HEN&hash=itemdf92ee27d9:g:LNYAAeSwhdprB67v&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2BRfpd1uEHRqmZdcWygfo1rA%2FmqGUQOQEmGPqj4rw5uhZDdokP%2BQKIdlxed%2B%2Fm0AXl3sx%2FVxjYqIbGIezhOHbA9vsFggpp4L6h3k6H%2BNsGDhlm7Vkrlox8TAur%2FPcz6USWFfao9Xkz%2B2v6i4m3zk9YP9LpZIzLWgf65CVL0BhJgY%2BtCsgxj%2Ba%2BafhN2ssnP9U0s9zry%2B%2FJjA5jIh9%2Fbh7KW2iOEXODiyZKl4%2FOR0de30N5oB5pHTkCITbYQWmLkYBSCVth93sX18aVVqOg4rmLEw%2BydTpW2H5lDWacD5yEk8Oq5pIVtJx%2F0yVemkUuvMNA%3D%7Ctkp%3ABk9SR5Tm-_rIaA"
-    },
-    {
-     "title": "Avengers Doomsday Dr. Doom Light Up Throne Popcorn Bucket IN HAND",
-     "price": 65.0,
-     "ship": 10.71,
-     "sold": 0,
-     "watchers": 9,
-     "bids": 0,
-     "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/820433898882?_skw=doom+throne+popcorn+bucket&itmmeta=01M93TYYBG71CZ95WY5B4SR832&hash=itembf05abcd82:g:yLgAAeSw~aVrEkWH&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde%2B4%2Bjos2SrOsRWGoFBL7Aeux7ejUZy%2B6tEWQ8kw2N2tlDZfR6CEh%2Fwfn%2BFtxqtMvbmPYE5FF1Wl2i04XBLJDj90CQOyekmBQ02U2w4tWPA2%2FWzul9V%2FZH0CZ4SDFMS5dGZBcZewgXFaXRP1iHglBxQZkssRp3fal0G5WOPygKWVrJ30yaD405IKMW2RhFwaK6ClybBilphhsl1EcFgRLZ97kkcNbKSr2T43f%2BKbh%2FLAq9fwwxcdC0jZbaaxbL2%2BQnfAh%2FYaqi4duT0tzk%2Fdn6fu%7Ctkp%3ABk9SR5Lm-_rIaA"
+     "link": "https://www.ebay.com/itm/960242788313?_skw=doom+throne+popcorn+bucket&itmmeta=01M96DBMJ9HA95PV4M9X8FZ3P0&hash=itemdf92ee27d9:g:LNYAAeSwhdprB67v&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2BRfpd1uEHRqmZdcWygfo1rA%2FmqGUQOQEmGPqj4rw5uhZDdokP%2BQKIdlxed%2B%2Fm0AXl3sx%2FVxjYqIbGIezhOHbA9vsFggpp4L6h3k6H%2BNsGDhlm7Vkrlox8TAur%2FPcz6USV8Bju3MxU0SUAyiNSSeM%2FZlHK7xhdm2z9l09JUr3jG7Gl74WNQju3vc%2Fp4jyveb9Mkm%2FilLx2XYc1lwosgVf3tfIhfHcD4S88BHY0bFuAXuxVq9jjvLkZw7UoosxMzSl9iljGD3Gcy%2Fu0R9WavNwehocmYnpa9yHXIREmpwFEU6KAOiJ9AcjqgrCzOLnpYHh8%3D%7Ctkp%3ABk9SR8bJrs3JaA"
     }
    ],
    "ebay": "https://www.ebay.com/sch/i.html?_nkw=doom+throne+popcorn+bucket&LH_Sold=1&LH_Complete=1"
@@ -314,20 +314,20 @@
    "store": "Regal Lynbrook",
    "sale": "2026-11-05",
    "retail": 25,
-   "listings": 11,
+   "listings": 12,
    "low_ask": 40.0,
    "high_ask": 80.0,
-   "median_ask": 50.0,
+   "median_ask": 48.27,
    "units_sold": 44,
    "sold_avg": 43.26,
-   "watchers": 65,
+   "watchers": 61,
    "bids": 0,
-   "ask_vs_sold_pct": 16,
+   "ask_vs_sold_pct": 12,
    "est_sell": 43.26,
    "basis": "44 sold at an average of $43",
    "confidence": "high",
    "profit": 10.06,
-   "score": 45.9,
+   "score": 45.7,
    "verdict": "skip",
    "top": [
     {
@@ -338,7 +338,7 @@
      "watchers": 0,
      "bids": 0,
      "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/406176626295?_skw=cat+in+the+hat+fishbowl+popcorn+bucket&itmmeta=01M93TZ7TRR19NJTA88XWPRYCN&hash=item5e92037677:g:pEwAAeSwEa9q2jdk&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde%2F5VYeKi5luECyq%2B8QC8qkEu1qfrIKm0d3mAezfA1Uamxb87lIG30bAmNEHOSfRskT6YmNzUp1ZBLfvPuR0Yr%2FbNdlBZ5iRSsxHGZ9g3OS1T6t4JcRmsXepfgQvVxUPMYoYAmG7k7ARKnLtWBAL2kKo6QZgqTUR7pLNL7kLPLw8Tbs5rRvnWFtGFkv1Sm4eR0GWuRelTT%2B2y47sjKhmz0qqhuHwzXPElXGZgqpeYPZiAMC8o6ztLFjr1psfAyNUPSV8xuNz%2FKqikcajeOMWD70P%7Ctkp%3ABk9SR4j-_PrIaA"
+     "link": "https://www.ebay.com/itm/406176626295?_skw=cat+in+the+hat+fishbowl+popcorn+bucket&itmmeta=01M96DBXSYB0CRK3Z2SSXNZDKT&hash=item5e92037677:g:pEwAAeSwEa9q2jdk&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde913ciLduO1xb6IEpb9NccOaq1PgTchWYznbLRrnbuatC5AoMn5PvcF8RNmZIrrkTFFfV1TljRK8%2Foj0zKBkuEq9HBA0xGeozfwExKJkFhh7ON4lRjsLWSIGdt5I%2Fta6ZuKu3XDc6nrzlXOTGEqq1Ig2dGF40ZBmHk7Vo3Rtfd4lgUYbRMgl2P5WlxWnWIfzPd584OFL6dEI2yCnYiulY%2B4fv0hWORo%2BD1RUYduv2O2Jp9UT4aGm2CKqSq2WeSh4EgNhSG8SJvsI8JBy1G7y0I51hWNIfUxC1VfiW2gTyH5Tg1yaiC2Ce6oLx1bIPHAeD8%3D%7Ctkp%3ABk9SR9bdr83JaA"
     },
     {
      "title": "NEW The Cat In The Hat Popcorn Bucket Fish Bowl Same Day Shipping Cinemark",
@@ -348,7 +348,7 @@
      "watchers": 0,
      "bids": 0,
      "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/800827718279?_skw=cat+in+the+hat+fishbowl+popcorn+bucket&itmmeta=01M93TZ7TR0RSF00MQEGVWNA00&hash=itemba750d3a87:g:MhAAAeSwAvNq2tPB&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2FZFV2Ac97HrnldE8EE63D0%2FH1Bbozv%2BzVStTnn50wuF5ar9IPozb2fhvRyMUR9wJ1JbaEw6n7F7gqJ2mxBhDsJfDKLo2%2BUfPzA3AMSo6269gvBu4ihV2xN9SGrQ7xSBj3j5sKqxPD0TLlfZbVRDf3UQNxWk4Fg8R28u%2BNENvfLG3XmIzC5rwAH86sOscYsFd6OvtzuS7S%2B%2BeX%2BJGSOA5Qh1OS0K0yDtFfO3PnVpU2DBEO7TK0okm6yJAOoK7sMwJrFXgMySLuNptJMzEPyfBQy8R2SHmf4LVhYy%2FJDnBArJ5MWOns08Rydu1chig97ZhA%3D%7Ctkp%3ABFBMiP78-sho"
+     "link": "https://www.ebay.com/itm/800827718279?_skw=cat+in+the+hat+fishbowl+popcorn+bucket&itmmeta=01M96DBXSXDMNEK3NXNK3JKTT2&hash=itemba750d3a87:g:MhAAAeSwAvNq2tPB&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde%2BPROIKHJokTCrtCwI5%2BU8IXtLKbmuuj9qCI2RpwnXmRWM7RCQgAWmB0w7kon5Vn0hNgSKIV4w4VUlN3O2oAOKxd6WTfJ5oXSKcj2h6a8YM8jeNPE3MfZGshTRhcrzOTbR3LeALJ%2FoPf50VA7p8HFHiQqsxzPdQp17q1gyKtgdTy--oUdD%2Bv%2BsEAon%2BUC9zwBzTa%2Fnw2RrjjM11iZoDj1Vg%2Bqgni7RwUf86e5XKQkkm2WQ6f3KUvzsjPsg%2F4IBfLGKR4OQzIg7qPk0pu9LL%2B0cZ%7Ctkp%3ABk9SR9bdr83JaA"
     },
     {
      "title": "The Cat In The Hat Popcorn Bucket Fish Bowl 2026 SEALED",
@@ -358,7 +358,7 @@
      "watchers": 29,
      "bids": 0,
      "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/800827723047?_skw=cat+in+the+hat+fishbowl+popcorn+bucket&itmmeta=01M93TZ7TS5VMF6SYZFM3XFJTV&hash=itemba750d4d27:g:SNgAAeSwg5hq2tPB&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde97qLVTrW7t1ObSaJEmWV8VNYeogOmxwjXocCd5JeGjFH4g%2Brl2kdYFXbHTXBkj4WSlrhmhO18tDVhrQJ51KHkzodOjSeJ1kizTDO5Z%2FqNxcLnk1Udec4oETdy5seGd1vMdp%2BaIX73oDmBlEUCatmSDwq0BKttO%2BM1zaRemGDHSKwiFFDlozk3AVIgTwyvVPV6lgY17HWVia66dMmWuMT8haHTNg9LYGsteIlU9NaqpRtNedgE9dX9NYLcowUaZg4Vb5IFQQG0Z3Hc3QL61bEUFijEpZJ4hnlP6RWCOjQgDX1NtqoaqA35lrsA10i4Lf3c%3D%7Ctkp%3ABFBMiP78-sho"
+     "link": "https://www.ebay.com/itm/800827723047?_skw=cat+in+the+hat+fishbowl+popcorn+bucket&itmmeta=01M96DBXSYFJH3R2PRQ30PECVZ&hash=itemba750d4d27:g:SNgAAeSwg5hq2tPB&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde97qLVTrW7t1ObSaJEmWV8VNYeogOmxwjXocCd5JeGjFH4g%2Brl2kdYFXbHTXBkj4WSlrhmhO18tDVhrQJ51KHkzodOjSeJ1kizTDO5Z%2FqNxcLnk1Udec4oETdy5seGd1vMXct0wIhMvjKgx3aVSrbY60HGronFoWjw0PBgwM41EOApWhN7O1ZMKIsJ%2Bliqa%2Bby%2BWNXENq1WP%2Fy96EoAFJo7VQHKmgYKcZwI4UAaG5lP41A%2FPhK3CtR3v2WS8CFsFeUqsT8yGGwnKKwnbosJzRZYIEFZEyBZDP9wjGZLzdabK1a6hDfCN%2BHsqolzWW9j%2FNk%3D%7Ctkp%3ABFBM1t2vzclo"
     },
     {
      "title": "The CAT IN THE HAT Fish Bowl DR. SEUSS 2026 Cinemark POPCORN Bucket + Bonus",
@@ -368,7 +368,7 @@
      "watchers": 21,
      "bids": 0,
      "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/900048273239?_skw=cat+in+the+hat+fishbowl+popcorn+bucket&itmmeta=01M93TZ7TT4X4351RE14CF5HGK&hash=itemd18f0ebf57:g:4KEAAeSwfdpq4wFg&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde9SFGJCz7L6YdG7uflEzvfKdCZJHeJJyuvqzRUgpaNptV9h1Gw%2FvtRDIhe0PUxhT%2FnCMIia9XFFVAfQArhAOUSZ52A2FkV7vzt6FdjNlaSA09eb34EY7Gm9YF739IsBDAHFNpQ1h6R9AKXh6Rh8b4J%2BbKrVQKU6%2BTPKOnNl%2FqqpPjIacbsAu2ZGItYd3uzSJBXQMOM%2FAzBvhPlk8h9l2WG2zq8S37D6CilGH0YTpOSYs3wIb5RtEF09fWnSFEA4fHZyAoKSLD0HYwmh759m%2B8SsS0aqJrmRPRlPK2pV9i3A1tiIqhZbsyROxkt8tQiRYJ4%3D%7Ctkp%3ABk9SR4j-_PrIaA"
+     "link": "https://www.ebay.com/itm/900048273239?_skw=cat+in+the+hat+fishbowl+popcorn+bucket&itmmeta=01M96DBXSZVTR61GBEJH5X7DHJ&hash=itemd18f0ebf57:g:4KEAAeSwfdpq4wFg&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde%2BwE%2BuA%2F5b6fI1iAE%2FBTLmiGyGIyxAQYPJSp3ivL0nKrPdr%2FYrOQeK2p1%2BLZNxq3OsogyWi7S1phPsnUMmn2XRRaCMvlM1vyaI06EgvivhXtF7bL14GcxXitZZD9k0fwCDPJoZvTe11X%2BjEbmUG%2FXRCDl8Suf6cK0xXnv0ieIjYk0nH8H9TsXjRDk%2BVfUxV5Ed653h4iVE4902aRMO7VqdWzAEoG6ymYO9aOYMPqJwKxkkVrQdbQos6mWo7M2VdrkmhDI6jYS0nMjswaItOQJvR%7Ctkp%3ABk9SR9jdr83JaA"
     },
     {
      "title": "NEW The Cat In The Hat Popcorn Bucket Fish Bowl /Hat COMBO SHIPS NOW!!!!",
@@ -378,7 +378,7 @@
      "watchers": 7,
      "bids": 0,
      "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/920104919159?_skw=cat+in+the+hat+fishbowl+popcorn+bucket&itmmeta=01M93TZ7TWJV784GHTS7G51F8H&hash=itemd63a86e077:g:yJUAAeSwVsRq6h6s&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2FQJ97Bk5Umaoz7GmZh5WtiQy1bnPxpx50hYE4uuHGo%2Buj1cbnhh0nqMRjXNCu7sRpuN2DHkmM0b7zb0D%2BoLAnVfX7rGeOPa6NZVXNfTkc%2FRm1L0me8oZi2UPkFgIk18uWvMAHflTH%2FhI7%2BkhlrPu2U7cBH1l8SB7v6p%2FX5melR5fYuIRFeatRuMYVx3UBtHQosWcX0ZjqB61gULwT3tyiA57qKEQxjr6kCNFCnZbYT%2BnJ8sYr1IA%2Bui6hYXF2vQZP1DAWl2bbKYE5cJOH2ixw6wrjU7roEfnsYe2SpBl62TTKOnwAZPTR%2Blskxyej9TPY%3D%7Ctkp%3ABk9SR4z-_PrIaA"
+     "link": "https://www.ebay.com/itm/920104919159?_skw=cat+in+the+hat+fishbowl+popcorn+bucket&itmmeta=01M96DBXT2D4TKY4W43SAFVE82&hash=itemd63a86e077:g:yJUAAeSwVsRq6h6s&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde%2BKQ%2FIYXlyC35BgzZQavSexUBbcVTH0RDqCQoORkeJQLdU4IJCotjpEG9FmYSjqoMQenp6SrwA6DFmv0BdN6JuRZzYPLMm6Xyucj0j%2BG3fR%2FLH7Muh9rBQsuAYZVmKGr9CGAUxEDckzoBiJAc%2FjwPk5R28jV8680%2FfNiE%2FvEy7VYRptmvioZxfyag0lgTsWoA1rnbUe7EByH85hW8CBhpv2sXA9AVTzYXsau8trgnWZTBRXISy%2BmQDtMckaY4ylYhww59tTT9lSvcVygBQrez%2BI%7Ctkp%3ABk9SR9jdr83JaA"
     }
    ],
    "ebay": "https://www.ebay.com/sch/i.html?_nkw=cat+in+the+hat+fishbowl+popcorn+bucket&LH_Sold=1&LH_Complete=1"
@@ -391,19 +391,19 @@
    "sale": "2026-12-17",
    "retail": 40,
    "listings": 3,
-   "low_ask": 95.0,
-   "high_ask": 103.9,
-   "median_ask": 103.89,
+   "low_ask": 94.16,
+   "high_ask": 103.89,
+   "median_ask": 95.0,
    "units_sold": 0,
    "sold_avg": null,
-   "watchers": 48,
+   "watchers": 49,
    "bids": 0,
    "ask_vs_sold_pct": null,
-   "est_sell": 83.11,
-   "basis": "80% of median ask ($104), few confirmed sales",
+   "est_sell": 76.0,
+   "basis": "80% of median ask ($95), few confirmed sales",
    "confidence": "low",
-   "profit": 29.12,
-   "score": 41.7,
+   "profit": 22.95,
+   "score": 33.0,
    "verdict": "maybe",
    "top": [
     {
@@ -414,27 +414,27 @@
      "watchers": 32,
      "bids": 0,
      "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/407325377202?_skw=sentinel+popcorn+bucket+doomsday&itmmeta=01M93TZ08T7MQSNN74VT01NFRC&hash=item5ed67c02b2:g:8QMAAeSwGqJq47OX&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2F0Zp9pcqSCEmVmdDQJtGa4IlUkuExdkBLoIKV9qLt%2Fn2EgKuybN7NqMqQQ9TPJOED3LAnMYDArkTiLTYdS9ycT%2BCSNIMCjhx6KwiRJnRzM%2Ftug6xFEmPJxgrtu59EnHmzNHgSLNvgzLiOKi9KkEEz86%2BbQqIxmfhrcZr8TB6pWgGfKunwLtG1cs96FTxYzptrGViDz7EXoB8GGEBYWgZpJOdb4ogb7aHmB79aqH%2F204r7URyyp3UM2lpA4sWA0%2Bq%2FG2rqsnEbXFR2IUFulKVd7XHi25uYRyN3bktD4%2BXKYGfEyEZFXASeXyYULjksHqew%3D%7Ctkp%3ABk9SR-qE_PrIaA"
+     "link": "https://www.ebay.com/itm/407325377202?_skw=sentinel+popcorn+bucket+doomsday&itmmeta=01M96DBPDYXKM9W90GHYR5H9F7&hash=item5ed67c02b2:g:8QMAAeSwGqJq47OX&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde9bC8YIR9fEU6HmJOyD4pEMhnuqopC%2BFOG1JF8QFj00GIglwIyNSlB9BMGblnAomUGsm8E9eAe%2FvwENOyeDavAiIhGft813vEMxAZeQbqkvEX%2FmXQJr48bw07bSPThiDQkIGPdJgEt7yv5jYhwjqGzX91o62I9n9p%2FMsWHZMz1x1JC6uh%2Fad5Umg3RZ25a7VeU8y7%2FcB2ijLww%2FNvo22Tosvd8wcUsvjaR0C3P%2B0XqVhl6%2Bv9iXc0NxMA3YgrnbCOzaDkyFlimA6j0uOHaMSMqM%7Ctkp%3ABk9SR7znrs3JaA"
     },
     {
      "title": "Avengers Doomsday Sentinel Popcorn Bucket PRESALE",
      "price": 103.89,
      "ship": 53.08,
      "sold": 0,
-     "watchers": 16,
+     "watchers": 17,
      "bids": 0,
      "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/920161258616?_skw=sentinel+popcorn+bucket+doomsday&itmmeta=01M93TZ08SG7QA9JEZF515A6RH&hash=itemd63de28c78:g:IOMAAeSwMNlq~0bB&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2FwaIbWAF67rakaJhE4UoTB%2F1wJlgQYvdnX1ndL%2BImCO53Q7aYtDqrZw0Gc%2B3X2FD2KluBC2dnyRnpJ6xtznHoNXLvVZ6jtW%2F0upjBHpqFk2P2Fv5g%2F6ZgJ%2BfLUATJN0GXbDkg909cr6pzTp6mU9c4W9vizrH4MEyLRgz8jRtdDm%2FIz8T3b%2BppAgjXH2tGqJ3yu4OgHTnPMKlYqPhQAW09YaEi5dM32Z26xU2g0OBg%2F0syB4GdvsnRsEBbZgXjHvaC3hUUNCb%2BpMrwy0BxhBZ804cdAXlOC90XZkhe6CrUqpDYI%2B0bfiK6qGxlsoOnodDk%3D%7Ctkp%3ABFBM6oT8-sho"
+     "link": "https://www.ebay.com/itm/920161258616?_skw=sentinel+popcorn+bucket+doomsday&itmmeta=01M96DBPDY7DS9VYPJSB1WPZCF&hash=itemd63de28c78:g:IOMAAeSwMNlq~0bB&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2FwaIbWAF67rakaJhE4UoTB%2F1wJlgQYvdnX1ndL%2BImCO53Q7aYtDqrZw0Gc%2B3X2FD2KluBC2dnyRnpJ6xtznHoNXLvVZ6jtW%2F0upjBHpqFk2P2Fv5g%2F6ZgJ%2BfLUATJN0GWuj9hXbfH0epb9CX0K8AuIkr7AZCQ7bZCiY10JH3rM1GYY0hdFLRmNWWwfhDtTmWdm2f6NgChR%2FntCUuqIpyZDnqi1kYvO%2FDRafJ5ytFV8vSDiJyiBRWm11ycMbrUtYFEWltOsxIm78TalhnwbwYAYTTfgIGZixcilzz3QSdAAQ3q3LTsu1jAfBZmGAweeqis%3D%7Ctkp%3ABFBMvOeuzclo"
     },
     {
      "title": "Avengers Doomsday Sentinel Popcorn Bucket IN HAND",
-     "price": 103.9,
+     "price": 94.16,
      "ship": 19.48,
      "sold": 0,
      "watchers": 0,
      "bids": 0,
      "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/377703651599?_skw=sentinel+popcorn+bucket+doomsday&itmmeta=01M93TZ08SK3F4NJBBDTEEPR8E&hash=item57f0e4590f:g:u8kAAeSwHrRrEuFB&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2FoxDmkUsJXPw3Z3owZ2bb60PTNgJH4UrYelQ37GxAQNnfeuOe4dL5rGQpa482uExmb9Qa6oJVQ5xJz26b2KGECbn3m7R4AJ7gRm9FbIhJxMbogxmlv0R3ycLFi3StI052SMKjOgpLQjubtRZ7oZvj2UdF4jaCm9BOmOYi%2B1i9xRfqJkkCQgz%2FpdVqh5r%2Ff1B8%2BfyJ9n5LWLvnPJV423yJxSxI3qV01CRfunGWF8cufs2BKyvLN2jLU998CvopuGh2vzlnPjlTWTPg5VBzyL9lIH7tgigtMj19YEBJ%2FU6L6Fdqd1hzphK%2FyYYvbvehaEmM%3D%7Ctkp%3ABk9SR-qE_PrIaA"
+     "link": "https://www.ebay.com/itm/377703651599?_skw=sentinel+popcorn+bucket+doomsday&itmmeta=01M96DBPDX1J8XNZ04SS560D9Y&hash=item57f0e4590f:g:u8kAAeSwHrRrEuFB&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2FoxDmkUsJXPw3Z3owZ2bb60PTNgJH4UrYelQ37GxAQNnfeuOe4dL5rGQpa482uExmb9Qa6oJVQ5xJz26b2KGECbn3m7R4AJ7gRm9FbIhJxMbogxmlv0R3ycLFi3StI050lefMeiNXfiTZztOqabTtqbQHOVvIQ0sen4DoBFqFggl61bvib9gKlzUEODQtGLHDaT5QJ6WB3iebZzbrmsJbrDHDe66STZpmggOCigr%2FkVpjJQHNDv1AKflERL3qcWwSIfDee1XCG%2F6u3VJvKwaGxAKXUsssI%2FGjsVcoAFACUnG%2FrFJkkXajafDDn6SMjfiU%3D%7Ctkp%3ABk9SR7rnrs3JaA"
     }
    ],
    "ebay": "https://www.ebay.com/sch/i.html?_nkw=sentinel+popcorn+bucket+doomsday&LH_Sold=1&LH_Complete=1"
@@ -446,41 +446,41 @@
    "store": "AMC Fantasy 5",
    "sale": "2026-12-17",
    "retail": 30,
-   "listings": 25,
+   "listings": 31,
    "low_ask": 55.0,
    "high_ask": 132.48,
-   "median_ask": 69.99,
+   "median_ask": 70.0,
    "units_sold": 0,
    "sold_avg": null,
-   "watchers": 74,
+   "watchers": 75,
    "bids": 0,
    "ask_vs_sold_pct": null,
-   "est_sell": 55.99,
+   "est_sell": 56.0,
    "basis": "80% of median ask ($70), few confirmed sales",
    "confidence": "low",
-   "profit": 14.58,
-   "score": 23.8,
-   "verdict": "skip",
+   "profit": 15.51,
+   "score": 25.4,
+   "verdict": "maybe",
    "top": [
     {
      "title": "Dune Part 3 Double Sandworm Popcorn Bucket PRESALE 12/21",
      "price": 87.99,
-     "ship": 34.44,
+     "ship": 21.64,
      "sold": 0,
-     "watchers": 23,
+     "watchers": 24,
      "bids": 0,
      "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/227589280814?_skw=dune+sandworm+popcorn+bucket&itmmeta=01M93TYNS7ET4A289VCBZWWMYV&hash=item34fd60d42e:g:CnAAAeSwexBq4923&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde%2Bv4mRXaxQtJCVuYfOCqfPuifPa3Al19Qyov1fy3gsALgdsEt%2BCvREhrZcOnnUBTng9JdDNUOnQkjvYxDVW3nTaap6FX9oIMRpbnxsxhiIK8YyGnHBAf7cpXk%2FrKsP2jsrMl1ZkfgRXVCiOIlCrgtk%2Fo9nVCrGuAstbJ6mQN7zb4ls%2FLR0q%2FzyqPLwcFVMi6mimsHAo%2F05F70qssCODy9EY2TZTgpeaN7c%2BO8GIiLgo9r5rGkOwKTY7gfzsL93VdxPQI3ntGAVL5oGV2a5xDZXr%7Ctkp%3ABk9SR-Dc-vrIaA"
+     "link": "https://www.ebay.com/itm/227589280814?_skw=dune+sandworm+popcorn+bucket&itmmeta=01M96DBEST9KQBEMCYQV4XF0M8&hash=item34fd60d42e:g:CnAAAeSwexBq4923&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde8XYJ%2FVvoAIxPBEzlZ1YyKU5GmWwLKExwKu%2Bei2oyOplVd5hi%2BWtF5LHrmAAFHVuaZJTo5KPZ16Uj%2B8t166CPkJz3KxAmOKHTjf7re88Oic%2BkOO%2FLVOCbBjiBng6aWSEoMB5a%2BGWng2wdn318Qp07eQUmOtL5VRKgLHSZvYHtJCEktacWAH0rv0sT2S%2FXzfSOzLZPJLfFlQ9A48qVkfrPF7Rl7tX48XfzuKwSE93S7vwhEWsnbTgLIYQdz6Thivau5piecMbqU1rshLT50rikPUoQYRBbpuu6rBChED4UwFNdpKWmxmY4BzSQF%2FivhWMfE%3D%7Ctkp%3ABk9SR5rtrc3JaA"
     },
     {
      "title": "Dune Part 3 Sandworm w/ Thumper Popcorn Bucket Presale 12/18",
      "price": 79.99,
-     "ship": 51.49,
+     "ship": 31.2,
      "sold": 0,
      "watchers": 9,
      "bids": 0,
      "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/227596284535?_skw=dune+sandworm+popcorn+bucket&itmmeta=01M93TYNS8856WWCT8ZV7R8286&hash=item34fdcbb277:g:~-4AAeSwuZhq6kNE&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde8rJ3YFxzn4LVcZXliUmcOfXkYboM9tsE8TarDZBHDR7Wg3H5SQV9lMXULIIL9ReuG6w80qqAhucbR%2BcxgqeoELTSeqX13UqcV3UY8VaczcM7i4lN5V7ltXYMl41uDF6E1UAbd%2B1ErpTUwT4G%2FB%2FmlcrbuUJielwtCvoPZrK3f1S%2BkgLCzvPZ%2BbMZ6z9WbhqnTmvyKMAk6NDq8knOWaWr1kJLjFeuhF%2BykYDXM3k0JPrFEvqBxXbssN3p9GAmBsmbFfW32TiRuVqcmJZ8j0BEI%2F%7Ctkp%3ABk9SR-Lc-vrIaA"
+     "link": "https://www.ebay.com/itm/227596284535?_skw=dune+sandworm+popcorn+bucket&itmmeta=01M96DBESTEF2DD5K51W0MSAKV&hash=item34fdcbb277:g:~-4AAeSwuZhq6kNE&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde9BYoYTdwV0Jz0a6beAjcORW5H8TZqdRQdj2O3JG27WaeZ1xh%2BbcGeLUfFG6ejC7x%2FZS3Fa%2BYIYLi%2F6LVnnvm9PV%2Fr1%2BZjmI%2BvTdVpWYY7QZ3oSYL1%2BTtQsU8xsEs4c0jAi5mE6nkuWjqlrsvlTpt72VuDKh4lGncxlnvNJZCU8WTXmipc1IdlvoMR8AEsQdldI7jrBE%2FcPzlATer77%2B9m00mUChBks7jorCznNlYXyL%2BAF3PUdL%2FR8TtHjT6jy1AyW%2Bc1SGK4Gha8J9RTXYUEDfKe37z6TL1AbGO%2FVZKFNhMinax0zkNvVJ9M30Yv45bw%3D%7Ctkp%3ABk9SR5rtrc3JaA"
     },
     {
      "title": "Dune Part 3 Copper Sandworm Popcorn Bucket Cinemark Presale 12/18",
@@ -490,7 +490,7 @@
      "watchers": 8,
      "bids": 0,
      "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/407325192796?_skw=dune+sandworm+popcorn+bucket&itmmeta=01M93TYNS9FGRT6A0G9FAASC6E&hash=item5ed679325c:g:oeEAAeSwMQdq5B9q&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde8ZZmHacI8N%2FgtnGJzbzkiw4WFC8FHw8oLE9qr9fpAdfhWWoi2%2Bp%2BQVf9KQQImxbQDPGXVu71XDj2PsSWO3oan4c%2FMMS6TG4ExhHNFHgUYMm0aBWG32aiPOFla3XY23FMfF8m9AGLcpz8sg7Zu5C8fWwqWahfKcIrOXvpatrAiBlpGdFSuKuC%2BPFgvjOp8u3Scf4%2B8fiuzOOIupbh%2BJ2ZpEY0kwWmE2nIHiEe6dxuy%2BPxYRyTGQhCRJhSWTtB0W8JklOjD4uTkiYeafCoYZdBJtmSgKCkdXtpQZXpToFLigSO896fyMNTSRomFb2AC%2BaNE%3D%7Ctkp%3ABk9SR-Lc-vrIaA"
+     "link": "https://www.ebay.com/itm/407325192796?_skw=dune+sandworm+popcorn+bucket&itmmeta=01M96DBESW8225FK8XK7YRMVX7&hash=item5ed679325c:g:oeEAAeSwMQdq5B9q&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde9Z8Y1CG1OfB5p312xqLl2bQHdlF8dGco4nSqSX%2BxdBmyjLjG9K%2Fja6y9HBbLeAcQNi11rTy8zqVX0gFVnQ5WzRLOFq7iSl49Zql73C4dgeTEAK%2BQNgZqAg%2B4uHtqTR%2BUy3ft%2F9vMegCXZ4drqC6qxqJybCr9S%2BI302T1dew3ciyqYdxCEH30V%2Bnfzvtjbtbpxtxp9XtEVd1vD1NuOYa749L3QSTR9Bu5qjxhSghzK36t%2BQgNElb7bbTgNf3c0H4TyKomtSU1D6nadM5HHELutK%7Ctkp%3ABk9SR5ztrc3JaA"
     },
     {
      "title": "Dune Part 3 Copper Sandworm Popcorn Bucket Cinemark Exclusive Presale 12/14",
@@ -500,17 +500,17 @@
      "watchers": 7,
      "bids": 0,
      "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/407332681279?_skw=dune+sandworm+popcorn+bucket&itmmeta=01M93TYNS8A9S79GYA8YZ2V03H&hash=item5ed6eb763f:g:R64AAeSw9tNq5~uH&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde8KBSrvmLZ7efN2VRKGTeIKuqj6ZQyPbYDnbsZoAj8tWww4v3va2YB1Si84jGaLdSyPpy2AmSYWyXWGpYs5HvjIlbgNeDOKQa9YbVhES57x9D866h1qHbfhqhPS12a9%2F2PwbIZI6M7EaPtRnqKkXrrRzISMP5L4rkaSNEZsIY7E7Mh34%2FaN4so21s3lGNqGaksi89Ct2XjTlBMLKnkBZh2XP2pQVbSZt3mX84tqjnbz0xb0yDSW%2BGKEH%2BYyk2fVnLPGRWLMlB8HtvjVndkKM%2BdLaoJF0KT1HDS8oKfuN99NXZcfCr2WkJD%2F28D6rHGHlAE%3D%7Ctkp%3ABk9SR-Lc-vrIaA"
+     "link": "https://www.ebay.com/itm/407332681279?_skw=dune+sandworm+popcorn+bucket&itmmeta=01M96DBESWYMFBMX5F9PCEHGGC&hash=item5ed6eb763f:g:R64AAeSw9tNq5~uH&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde9mKsPNPU5WJRDcOROsaQrRaFcPqxTEvvmk6adJZqPoxTYhgFfcoYB7DForpxvyABXcaPrc%2BF1jrYP5ePzPV2O90lv8Y2L52DzM58rcMVM2Pg8aGuOan195VlPE%2BTx1PX1RA6Ri27jHEsthK6Oj7j71YMrm5aXSxHN8BdIdK9Rt%2F5PuLy8Xrg3X9T0nBiE4BOCgZfFLhSr0OGhWOm89blZzRGw0kWZP0pcPAGq19hC6rmE14XHns36A08FX%2BrMhM4Kj0JEzR%2BNYBc1A4%2FHe8PrL%7Ctkp%3ABk9SR5ztrc3JaA"
     },
     {
      "title": "Dune Part 3 Double Sandworm Popcorn Bucket Presale 12/18 Theater Exclusive NEW",
      "price": 80.0,
-     "ship": 29.39,
+     "ship": 11.9,
      "sold": 0,
      "watchers": 6,
      "bids": 0,
      "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/800970351415?_skw=dune+sandworm+popcorn+bucket&itmmeta=01M93TYNS76Y9V4YWG2Y3W8JQB&hash=itemba7d8da337:g:BuYAAeSwU7hrCIFV&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde%2FLmEvAPJq0zHXlfwfZq%2B9EDw2mZN3XYZdAaKTxcfAh5cmMTZKhnbO5njrhwUtBLqU5gB29z8KsTdnYz0Ukkw%2BFHFX6wVR%2FcBh9qs9NeMhvbreFN1QxId%2B8AzRqTFVP6dIvSOGIumnf3x%2FmvM2duuGJOWCJQtSpMSPR3cRu3jqZ3B%2BhHEhI%2F725aCs8Yv4iD50ZgJXkwQvpO0ZG8g5NW%2Bj%2BGMG3fOpEF64cw%2FaYvFvJz1qCmaozEowDoOxHqb6sJxQZE4lZYUuoHHN6vLC4OCNE%7Ctkp%3ABk9SR-Dc-vrIaA"
+     "link": "https://www.ebay.com/itm/800970351415?_skw=dune+sandworm+popcorn+bucket&itmmeta=01M96DBESTPWRM2K3XW99NMKGP&hash=itemba7d8da337:g:BuYAAeSwU7hrCIFV&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde%2FLmEvAPJq0zHXlfwfZq%2B9EDw2mZN3XYZdAaKTxcfAh5XYxZVe%2FIaBW1MBJnsxHyuQAtgAs1h1h%2F5bzyWXYncelFHMGdGq%2FtT2cY9ExaiXjXqGbeD0xRTNUan4aapOjEzYQGftqG046n8b5gmyC9SUZI2zI5uaR2SABO7R3RL47YdmOhxH3mlLArP1AaQVs3G4sw0jacSNEjR9InCN63UB8ucK%2B7e2QK7T05dZE%2BQP%2B%2FnqBuC9fA0%2BWTScVTiRbCVhpfmFYC0OCo5g9nHjHTx80%7Ctkp%3ABk9SR5rtrc3JaA"
     }
    ],
    "ebay": "https://www.ebay.com/sch/i.html?_nkw=dune+sandworm+popcorn+bucket&LH_Sold=1&LH_Complete=1"
@@ -522,20 +522,20 @@
    "store": "Regal Lynbrook",
    "sale": "2026-12-17",
    "retail": 35,
-   "listings": 3,
+   "listings": 4,
    "low_ask": 69.99,
    "high_ask": 84.99,
-   "median_ask": 70.0,
+   "median_ask": 72.25,
    "units_sold": 0,
    "sold_avg": null,
-   "watchers": 29,
+   "watchers": 30,
    "bids": 0,
    "ask_vs_sold_pct": null,
-   "est_sell": 56.0,
-   "basis": "80% of median ask ($70), few confirmed sales",
+   "est_sell": 57.8,
+   "basis": "80% of median ask ($72), few confirmed sales",
    "confidence": "low",
-   "profit": 11.59,
-   "score": 14.0,
+   "profit": 12.92,
+   "score": 15.8,
    "verdict": "skip",
    "top": [
     {
@@ -543,30 +543,40 @@
      "price": 84.99,
      "ship": 11.99,
      "sold": 0,
-     "watchers": 16,
+     "watchers": 15,
      "bids": 0,
      "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/407325252338?_skw=dune+navigator+popcorn+bucket&itmmeta=01M93TYW2VQ2PK821Q3CVWBFVV&hash=item5ed67a1af2:g:OkoAAeSwplVq5E4h&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde8lxWF0x%2ByrEhFXSXNCq8w13j38Yaf6oe8DxhEs2uVDQSo9kN5hTIWjj5gpMRTywU1Y%2B8sR1bBhPOMt0zf6olAY3eQvCFjqQ6YoJLuAI%2FPhDAKq5M7NW5cDcHOG2FVdaskZKj40k1z1fsZWUbxxkS3kAeFTmfwM3mGJk2LEXAJbk3rhxMqM%2FDBC11SEwb0BiQ6vqtuHsrDbtHxID8yoIMgoB0yM5qqpPeOMq2c7t4Kia%2BHkgMK%2Fss7jaNhj9xEbYbWhr5Kug0RMM0mYtRFdWN9T%7Ctkp%3ABk9SR_DB-_rIaA"
+     "link": "https://www.ebay.com/itm/407325252338?_skw=dune+navigator+popcorn+bucket&itmmeta=01M96DBJP9KJYH84JSM8Z8WJPV&hash=item5ed67a1af2:g:OkoAAeSwplVq5E4h&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2B9KeJ%2BqTKLlkD4dYiToo8b77wcHnD8qeydN%2BTV3t%2FJAL4TFYIBCsRbrb3UtmlsRqQmswaC%2FIkO%2B1KBh%2FJnIOaINxtf2imE8HfwcWzAtwrs4SdaD1XBb5p1hvPrWlpLvR0NAcBzw1ARXrQ6S88fzixIC12Ucz0Cl8pTx8TL3%2FMM1wP1mK9P0RwsAFU4UHKJF9hd1DAubXN1k%2BigcRdzFhyP73ZvHF3%2FiBYU3fpu8gIhz5J1MGKQQcDOz66IFiEOGI%2FHc%2B1HG7sttbCOsNx99zQVXVvmXZWBSib82YhQgV1vb5RN%2BtLHV%2FhsXNWesZaH9Fk%3D%7Ctkp%3ABk9SR9Crrs3JaA"
     },
     {
      "title": "Dune Part 3 Spacing Guild Navigator Popcorn Bucket Presale 12/18",
      "price": 69.99,
-     "ship": 19.16,
+     "ship": 15.5,
      "sold": 0,
      "watchers": 13,
      "bids": 0,
      "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/227589285797?_skw=dune+navigator+popcorn+bucket&itmmeta=01M93TYW2VTV6CEKHQQEW62D6N&hash=item34fd60e7a5:g:dy4AAeSwNkdq496o&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde8spF8ha9OlZ67eCQ5NhxhPW8C2AEhOU%2BQaX9M8D6L8QCUM0Lf991s4l%2Bk55UaPQGGQHoGv9EuMkUBUgxtaVvF6Ycq8EokBink7cOAondbHVOf%2F5Iw9IsRGrEZigQMVkOeic03ZVPknhcP7Cjj%2BRbwJaFkZ%2B36d0ZC%2BAVDFF84cvU8s2m8ZJ5j%2BjaaVNM7fwLWwR7SAcIb0x%2FEbrECODnbV1HR8L9F4d5MXVPtH2eGnQfHkVrO1iU23UkYo4XlWjGsE5KR7AggNaFpaFSSVgbyK%7Ctkp%3ABk9SR_DB-_rIaA"
+     "link": "https://www.ebay.com/itm/227589285797?_skw=dune+navigator+popcorn+bucket&itmmeta=01M96DBJPAPF80ZE6V8FNE4QJN&hash=item34fd60e7a5:g:dy4AAeSwNkdq496o&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2B0VvHUAyQAXKNXhaeeNGMoDsiKrMHwcV615lvvl5%2FQxA2PHbM%2FdFK9jWTyFujfdyB66Awq1RwOObGzLcHV2pJNHi5W6GSEkcKDwsmTz28rfe6lEITRIqYRstqeEpbIxA4Xn0jruNlJeDNdlJVVtImhJIrfcUnhuD7rtu7rTvH5pv8jcuF3bDaN1DRHDZgra4VLvNq9xBsMjQFTDf23NmvjYrxKbSJAtmErYTHnsP7WKdMSVWTHKTSC2mOz4mxpmuKg79U%2BV3KRKImkX5ThuvT7%2FPlOmhM57elYRAKAa7HqUWoifHyOWbs%2Fdts6FLu9Y54%3D%7Ctkp%3ABk9SR9Crrs3JaA"
     },
     {
      "title": "Dune Part 3 Spacing Guild Navigator Popcorn Bucket Presale 12/18",
      "price": 70.0,
      "ship": 10.0,
      "sold": 0,
-     "watchers": 0,
+     "watchers": 2,
      "bids": 0,
      "format": "accepts_offers",
-     "link": "https://www.ebay.com/itm/860205526483?_skw=dune+navigator+popcorn+bucket&itmmeta=01M93TYW2T5G5RK7NVWXWV596C&hash=itemc8483eadd3:g:yhAAAeSwVSFrE6vN&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2FI0DfBcKFQsecwZW5L2ek1VKrDxv420yYj59w1uhBB32S%2FFShDu2L52uL2i7q4YANEplH3w%2Fdq40EDHnBBS6Hqbb2u052Zban6u0qGJm%2Fi8nvgq0cQp%2B%2Bh4LDh5fo8VNsFA31vCotJoBH4DR%2BnJZDCghK2w7vMaUgbOr5xdl6pDwhlgxdEPG%2Fhqo4VdRY2JV74TAIev%2B%2BG5Wsi0%2Fgk7rYJwU1Ob79Aq3Tgo1Gh3ithLLd%2FpfoUUxULdbs2%2BsaePLEqLHrcbcLfPy5B9X6oXfFmZ4ZDzT06ptEojJeUB5ueIpyVGmcT1uk797ry%2F2X4BKg%3D%7Ctkp%3ABk9SR_DB-_rIaA"
+     "link": "https://www.ebay.com/itm/860205526483?_skw=dune+navigator+popcorn+bucket&itmmeta=01M96DBJP97V7FMQ8YC7Y14FC6&hash=itemc8483eadd3:g:yhAAAeSwVSFrE6vN&itmprp=enc%3AAQALAAABACHNgUiiE%2FjQhlDTaMiAde%2FI0DfBcKFQsecwZW5L2ek1VKrDxv420yYj59w1uhBB32S%2FFShDu2L52uL2i7q4YANEplH3w%2Fdq40EDHnBBS6Hqbb2u052Zban6u0qGJm%2Fi8nvgq0cQp%2B%2Bh4LDh5fo8VNuVNro9mZ1epObcxOaPIOiqOLAwYS1j0hD%2BZ0NENzp7CwdU4iRanDIEYlUEpKUeaWX9rbqyznHiGMlU6Zlo6w6Vfcd22dU5B9JlbxJImn3ZUe95%2FuuVZgLhQ%2Fh7oowxZnl4Lm8kaCgwvExIYm5pBXhE7ogViaO3MhT4TT3nPMv9OO8H897PkyD6RFwvChJ9%2Fs0%3D%7Ctkp%3ABk9SR86rrs3JaA"
+    },
+    {
+     "title": "Dune Part 3 Spacing Guild Navigator Popcorn Bucket Presale 12/18",
+     "price": 74.5,
+     "ship": 21.64,
+     "sold": 0,
+     "watchers": 0,
+     "bids": 0,
+     "format": "buy_it_now",
+     "link": "https://www.ebay.com/itm/820442550127?_skw=dune+navigator+popcorn+bucket&itmmeta=01M96DBJPDRA66G47QR29GASRY&hash=itembf062fcf6f:g:kn4AAeSwR59rFMZH&itmprp=enc%3AAQALAAAA4CHNgUiiE%2FjQhlDTaMiAde%2F7RlYLhAWH0vRL1PBRjzKfLelMgCEu9dNvarmOJvdVN4fBze0kes5taFFTrXgeQXGfnpbQlrajkyulQ2P26Tce%2Bu0uYeAkRPoamjXm%2B3%2FPH2JkCGi08m4IIjkHWb%2BNO%2FWGy5jn8aP3pVrwXYyMEsnR362XD0M4cGMx8EIkvExUXfr5UG2nfJxFwftXx%2FLNiWfnjdSjeW8PNhv37gBjzvmFx1wOU4Ds09hjqPEExOA7PD7gAtFxEiUrJ9Tq8quRthhETm6tYRuJ25SyEyuZ5zZ5%7Ctkp%3ABk9SR9Krrs3JaA"
     }
    ],
    "ebay": "https://www.ebay.com/sch/i.html?_nkw=dune+navigator+popcorn+bucket&LH_Sold=1&LH_Complete=1"
@@ -578,213 +588,212 @@
    "price": 64.99,
    "sold": 78,
    "watchers": 0,
-   "link": "https://www.ebay.com/itm/198509370527?_skw=popcorn+bucket+2026&itmmeta=01M93TZAF9TAJBHWMBFZ1ESJZY&hash=item2e38149c9f:g:IPwAAeSwskFqh-5s&itmprp=enc%3AAQALAAAA8CHNgUiiE%2FjQhlDTaMiAde8aeVyDwC8%2FB8y3jAl0eoYuA9F5CsCGSgwfDWqn%2BApV%2Bc%2F0ex6aA6UsWRef%2F7gO0d8UGvXocissyd17rEEoGV9DZFsHLG3TKFS361wZPDckRuIycojsjlzvSlgk1NIYJ2RaVUMxQLR1WhD1AXKKvaCLq--EukTwa0N68zUaZ3YYjHMrpS0ys6KVfs8I9ozj%2BerHnMGStpCrjtSNuklzvCEOtYwuHn31B0mdyW%2Ftn14pGKgL0RE0bBszTxACjq3ZZS5Wl1xVQOmRdT0kOUPi9ZCcwGgodi592kr%2BJ6firrEriw%3D%3D%7Ctkp%3ABFBMhKj9-sho"
+   "link": "https://www.ebay.com/itm/198509370527?_skw=popcorn+bucket+2026&itmmeta=01M96DBZTXMMVSZ64DH5HRNVX5&hash=item2e38149c9f:g:IPwAAeSwskFqh-5s&itmprp=enc%3AAQALAAAA8CHNgUiiE%2FjQhlDTaMiAde%2B%2BTBkZACA0pUuWJnmyQccmYr0toxHGWQLZeeDL%2BQwa%2F2ZXW778r3JGZa%2B3LsJUvtvUypXK5KOwauUOffonFjQAEHvz2buNFWImHHk9dUaPmSr%2FzSYS3ujO5u28VPR%2BVWKdZoxInRoVYj6qGoSZbHJ4GCn3QGlCaZUHKvG84bTo3deirtcdgtRpvQ%2F6gz8VZ3XqL%2Bkdlupsf77hQVSmC0e8crn%2BF%2BWdYXwBjanbu9LYPn9r1TXm6UeqpqR5HsXtfp3cXyAFl8P8dbUIfdk7Yjl5H4e3O6HcSJJEJiSaQgnH3w%3D%3D%7Ctkp%3ABk9SR_r9r83JaA"
   },
   {
    "title": "Disney Parks 2026 Mickey Minnie Holiday Christmas Train Popcorn Bucket IN HAND",
    "price": 75.99,
-   "sold": 71,
+   "sold": 72,
    "watchers": 0,
-   "link": "https://www.ebay.com/itm/960154256313?_skw=popcorn+bucket+2026&itmmeta=01M93TZAF9J3933CWZSCKTZ2C8&hash=itemdf8da743b9:g:cmwAAeSwpVZq8P9x&itmprp=enc%3AAQALAAAA0CHNgUiiE%2FjQhlDTaMiAde%2FshCgYKOsHXkEnilcDTH9KLOoDSSZIlxuoP9DlBthiRQwhNqBya2uMvIVaA5wr245SQVUFuKielWYrcrJ2Xjpm%2BVPEjWf4x2mHq2dzY5Rez2HteLHEoKwrhuDC%2FnR1p0Pl7KKipPDyvMXk0hXo6euwoBg8VRvIj5SZqmPVlFeXoU5xEfpNCllLYUea8%2B7tRMRV2AyNT0%2BtGDEFxElLdV2KL2Anpou3X4ObfFtJUXzuMZE64pO3Hprd1qcF96JbG1s%3D%7Ctkp%3ABk9SR4So_frIaA"
+   "link": "https://www.ebay.com/itm/960154256313?_skw=popcorn+bucket+2026&itmmeta=01M96DBZTTSHBHMS4CBQRE2G75&hash=itemdf8da743b9:g:cmwAAeSwpVZq8P9x&itmprp=enc%3AAQALAAAA0CHNgUiiE%2FjQhlDTaMiAde%2FshCgYKOsHXkEnilcDTH9KLOoDSSZIlxuoP9DlBthiRVwFfbSpGsv3zNpvcues3D7snbpp87nc2ZtsisIH2NfbfWy0mS10PDeWfDeNPaalFcjhwtSWE2%2B1vja4EgxVFjfFnP%2Bjy8VmbdFcJQ%2FdOLFAMm96ASsjetaNP0Yo2jLX9HlqN8mAkkAY6rWtU7m4kRgsgNWP2uPZdH8nPmWWmb%2FvXyMmWiUGEaiox5QdBy6FQfXfgIUtFPFCr3wj97OjJpk%3D%7Ctkp%3ABk9SR_j9r83JaA"
   },
   {
    "title": "2026 Street Fighter Arcade Popcorn Bucket Tin NEW SHIPS NOW",
-   "price": 24.99,
+   "price": 17.99,
    "sold": 70,
    "watchers": 0,
-   "link": "https://www.ebay.com/itm/168790623020?_skw=popcorn+bucket+2026&itmmeta=01M93TZAFETSBNAPPCWMNJ4J3W&hash=item274cb4832c:g:WV4AAeSwfwBqzpeK&itmprp=enc%3AAQALAAAA8CHNgUiiE%2FjQhlDTaMiAde8n0sTcFVY0LCPf4CyRAgDm6gTEMmpEkd5%2F8BuSqFcGFI7Sjwu4RzJ1tr59l1yHVWso8%2FlGKN%2Fb7cxzuBLMAjvdeYchVuZzEUir3C768yt51411aNUMJ4xy%2FCayMnNHNk4aiREerVvXdARSM5fNGK4ehVmOvJeyCNfYI6CKWh%2B6kfFlShaJraATJ1W8d%2BkN47hmA1AwSBaAw7rtTrGbICAKfbpgxEsWg1foHnzJDus7NjQ%2BR%2B%2FlJ58hYV1ADzy2atogNzgkbIVZIcBW9LH7LGNkvdNsFQv0JCo%2FfjlgFy3CUA%3D%3D%7Ctkp%3ABk9SR4io_frIaA"
+   "link": "https://www.ebay.com/itm/168790623020?_skw=popcorn+bucket+2026&itmmeta=01M96DBZV1HX1PGSB1DAGCGHFC&hash=item274cb4832c:g:WV4AAeSwfwBqzpeK&itmprp=enc%3AAQALAAAA8CHNgUiiE%2FjQhlDTaMiAde8n0sTcFVY0LCPf4CyRAgDm6gTEMmpEkd5%2F8BuSqFcGFI7Sjwu4RzJ1tr59l1yHVWso8%2FlGKN%2Fb7cxzuBLMAjvdeYchVuZzEUir3C768yt51411aNUMJ4xy%2FCayMnNHNk6Vu1RLO6zzig5EHjHALwpIcGbjujOQOmpYFfBeUfKaGn%2FzMLfF676v7KdQvEjrTzx%2FSSMhJUn6DYPvYqKViNHnNCSoXHM9rO1pfKUyLW7Gu5qtx63VU7UNJQUpkMXHZ99svhzvL2fmwMyAdRjZgAKVlx28AP1YHsjuD8evnOklGg%3D%3D%7Ctkp%3ABk9SR_r9r83JaA"
+  },
+  {
+   "title": "Disney Parks Cars Lightning McQueen 20th Anniversary Popcorn Bucket Lights Up",
+   "price": 74.95,
+   "sold": 64,
+   "watchers": 0,
+   "link": "https://www.ebay.com/itm/800330345731?_skw=popcorn+bucket+2026&itmmeta=01M96DBZVG461H7CGB2PESQ1W9&hash=itemba5767ed03:g:6gQAAeSwB-dqVALr&itmprp=enc%3AAQALAAAA0CHNgUiiE%2FjQhlDTaMiAde8RdZlCVpLsKfuFDf%2F7VjQ1%2FutlVMnne18p%2FsFYFsm6FokgVRXp3SW0Jn%2BCiLU2iZEupyX%2FV%2BV3cO55H2iBdKDBeW2dwLUwP9EiUPBVBqTt1gbItBYL%2BVlGky%2FHVqTeYtmGPVr2vmsBt973k7oME1UlisBQAGXbr%2FLuRLLFG481%2B7lsa4MLM4nud9oiVE1Uozjfjw21dbQypqGsRMA2DHmkvGN2X3fSsZde1IoilVc%2BQbAKtcx2nDcx%2F4%2B7ZNoUiek%3D%7Ctkp%3ABk9SR4L-r83JaA"
   },
   {
    "title": "Masters of the Universe Skeletor Light Up Popcorn Bucket AMC He-MAN 2026 ships \u2b07",
    "price": 35.0,
    "sold": 47,
    "watchers": 0,
-   "link": "https://www.ebay.com/itm/327198465125?_skw=popcorn+bucket+2026&itmmeta=01M93TZAF8V0D0HQ3PJCC2QV6N&hash=item4c2e8c5c65:g:VhcAAeSw0sVqJKEq&itmprp=enc%3AAQALAAAA8CHNgUiiE%2FjQhlDTaMiAde90o4L7x44zUZVE0PiMpGDnuyf%2Fm1mhcfpdXsVckxUaS8zTSCf1e2R3AfFvYCOfv2egeAH7mIBFzSjx%2B8VAjCZDk2K3EWq0Is9NWNyVJwP%2BtCO8Viy26SjXso%2FoQJnCvI4ru66lnVYCAT6XNtN4YXjwgafUY4xaltm%2FGCAQa1QaelitY8tNAZHfXgZc%2F9JL1zbG8coFN3LHdsotgsPukqLRnC63CnbvuUl%2F5zeDC32c7luOPb5J0CZ7c7FNzbAotZh2y4oVbAzBfE4SRVcNsldW45whPAr8O79k8SMebuaQpA%3D%3D%7Ctkp%3ABk9SR4So_frIaA"
+   "link": "https://www.ebay.com/itm/327198465125?_skw=popcorn+bucket+2026&itmmeta=01M96DBZTVGFNHNMK15ZAHJYV0&hash=item4c2e8c5c65:g:VhcAAeSw0sVqJKEq&itmprp=enc%3AAQALAAAA0CHNgUiiE%2FjQhlDTaMiAde%2B0%2FVBnFfrpYr%2BmtNPZ0zpkAc5G40FjMQoGLHzhfVmqtbcvnLGQCwhmdctlQ7H%2B3CgQ7crsDy%2FPSMHvFy8gQrM5BMt7aLWo9h7Rhyl2YMJtHaQk%2BXEyg9Z3Ccm1Nxc36BdPYRO9TfKgbX8OmqgHY3A6FcHWTFf%2BOqUYS6L79ms5CD3vcupCt0ZaYTOrg3M9iQAW02L%2BIxy5464FEcll5yiWOjfF4te0AAo3Hm0U0RYZADv1lycuRIrN3iWVbXyhD0U%3D%7Ctkp%3ABk9SR_j9r83JaA"
   },
   {
    "title": "NEW\ud83c\udf842026 Disney Pixar Toy Story Gingerbread Christmas Popcorn Bucket",
    "price": 64.95,
-   "sold": 46,
+   "sold": 47,
    "watchers": 0,
-   "link": "https://www.ebay.com/itm/900059901270?_skw=popcorn+bucket+2026&itmmeta=01M93TZAFA78ZPNYKJP9SX55RZ&hash=itemd18fc02d56:g:Np4AAeSwrV1q7hFr&itmprp=enc%3AAQALAAAA8CHNgUiiE%2FjQhlDTaMiAde8pInBQRLU%2FSVnxtrNxUDUA8V9HAvIGE3%2Fq%2FoFq0GbxD9SNz6kobz4e%2Ffd2KmrFSPLbP47R0HzKPcWMedluxETypQaAP0ZlFiwWglK%2FIN4TWwUeG1pFrzlJ6MY03Cva1rFmyiNB%2BCflegVuk842bchUUEPWAcR4XYAngGLFP5zJHq%2FE9qvk5knaEgOi7dzLvQbEJieKbOlterZmiqr6QphAlx1SIxgJuUVu8eF95dJ12PAhCOfClp1yXcCahiVMLkG5HQnTCxrWzZoIeQW5q5qJoWowuQoYlhe%2B2mbKR0fAlA%3D%3D%7Ctkp%3ABk9SR4ao_frIaA"
-  },
-  {
-   "title": "Disney Parks 2026 Mickey Minnie Holiday Christmas Train Popcorn Bucket New",
-   "price": 73.95,
-   "sold": 29,
-   "watchers": 0,
-   "link": "https://www.ebay.com/itm/407339727464?_skw=popcorn+bucket+2026&itmmeta=01M93TZAF84AKYB5WJM90NMH97&hash=item5ed756fa68:g:yJwAAeSwY39q8PEF&itmprp=enc%3AAQALAAAA0CHNgUiiE%2FjQhlDTaMiAde8LxbElmAcrXd27gthTekDR0GcYAQEKhjeIVFJhy%2FQihbia9ANbd0650D8EfyAVQ33cFNTGrQJA8KO8cBMFPMnXr48iELCTWPeuMgamyEdgLOaW8d2rH%2F0DgEAMW2IS%2FzUJ3TiJqggPpZsm%2BXDvuwr3Qgxp9oDjjSNPtQfqtiek3%2Bk%2BWHGmMPGltoTTCHfCQ0%2FNgcKE%2B7zhw0bNf2KE5MSuCsF0BprtKpKvzyO3NIGYNWVk0oRL5nZTAN8Oh2jw3Io%3D%7Ctkp%3ABk9SR4So_frIaA"
+   "link": "https://www.ebay.com/itm/900059901270?_skw=popcorn+bucket+2026&itmmeta=01M96DBZTVDC2WP09TDQFZ6WHZ&hash=itemd18fc02d56:g:Np4AAeSwrV1q7hFr&itmprp=enc%3AAQALAAAA8CHNgUiiE%2FjQhlDTaMiAde8pInBQRLU%2FSVnxtrNxUDUA8V9HAvIGE3%2Fq%2FoFq0GbxD9SNz6kobz4e%2Ffd2KmrFSPLbP47R0HzKPcWMedluxETypQaAP0ZlFiwWglK%2FIN4TWwUeG1pFrzlJ6MY03Cva1rFK%2FItiBVRUAuHHaZWNYlJ07AR8mpWjUIlquLiQrvxy%2BHveYEIkVpvqWvGnO0B21HjytL3eYm3OTnsWBc0csr5rEOeqz8ULr4LGiQMzg6nWabFVupOMYasfCInZiX9fcdr%2B9imiTCGwb2wITSzmivaA1h0fiRNkK5RFz6mkehAMHA%3D%3D%7Ctkp%3ABk9SR_j9r83JaA"
   },
   {
    "title": "Practical Magic 2 Popcorn Bucket 2026 Ships Free Brand New",
    "price": 25.0,
    "sold": 27,
    "watchers": 0,
-   "link": "https://www.ebay.com/itm/158207446246?_skw=popcorn+bucket+2026&itmmeta=01M93TZAFCN95FDVFMXHQ48PAK&hash=item24d5e60ce6:g:c24AAeSw7SlqhOqT&itmprp=enc%3AAQALAAAA8CHNgUiiE%2FjQhlDTaMiAde%2BhkhbT2g%2FDN5ztnl4w6Iy%2Fzf%2BCfgXYOMvWBFOeFweyW8MppP44sIRh5ku2EP6889OPooDKHv0PPAW4GvEcEB%2FnNmWS55iWKbCJ%2FocATWrHBGvnfhc8FWzg8UnKrTDztNg0CQGT5hAmfI6xA7Yuvh0wF66d6gA77YhvUS5zVLD7c0d6NFh%2BUjapx3DodQJqFy9E0RBgC0Lv7COyhz%2Bz0FzW79YQW3hH7tK%2B198uSfarltThz%2BnitcDttFWPVT0IhcQYfqU8BfZ9fjCjel9cluy8C6I7hM92thFgQXn%2FCy0ruw%3D%3D%7Ctkp%3ABk9SR4ao_frIaA"
+   "link": "https://www.ebay.com/itm/158207446246?_skw=popcorn+bucket+2026&itmmeta=01M96DBZV78FZRPXSD4GJNX8DT&hash=item24d5e60ce6:g:c24AAeSw7SlqhOqT&itmprp=enc%3AAQALAAAA0CHNgUiiE%2FjQhlDTaMiAde994ZNWF4RjSF--H1q7duH2vzF3HDSfWSVvWOVsTnyvJd%2FJS19nBIU1BF%2B6%2FMi8CJdyaqDUVCA6%2FiJS5w7fPfU%2BsdmOaHq%2Fy%2FBj35hjrQGcXtDKZ0E%2FWK1d6ZE2l2ZtGmxlwkX%2FIY0LaABw%2BiFzvtLgTRjOCdJ2tx5EWR3cQmd0NObuT5H5EGauVoZ38NX003%2FaFINLakJSjNkYm5%2FqQ2A31C1VPKSKciEvqgG9KHIezhOtAD6S6Rs3QVdNfONl7vs%3D%7Ctkp%3ABk9SR_79r83JaA"
   },
   {
    "title": "Limited Scary Movie 6 Bong Popcorn Bucket - 2026 Theater Exclusive Collectible",
    "price": 44.89,
    "sold": 0,
    "watchers": 79,
-   "link": "https://www.ebay.com/itm/318608496813?_skw=popcorn+bucket+2026&itmmeta=01M93TZAFEGWCCQJ5MKMPRMDED&hash=item4a2e8bd8ad:g:upsAAeSw5eRqXcOE&itmprp=enc%3AAQALAAAA0CHNgUiiE%2FjQhlDTaMiAde%2Fz9RQ2TLjoZgbue1PN0BMgmZFKV8oAZofGytv%2B36Qwry9Jc%2Bg9CdUhwqrbBZePmSXa4FpTe%2FG%2B1BhYRhe%2FqRyY9QDhKi09buiN65J3Pewklx7IXB9jojeR%2BcPxPA8V9YFKFJXQErewK7afYW7HyB8vZNxe3a81qOzWtmFMq3S2yGarGO9blNHuoSspcIN5N%2B2bi6ED9Yha11YuqJfmq3rccb5%2FE1m81iM1W%2FzMaSaezYOwPWkJRBPufK0tXOo2YK8%3D%7Ctkp%3ABk9SR4io_frIaA"
+   "link": "https://www.ebay.com/itm/318608496813?_skw=popcorn+bucket+2026&itmmeta=01M96DBZV2DMPSTVBRTKH1T9SQ&hash=item4a2e8bd8ad:g:upsAAeSw5eRqXcOE&itmprp=enc%3AAQALAAAA0CHNgUiiE%2FjQhlDTaMiAde%2Fz9RQ2TLjoZgbue1PN0BMgmZFKV8oAZofGytv%2B36Qwr69SOFxXCILAr%2F7qfo8D74yBtJ57kIrcVaHSNNxnkBZLsaZ8xEuUWywLtvMkRCdBoCFp6LL78FY454fVokDffZ0GqbpYuLVZv1yHucHkil2iukmfkRvQPmOuvuJs5s85XNEv%2BkI8ATg7uBtEq%2BtXHu1QdAtacD6RgRgkKf1adU5ktkBNRibxu6CWg2zZxGS8ieGW96rrGYLsFxVWbqmHyPo%3D%7Ctkp%3ABk9SR_z9r83JaA"
+  },
+  {
+   "title": "Disney Jack Skellington Nightmare Before Christmas (2026) Popcorn Bucket IN HAND",
+   "price": 39.95,
+   "sold": 0,
+   "watchers": 78,
+   "link": "https://www.ebay.com/itm/278397439369?_skw=popcorn+bucket+2026&itmmeta=01M96DBZTT17R7QH3HJVM7X7X2&hash=item40d1c7cd89:g:HbUAAeSw~CZqsf1~&itmprp=enc%3AAQALAAAA0CHNgUiiE%2FjQhlDTaMiAde%2FsSDZ%2BCdLbW8TV89pICWfapTFi%2Fp8NQKcW7rtiREJbesL9zmqlYQXTtefI%2FJJSlVzO5fL0w9lIMywjGtIS4om26DVKSanTAX0DCaQkqPqWDA9vo4xQ027L8dtW6uA2%2BxaWnTPsFhdXRQsfwRHTEdVrQT2ZExeGJaJASyFOE9Op5jN3WliNlKYhWQTmHt7GJCuV%2FqWe1Uk%2B%2B3%2BdhcAeJ6luaaHvtJWdUkIurB5pJEENzXJs5WlSpNN1v4XybFx4nsY%3D%7Ctkp%3ABlBMUPj9r83JaA"
   },
   {
    "title": "Disney Parks 2026 EPCOT Figment Holiday Sweater Popcorn Bucket NEW PRESALE",
    "price": 65.0,
    "sold": 26,
    "watchers": 0,
-   "link": "https://www.ebay.com/itm/860177205882?_skw=popcorn+bucket+2026&itmmeta=01M93TZAFCS17K43TY3S41ZAR4&hash=itemc8468e8a7a:g:FAMAAeSwxKhq9hYL&itmprp=enc%3AAQALAAAA8CHNgUiiE%2FjQhlDTaMiAde%2BDMOdHrqRNkHBlTQ6Jcsgv7Qa0ZFk1Ydk%2FDAb4x2HjzIqKt%2BXWLJ3Kzgh5f910XBerLt8Xg%2FyPHUrZ1WqqeaNL7fM3j0ERIwXhbJbCRGF0bb%2B5zNoaDQrzQMyJikW3Tx7EecQvXbhh8pDduvQRlUlKOjk0SdFBPk9cuAiR7keoLnZc8ucuIqTaqjfpUTilSi2tKKIjXFZWvs8JZ38uX45o%2FPaVvqKCAoq%2BioWx56r6XZTBfXlEcu2JOS25Z81HmLG8MO4MdsyonlNWhTz4CLTLLqkEA2RONYaxuueucY5LVA%3D%3D%7Ctkp%3ABFBMhqj9-sho"
-  },
-  {
-   "title": "Disney Jack Skellington Nightmare Before Christmas (2026) Popcorn Bucket IN HAND",
-   "price": 39.95,
-   "sold": 0,
-   "watchers": 73,
-   "link": "https://www.ebay.com/itm/278397439369?_skw=popcorn+bucket+2026&itmmeta=01M93TZAF7HZBQEGZ6N3W721BZ&hash=item40d1c7cd89:g:HbUAAeSw~CZqsf1~&itmprp=enc%3AAQALAAAA0CHNgUiiE%2FjQhlDTaMiAde%2FsSDZ%2BCdLbW8TV89pICWfahpPSNMSX5e49kxeAgoDD1cZiin0q%2BLrQIF%2BPJcJ1qTG8%2Bzpf6pdNKxQF2tXtRgSwgNdQnA37QrJok18WYftMh6bWTB5yZqQVAr1C4WcvVfEWGSmOyOlaSGSA3RYvDDA63pmSRprOV7wwv5KATfcMR6UYJ9t6eIZlHBfMfIweRttQAC07dBhVjyJDD79Fu97w%2B4XJ6uxQ2Utwe3RYrHKVfHyvD7d6tp4bmyDBCSLc8jY%3D%7Ctkp%3ABlBMUIKo_frIaA"
+   "link": "https://www.ebay.com/itm/860177205882?_skw=popcorn+bucket+2026&itmmeta=01M96DBZTWHFZAF5B0GV4K14HP&hash=itemc8468e8a7a:g:FAMAAeSwxKhq9hYL&itmprp=enc%3AAQALAAAA8CHNgUiiE%2FjQhlDTaMiAde%2BDMOdHrqRNkHBlTQ6Jcsgv7Qa0ZFk1Ydk%2FDAb4x2HjzIqKt%2BXWLJ3Kzgh5f910XBerLt8Xg%2FyPHUrZ1WqqeaNL7fM3j0ERIwXhbJbCRGF0bb%2B5zNoaDQrzQMyJikW3Tx5JP%2FxyxDi98tYTZd4143iEA75uILADH%2F1muGm%2BlneiQC3CniC48B%2BHWETGdB0L7Ynk%2BIu3PPqZ8hxjTiZs6BBGCvO753pAeNMgvBKgTYkANgPk6PafdFQpyHgJk8Vru36ANDqjpWw52OZFxlGj4MbHiwZT%2BuI2BCllwyPLG3TtQQ%3D%3D%7Ctkp%3ABFBM-P2vzclo"
   }
  ],
  "trends": [
   {
    "q": "dune popcorn bucket",
-   "current": 14.4,
-   "change_pct": 26,
+   "current": 14.9,
+   "change_pct": 23,
    "series": [
-    2,
+    0,
     0,
     4,
-    2,
     0,
     0,
     3,
     60,
     100,
     50,
-    25,
-    21,
-    14,
+    27,
+    20,
     15,
-    10,
+    15,
+    13,
     11,
     14,
-    15,
-    9,
-    7,
+    13,
+    10,
     8,
+    6,
     7,
-    8,
-    9,
-    5,
     7,
-    4,
+    7,
+    7,
     8,
     5,
-    9,
+    6,
+    6,
+    10,
     8,
     8,
     7,
     6,
-    7,
+    6,
     8,
     23,
     21,
     14,
     11,
     13,
-    13,
+    14,
     17,
     20,
-    13
-   ]
-  },
-  {
-   "q": "doomsday popcorn bucket",
-   "current": 12.1,
-   "change_pct": 41,
-   "series": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    18,
-    20,
-    6,
-    8,
-    4,
-    3,
-    4,
-    5,
-    5,
-    5,
-    7,
-    4,
-    3,
-    0,
-    3,
-    5,
-    5,
-    4,
-    4,
-    4,
-    7,
-    6,
-    4,
-    5,
-    5,
-    8,
-    7,
-    6,
-    11,
-    14,
-    9,
-    9,
-    8,
-    10,
-    11,
-    18,
     17,
     12
    ]
   },
   {
+   "q": "doomsday popcorn bucket",
+   "current": 13.4,
+   "change_pct": 47,
+   "series": [
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    18,
+    20,
+    4,
+    8,
+    3,
+    3,
+    4,
+    5,
+    5,
+    6,
+    7,
+    5,
+    3,
+    4,
+    5,
+    4,
+    5,
+    6,
+    4,
+    5,
+    8,
+    8,
+    5,
+    4,
+    5,
+    8,
+    7,
+    6,
+    11,
+    14,
+    9,
+    9,
+    8,
+    10,
+    12,
+    18,
+    17,
+    16,
+    13
+   ]
+  },
+  {
    "q": "hunger games popcorn bucket",
    "current": 1.6,
-   "change_pct": -69,
+   "change_pct": -60,
    "series": [
     0,
     0,
     0,
     0,
     0,
-    0,
     4,
-    4,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    3,
-    0,
-    0,
-    3,
-    3,
-    0,
-    3,
-    3,
-    3,
     5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    4,
+    2,
+    0,
+    3,
+    3,
+    4,
+    4,
     10,
-    14,
     15,
-    18,
+    16,
+    20,
     11,
     6,
     4,
@@ -795,54 +804,54 @@
     3,
     2,
     2,
+    2,
     1,
     1,
-    1,
+    2,
     1
    ]
   },
   {
    "q": "godzilla popcorn bucket",
-   "current": 2.7,
-   "change_pct": -39,
+   "current": 2.4,
+   "change_pct": -44,
    "series": [
-    8,
-    7,
     6,
-    11,
-    7,
-    7,
     6,
-    13,
-    21,
+    10,
+    7,
+    7,
     8,
-    11,
+    14,
+    20,
+    12,
+    10,
     15,
     37,
     66,
-    61,
+    63,
     88,
-    83,
-    59,
+    81,
+    58,
     30,
     25,
-    20,
-    19,
-    18,
-    14,
+    23,
+    17,
+    17,
     15,
-    7,
+    15,
     9,
-    11,
-    4,
-    7,
+    9,
+    10,
     6,
     6,
+    8,
+    5,
     5,
     4,
     4,
     4,
-    4,
+    5,
     4,
     4,
     2,
@@ -850,6 +859,7 @@
     2,
     3,
     3,
+    2,
     2
    ]
   },
@@ -869,19 +879,19 @@
     0,
     0,
     0,
-    0,
-    0,
-    2,
     3,
-    6,
+    3,
+    3,
+    5,
+    3,
     4,
-    4,
+    0,
+    0,
+    0,
+    0,
+    0,
     0,
     3,
-    0,
-    0,
-    0,
-    0,
     0,
     0,
     0,
