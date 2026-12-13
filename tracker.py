@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 """Bucket Watch resale tracker.
 
-Pulls live eBay listings (asks, "X sold" counts, watchers, bids) and Google Trends
-interest through SerpApi's MCP endpoint, then estimates resale profit per bucket.
-The SerpApi key is injected by the session's network proxy as a Bearer header;
-this script never handles it.
+Pulls live eBay listings (asks, sold counts, bids) and Google Trends interest, then
+estimates resale profit per bucket.
+
+eBay data:
+  * EBAY_CLIENT_ID + EBAY_CLIENT_SECRET set: eBay's free official Browse API
+    (listing prices plus eBay's estimated quantity sold per listing). No monthly cap.
+  * Otherwise: eBay results through SerpApi (1 search per bucket).
+Google Trends always comes through SerpApi (1 search per run); if that fails the run continues.
+
+Buckets phase out on their own: a bucket stops being tracked once its movie has been out
+KEEP_DAYS days AND the last run said it isn't worth flipping ("skip").
 
 Two ways to reach SerpApi:
   * GitHub Actions / your own computer: set SERPAPI_KEY and it calls serpapi.com directly.
@@ -32,11 +39,16 @@ ITEMS = [
    "q":"sentinel popcorn bucket doomsday","must":["sentinel"],"exclude":["cup","drink","vessel"]},
   {"id":"doom-statue","name":"Doomsday: Doctor Doom statue","chain":"All chains","store":"Regal Lynbrook","sale":"2026-12-17","retail":60,
    "q":"doctor doom statue popcorn bucket","must":["doom"],"also":["statue","bust"],"exclude":["throne","led","sentinel","combo"]},
+  {"id":"dune-imax","name":"Dune: Part Three IMAX projector bucket","chain":"IMAX (online)","store":"IMAX Fan Shop online","sale":"2026-12-18","retail":50,
+   "q":"imax projector popcorn bucket dune","must":["imax"],"also":["projector","70mm"]},
   {"id":"godzilla","name":"Godzilla Minus Zero giant figure bucket","chain":"AMC / Regal","store":"Regal Lynbrook","sale":"2026-11-06","retail":99,
    "q":"godzilla minus zero popcorn bucket","must":["godzilla"],"also":["giant","3d","19"],"exclude":["ghidorah","tin"]},
+  {"id":"hg-tin","name":"Hunger Games: book tin","chain":"Regal","store":"Regal Lynbrook","sale":"2026-11-18","retail":30,
+   "q":"hunger games sunrise reaping popcorn","must":["hunger"],"also":["tin","bucket","book"]},
 ]
+KEEP_DAYS = 21   # after this many days on sale, a bucket is dropped once it stops being a profitable flip
 GLOBAL_EXCLUDE = ["poster","sticker","pin ","keychain","magnet","lot of","full set","print","shirt","card","replacement lid","lid only","3d print","stl","decal","photo"]
-TRENDS = ["dune popcorn bucket","doomsday popcorn bucket","godzilla popcorn bucket","sandworm popcorn bucket","doctor doom popcorn bucket"]
+TRENDS = ["dune popcorn bucket","doomsday popcorn bucket","godzilla popcorn bucket","hunger games popcorn bucket","imax popcorn bucket"]
 DISCOVER_Q = "popcorn bucket 2026"
 
 searches_used = 0
@@ -47,6 +59,59 @@ def _ctx():
 CTX = _ctx()
 
 KEY = os.environ.get("SERPAPI_KEY", "").strip()
+EBAY_ID = os.environ.get("EBAY_CLIENT_ID", "").strip()
+EBAY_SECRET = os.environ.get("EBAY_CLIENT_SECRET", "").strip()
+USE_EBAY_API = bool(EBAY_ID and EBAY_SECRET)
+EBAY_API = "https://api.ebay.com"
+ebay_calls = 0
+_ebay_token = None
+
+def ebay_token():
+    global _ebay_token
+    if _ebay_token: return _ebay_token
+    import base64
+    basic = base64.b64encode(f"{EBAY_ID}:{EBAY_SECRET}".encode()).decode()
+    body = urllib.parse.urlencode({"grant_type":"client_credentials","scope":"https://api.ebay.com/oauth/api_scope"}).encode()
+    req = urllib.request.Request(EBAY_API+"/identity/v1/oauth2/token", data=body, method="POST",
+        headers={"Authorization":"Basic "+basic, "Content-Type":"application/x-www-form-urlencoded"})
+    try:
+        with urllib.request.urlopen(req, timeout=30, context=CTX) as r:
+            _ebay_token = json.loads(r.read().decode())["access_token"]
+    except urllib.error.HTTPError as e:
+        raise QuotaError(f"eBay rejected the app keys (HTTP {e.code}). Check EBAY_CLIENT_ID / EBAY_CLIENT_SECRET are the Production keyset.")
+    return _ebay_token
+
+def ebay_get(path, params=None):
+    global ebay_calls
+    url = EBAY_API + path + ("?" + urllib.parse.urlencode(params) if params else "")
+    req = urllib.request.Request(url, headers={"Authorization":"Bearer "+ebay_token(),
+        "X-EBAY-C-MARKETPLACE-ID":"EBAY_US", "Accept":"application/json"})
+    ebay_calls += 1
+    with urllib.request.urlopen(req, timeout=30, context=CTX) as r:
+        return json.loads(r.read().decode())
+
+def ebay_search(q, keep=lambda title: True, enrich=50):
+    """Search eBay, then look up sold counts for the matching listings. Returns SerpApi-shaped results."""
+    d = ebay_get("/buy/browse/v1/item_summary/search", {"q":q, "limit":"200"})
+    rows = []
+    for it in d.get("itemSummaries", []):
+        title = it.get("title") or ""
+        if not keep(title): continue
+        price = (it.get("price") or it.get("currentBidPrice") or {}).get("value")
+        ship = ((it.get("shippingOptions") or [{}])[0].get("shippingCost") or {}).get("value")
+        opts = it.get("buyingOptions") or []
+        rows.append({"title":title, "price":{"extracted":float(price)} if price else {},
+            "shipping":{"extracted":float(ship)} if ship else {}, "bids":it.get("bidCount") or 0,
+            "buying_format":"auction" if "AUCTION" in opts else "buy_it_now",
+            "link":(it.get("itemWebUrl") or "").split("?")[0], "_id":it.get("itemId"),
+            "extracted_quantity_sold":0, "extracted_watchers":0})
+    for r in rows[:enrich]:   # sold counts live on the item detail
+        try:
+            det = ebay_get("/buy/browse/v1/item/" + urllib.parse.quote(r["_id"], safe=""))
+            r["extracted_quantity_sold"] = sum((a.get("estimatedSoldQuantity") or 0) for a in det.get("estimatedAvailabilities") or [])
+        except Exception as e:
+            print("  item detail failed:", e, file=sys.stderr)
+    return {"search_metadata":{"status":"Success"}, "organic_results":rows}
 
 class QuotaError(RuntimeError):
     pass
@@ -195,11 +260,13 @@ def analyze(item, data):
 
 def trends():
     global searches_used
+    if not KEY and USE_EBAY_API:
+        return []   # no SerpApi key on this machine
     try:
         d = mcp_search({"engine":"google_trends","q":",".join(TRENDS),"date":"today 3-m","data_type":"TIMESERIES"})
         if not KEY: searches_used += 1
-    except Exception as e:
-        print("  trends failed:", e, file=sys.stderr); return []
+    except Exception as e:  # includes QuotaError: trends are nice to have, never worth failing the run
+        print("  trends skipped:", e, file=sys.stderr); return []
     tl = d.get("interest_over_time", {}).get("timeline_data", [])
     out = []
     for i, q in enumerate(TRENDS):
@@ -221,32 +288,69 @@ def discover(data):
     rows.sort(key=lambda r:(r["sold"]*3 + r["watchers"]), reverse=True)
     return [r for r in rows if r["sold"] or r["watchers"]][:10]
 
+def active_items(out_path):
+    """Drop buckets that have been on sale KEEP_DAYS+ days and were not worth flipping last run."""
+    try: prev_data = json.load(open(out_path))
+    except Exception: prev_data = {}
+    prev = {i["id"]: i for i in prev_data.get("items", [])}
+    already = {r["id"]: r for r in prev_data.get("retired", [])}
+    today = datetime.now(timezone.utc).date()
+    keep, retired = [], []
+    for it in ITEMS:
+        age = (today - datetime.fromisoformat(it["sale"]).date()).days
+        last = prev.get(it["id"], {})
+        if it["id"] in already:          # once phased out, it stays out
+            retired.append(already[it["id"]])
+        elif age > KEEP_DAYS and last.get("verdict") == "skip":
+            retired.append({"id":it["id"], "name":it["name"],
+                "reason":f"on sale {age} days and last check put profit at ${last.get('profit') or 0:.0f}"})
+        else:
+            keep.append(it)
+    return keep, retired
+
 def main(out_path):
     import urllib.parse  # noqa
+    global ITEMS
     raw_path = os.path.join(os.path.dirname(os.path.abspath(out_path)), "raw_results.json")
+    ITEMS, retired = active_items(out_path)
     if "--reuse" in sys.argv and os.path.exists(raw_path):
         results = json.load(open(raw_path))
-        return finish(out_path, results)
-    jobs = [(it["id"], {"engine":"ebay","_nkw":it["q"],"_ipg":"120"}) for it in ITEMS]
-    jobs.append(("discover", {"engine":"ebay","_nkw":DISCOVER_Q,"_ipg":"120"}))
-    print("Submitting", len(jobs), "eBay searches", file=sys.stderr)
-    for _, p in jobs: submit_async(p)
-    if not KEY: time.sleep(90)
+        return finish(out_path, results, retired)
+    if not USE_EBAY_API and os.environ.get("BW_SCHEDULED") == "1" and datetime.now(timezone.utc).weekday() not in (0, 3):
+        print("No eBay API keys yet, so scheduled runs only search through SerpApi on Mondays and Thursdays. Skipping today.", file=sys.stderr)
+        sys.exit(0)
     results = {}
-    try:
-        for jid, p in jobs:
-            results[jid] = fetch_slow(p, jid)
-    except QuotaError as e:
-        print(f"::error::SerpApi refused the search: {e}. Keeping the last good data. "
-              "This usually means the plan is out of searches for the month.", file=sys.stderr)
-        sys.exit(2)
-    for jid, p in jobs:  # second pass (relay mode only): these finished server-side, so the re-read is a free cached result
-        if results[jid] is None and not KEY:
-            results[jid] = fetch_slow(p, jid)
+    if USE_EBAY_API:
+        print(f"Searching eBay's API for {len(ITEMS)} buckets", file=sys.stderr)
+        try:
+            for it in ITEMS:
+                try: results[it["id"]] = ebay_search(it["q"], keep=lambda t, it=it: relevant(it, t))
+                except QuotaError: raise
+                except Exception as e: print(f"  {it['id']}: failed ({e})", file=sys.stderr); results[it["id"]] = None
+            try: results["discover"] = ebay_search(DISCOVER_Q, keep=lambda t: "popcorn" in t.lower() and not any(w in t.lower() for w in GLOBAL_EXCLUDE), enrich=80)
+            except Exception as e: print("  discover failed:", e, file=sys.stderr)
+        except QuotaError as e:
+            print(f"::error::{e} Keeping the last good data.", file=sys.stderr); sys.exit(2)
+    else:
+        jobs = [(it["id"], {"engine":"ebay","_nkw":it["q"],"_ipg":"120"}) for it in ITEMS]
+        jobs.append(("discover", {"engine":"ebay","_nkw":DISCOVER_Q,"_ipg":"120"}))
+        print("Submitting", len(jobs), "eBay searches through SerpApi", file=sys.stderr)
+        for _, p in jobs: submit_async(p)
+        if not KEY: time.sleep(90)
+        try:
+            for jid, p in jobs:
+                results[jid] = fetch_slow(p, jid)
+        except QuotaError as e:
+            print(f"::error::SerpApi refused the search: {e}. Keeping the last good data. "
+                  "This usually means the plan is out of searches for the month.", file=sys.stderr)
+            sys.exit(2)
+        for jid, p in jobs:  # second pass (relay mode only): these finished server-side, so the re-read is a free cached result
+            if results[jid] is None and not KEY:
+                results[jid] = fetch_slow(p, jid)
     json.dump(results, open(raw_path, "w"))
-    finish(out_path, results)
+    finish(out_path, results, retired)
 
-def finish(out_path, results):
+def finish(out_path, results, retired=()):
     got = sum(1 for it in ITEMS if results.get(it["id"]))
     if got < max(1, len(ITEMS)//2):
         print(f"::error::Only {got} of {len(ITEMS)} eBay searches came back. Keeping the last good data.", file=sys.stderr)
@@ -255,10 +359,11 @@ def finish(out_path, results):
     items.sort(key=lambda r: r["score"], reverse=True)
     tr = trends()  # run first so its search is counted
     data = {"updated":datetime.now(timezone.utc).isoformat(timespec="minutes"),
-            "searches_used":searches_used,"fee_pct":EBAY_FEE,
-            "items":items,"hot":discover(results.get("discover")),"trends":tr}
+            "source":"eBay API" if USE_EBAY_API else "SerpApi",
+            "searches_used":searches_used,"ebay_calls":ebay_calls,"fee_pct":EBAY_FEE,
+            "items":items,"retired":list(retired),"hot":discover(results.get("discover")),"trends":tr}
     json.dump(data, open(out_path,"w"), indent=1)
-    print("Wrote", out_path, "| searches:", data["searches_used"], file=sys.stderr)
+    print("Wrote", out_path, "| SerpApi searches:", searches_used, "| eBay API calls:", ebay_calls, file=sys.stderr)
 
 if __name__ == "__main__":
     import urllib.parse

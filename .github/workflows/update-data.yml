@@ -2,7 +2,7 @@ name: Update resale data
 
 on:
   schedule:
-    - cron: "47 11 * * 1,4"   # 6:47 AM Eastern (standard time), Mondays and Thursdays. About 8 searches a run.
+    - cron: "47 11 * * *"   # 6:47 AM Eastern (standard time), daily. eBay's API is free; Google Trends uses 1 SerpApi search.
   workflow_dispatch:         # the page's Refresh button and the Actions tab both use this
 
 permissions:
@@ -25,10 +25,13 @@ jobs:
 
       - name: Pull eBay + Google Trends data
         env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          BW_SCHEDULED: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: |
-          if [ -z "$SERPAPI_KEY" ]; then
-            echo "::error::Add your SerpApi key as a repository secret named SERPAPI_KEY (Settings > Secrets and variables > Actions)."
+          if [ -z "$EBAY_CLIENT_ID$SERPAPI_KEY" ]; then
+            echo "::error::Add your eBay keys (EBAY_CLIENT_ID and EBAY_CLIENT_SECRET) as repository secrets (Settings > Secrets and variables > Actions)."
             exit 1
           fi
           python3 tracker.py data.json
