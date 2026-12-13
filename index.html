@@ -449,7 +449,7 @@ $("#flips").innerHTML = FLIPS.map((f,i)=>{
       <a href="${sold(f.q)}" target="_blank" rel="noopener">eBay sold listings →</a></div>
     <div class="nums">Retail <b>$${f.retail[0]}–${f.retail[1]}</b>Resale est. <b>$${f.resale[0]}–${f.resale[1]}</b>Profit each <b class="net ${m<10?"neg":""}">${lo<0?"−$"+Math.abs(lo):"$"+lo} to $${hi}</b></div></div>`;
 }).join("");
-// ---- Live data (written daily by the tracker into data.json next to this page) ----
+// ---- Live data (written by the tracker into data.json each time Refresh runs a search, saved next to this page) ----
 const money = v => v==null ? "–" : "$"+Math.round(v);
 const esc = s => String(s??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const safeUrl = u => /^https:\/\/(www\.)?ebay\.com\//.test(u||"") ? u : "#";

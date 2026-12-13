@@ -13,7 +13,7 @@ Tracks collectible movie-theater popcorn buckets: which ones are worth flipping 
    - `EBAY_CLIENT_ID` and `EBAY_CLIENT_SECRET` – the Production App ID and Cert ID from https://developer.ebay.com/my/keys (free, 5,000 calls a day).
    - `SERPAPI_KEY` – optional, only for the Google Trends charts (1 search a run). From https://serpapi.com/manage-api-key.
 2. **Turn on GitHub Pages** – **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch `main`, folder `/ (root)`, Save. After a minute the page is live at `https://<your-username>.github.io/<repo-name>/`.
-3. **Test the daily update** – **Actions → Update resale data → Run workflow**. It takes about 2 minutes and commits a fresh `data.json`.
+3. **Test an update** – **Actions → Update resale data → Run workflow**. It takes about 2 minutes and commits a fresh `data.json`.
 
 ## Put it on your Google Site
 
@@ -22,7 +22,7 @@ Tracks collectible movie-theater popcorn buckets: which ones are worth flipping 
 3. Paste `https://<your-username>.github.io/<repo-name>/` and choose **Whole page**. Click **Insert**.
 4. Drag the embed's corner to make it full width and tall (about 2000 px). Click **Publish**.
 
-The embed updates on its own every day because it shows the live GitHub Pages page.
+The button always opens the live GitHub Pages page, so it shows the latest saved prices.
 
 ## Run it yourself
 
@@ -30,7 +30,7 @@ The embed updates on its own every day because it shows the live GitHub Pages pa
 EBAY_CLIENT_ID=... EBAY_CLIENT_SECRET=... SERPAPI_KEY=... python3 tracker.py data.json
 ```
 
-With the eBay keys, each run uses at most a few hundred eBay API calls (the free limit is 5,000 a day) and 1 SerpApi search for Trends, so it runs every day at 11:47 UTC (6:47 AM New York time in winter) and Refresh can be tapped freely. Without eBay keys it falls back to SerpApi for everything (about 8 searches a run) and only runs on Mondays and Thursdays. If a service runs out of searches, the run stops and the page keeps the last good data.
+Searches run **only when you tap Refresh** on the page (or **Run workflow** in the Actions tab). There is no automatic schedule. With the eBay keys, each run uses at most a few hundred eBay API calls (the free limit is 5,000 a day) and 1 SerpApi search for the Trends charts. Without eBay keys it uses SerpApi for everything, about 8 searches a run. If a service runs out of searches, the run stops and the page keeps the last good data.
 
 **Phase-out:** a bucket stops being tracked once it has been on sale more than 21 days and its last check said Skip. The page also hides a movie once it has been out 3+ weeks and none of its buckets is Buy or Maybe.
 

@@ -1,9 +1,7 @@
 name: Update resale data
 
 on:
-  schedule:
-    - cron: "47 11 * * *"   # 6:47 AM Eastern (standard time), daily. eBay's API is free; Google Trends uses 1 SerpApi search.
-  workflow_dispatch:         # the page's Refresh button and the Actions tab both use this
+  workflow_dispatch:         # runs only when you tap Refresh on the page (or Run workflow in the Actions tab)
 
 permissions:
   contents: write
