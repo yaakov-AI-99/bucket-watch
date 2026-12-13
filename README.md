@@ -28,7 +28,7 @@ The embed updates on its own every day because it shows the live GitHub Pages pa
 SERPAPI_KEY=your_key python3 tracker.py data.json
 ```
 
-Each run uses about 10 SerpApi searches (about 300 a month on a daily schedule).
+Each run uses about 8 SerpApi searches. It runs Mondays and Thursdays (about 70 a month), which leaves room on the free plan for Refresh taps. If SerpApi runs out of searches, the run stops right away and the page keeps the last good data.
 
 ## How profit is estimated
 

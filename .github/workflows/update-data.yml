@@ -2,13 +2,8 @@ name: Update resale data
 
 on:
   schedule:
-    - cron: "47 11 * * *"   # 6:47 AM Eastern (standard time), every day
-  workflow_dispatch:         # lets you run it by hand from the Actions tab
-  push:                      # also runs when the tracker or this workflow changes
-    branches: [main]
-    paths:
-      - tracker.py
-      - .github/workflows/update-data.yml
+    - cron: "47 11 * * 1,4"   # 6:47 AM Eastern (standard time), Mondays and Thursdays. About 8 searches a run.
+  workflow_dispatch:         # the page's Refresh button and the Actions tab both use this
 
 permissions:
   contents: write

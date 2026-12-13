@@ -13,7 +13,7 @@ Two ways to reach SerpApi:
 
 Usage: python3 tracker.py out.json [--reuse]
 """
-import json, os, ssl, statistics, sys, time, urllib.request, urllib.parse, math
+import json, os, ssl, statistics, sys, time, urllib.request, urllib.parse, urllib.error, math
 from datetime import datetime, timezone
 
 MCP = "https://mcp.serpapi.com/mcp"
@@ -32,15 +32,11 @@ ITEMS = [
    "q":"sentinel popcorn bucket doomsday","must":["sentinel"],"exclude":["cup","drink","vessel"]},
   {"id":"doom-statue","name":"Doomsday: Doctor Doom statue","chain":"All chains","store":"Regal Lynbrook","sale":"2026-12-17","retail":60,
    "q":"doctor doom statue popcorn bucket","must":["doom"],"also":["statue","bust"],"exclude":["throne","led","sentinel","combo"]},
-  {"id":"hg-tin","name":"Hunger Games: book tin","chain":"Regal","store":"Regal Lynbrook","sale":"2026-11-18","retail":30,
-   "q":"hunger games sunrise reaping popcorn","must":["hunger"],"also":["tin","bucket","book"]},
   {"id":"godzilla","name":"Godzilla Minus Zero giant figure bucket","chain":"AMC / Regal","store":"Regal Lynbrook","sale":"2026-11-06","retail":99,
    "q":"godzilla minus zero popcorn bucket","must":["godzilla"],"also":["giant","3d","19"],"exclude":["ghidorah","tin"]},
-  {"id":"cat-fishbowl","name":"Cat in the Hat Fishbowl","chain":"Regal","store":"Regal Lynbrook","sale":"2026-11-05","retail":25,
-   "q":"cat in the hat fishbowl popcorn bucket","must":["fish"],"also":["cat","hat","seuss"]},
 ]
 GLOBAL_EXCLUDE = ["poster","sticker","pin ","keychain","magnet","lot of","full set","print","shirt","card","replacement lid","lid only","3d print","stl","decal","photo"]
-TRENDS = ["dune popcorn bucket","doomsday popcorn bucket","hunger games popcorn bucket","godzilla popcorn bucket","cat in the hat popcorn bucket"]
+TRENDS = ["dune popcorn bucket","doomsday popcorn bucket","godzilla popcorn bucket","sandworm popcorn bucket","doctor doom popcorn bucket"]
 DISCOVER_Q = "popcorn bucket 2026"
 
 searches_used = 0
@@ -52,12 +48,41 @@ CTX = _ctx()
 
 KEY = os.environ.get("SERPAPI_KEY", "").strip()
 
+class QuotaError(RuntimeError):
+    pass
+
+def _get(url, timeout=60):
+    with urllib.request.urlopen(url, timeout=timeout, context=CTX) as r:
+        return json.loads(r.read().decode())
+
+def _check(d):
+    err = d.get("error") or ""
+    if err:
+        if any(w in err.lower() for w in ("run out of searches", "searches per month", "plan", "limit", "invalid api key")):
+            raise QuotaError(err)
+        raise RuntimeError(err)
+    return d
+
 def direct_search(params, timeout=120):
-    q = urllib.parse.urlencode({k: v for k, v in params.items() if k != "async"} | {"api_key": KEY})
-    with urllib.request.urlopen("https://serpapi.com/search.json?" + q, timeout=timeout, context=CTX) as r:
-        d = json.loads(r.read().decode())
-    if d.get("error"):
-        raise RuntimeError(d["error"])
+    """Costs exactly one SerpApi search. Waiting for slow eBay results uses the free search archive, not new searches."""
+    global searches_used
+    q = urllib.parse.urlencode({k: v for k, v in params.items() if k != "async"} | {"api_key": KEY, "async": "true"})
+    try:
+        d = _check(_get("https://serpapi.com/search.json?" + q))
+    except urllib.error.HTTPError as e:
+        try: body = json.loads(e.read().decode())
+        except Exception: body = {"error": f"HTTP {e.code}"}
+        _check(body); raise
+    searches_used += 1
+    sid = d.get("search_metadata", {}).get("id")
+    status = d.get("search_metadata", {}).get("status")
+    t0 = time.time()
+    while status not in ("Success", "Error") and time.time() - t0 < 300:
+        time.sleep(5)
+        d = _get(f"https://serpapi.com/searches/{sid}.json?" + urllib.parse.urlencode({"api_key": KEY}))
+        status = d.get("search_metadata", {}).get("status")
+    if status != "Success":
+        raise RuntimeError(f"search {status or 'timed out'}")
     return d
 
 def mcp_search(params, timeout=60):
@@ -81,6 +106,14 @@ def mcp_search(params, timeout=60):
 def fetch_slow(params, label):
     """eBay searches exceed the 30s relay timeout, so submit async, wait, then read the cached result."""
     global searches_used
+    if KEY:
+        try:
+            return direct_search(params)
+        except QuotaError:
+            raise
+        except Exception as e:
+            print(f"  {label}: failed ({e})", file=sys.stderr)
+            return None
     for attempt in range(10):
         try:
             out = mcp_search(params)
@@ -94,8 +127,7 @@ def fetch_slow(params, label):
 
 def submit_async(params):
     global searches_used
-    if KEY:  # direct calls have no 30s limit; fetch_slow does the real search
-        searches_used += 1
+    if KEY:  # direct mode submits and counts inside direct_search
         return
     try:
         mcp_search(dict(params, **{"async":"true"}), timeout=30)
@@ -165,7 +197,7 @@ def trends():
     global searches_used
     try:
         d = mcp_search({"engine":"google_trends","q":",".join(TRENDS),"date":"today 3-m","data_type":"TIMESERIES"})
-        searches_used += 1
+        if not KEY: searches_used += 1
     except Exception as e:
         print("  trends failed:", e, file=sys.stderr); return []
     tl = d.get("interest_over_time", {}).get("timeline_data", [])
@@ -201,20 +233,30 @@ def main(out_path):
     for _, p in jobs: submit_async(p)
     if not KEY: time.sleep(90)
     results = {}
-    for jid, p in jobs:
-        results[jid] = fetch_slow(p, jid)
-    for jid, p in jobs:  # second pass for any that timed out; they have usually finished server-side by now
-        if results[jid] is None:
+    try:
+        for jid, p in jobs:
+            results[jid] = fetch_slow(p, jid)
+    except QuotaError as e:
+        print(f"::error::SerpApi refused the search: {e}. Keeping the last good data. "
+              "This usually means the plan is out of searches for the month.", file=sys.stderr)
+        sys.exit(2)
+    for jid, p in jobs:  # second pass (relay mode only): these finished server-side, so the re-read is a free cached result
+        if results[jid] is None and not KEY:
             results[jid] = fetch_slow(p, jid)
     json.dump(results, open(raw_path, "w"))
     finish(out_path, results)
 
 def finish(out_path, results):
+    got = sum(1 for it in ITEMS if results.get(it["id"]))
+    if got < max(1, len(ITEMS)//2):
+        print(f"::error::Only {got} of {len(ITEMS)} eBay searches came back. Keeping the last good data.", file=sys.stderr)
+        sys.exit(3)
     items = [analyze(it, results.get(it["id"])) for it in ITEMS]
     items.sort(key=lambda r: r["score"], reverse=True)
+    tr = trends()  # run first so its search is counted
     data = {"updated":datetime.now(timezone.utc).isoformat(timespec="minutes"),
-            "searches_used":searches_used+1,"fee_pct":EBAY_FEE,
-            "items":items,"hot":discover(results.get("discover")),"trends":trends()}
+            "searches_used":searches_used,"fee_pct":EBAY_FEE,
+            "items":items,"hot":discover(results.get("discover")),"trends":tr}
     json.dump(data, open(out_path,"w"), indent=1)
     print("Wrote", out_path, "| searches:", data["searches_used"], file=sys.stderr)
 
