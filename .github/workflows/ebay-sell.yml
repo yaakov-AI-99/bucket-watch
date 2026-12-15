@@ -1,0 +1,66 @@
+name: Sell on eBay
+
+on:
+  workflow_dispatch:         # started by the "Sell on eBay" section of the page, right after you sign in to eBay
+    inputs:
+      action:
+        description: "prepare or publish"
+        required: true
+        type: choice
+        options: [prepare, publish]
+      code:
+        description: "One-time eBay sign-in code (expires in 5 minutes, works once)"
+        required: true
+        type: string
+      payload:
+        description: "Publish details (JSON)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ebay-sell
+  cancel-in-progress: false
+
+jobs:
+  sell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Hide the sign-in code in the log
+        env:
+          CODE: ${{ inputs.code }}
+        run: echo "::add-mask::$CODE"
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Talk to eBay
+        env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          SHIP_ZIP: ${{ secrets.SHIP_ZIP }}
+          RETURNS: ${{ vars.RETURNS || 'none' }}
+          EBAY_CODE: ${{ inputs.code }}
+          BW_ACTION: ${{ inputs.action }}
+          BW_PAYLOAD: ${{ inputs.payload }}
+        run: python3 sell.py
+
+      - name: Save listing status
+        if: always()
+        run: |
+          git config user.name "bucket-watch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sell.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Update eBay listing status"
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          fi

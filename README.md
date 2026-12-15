@@ -40,3 +40,13 @@ Searches run **only when you tap Refresh** on the page (or **Run workflow** in t
 - Otherwise it is 80% of the median asking price, marked **low confidence**.
 - Profit = sell price − eBay's 13.25% fee (on price + shipping) − $0.40 order fee − theater price. Buyer pays shipping.
 - Theater prices for buckets that haven't been announced are estimates in `ITEMS` at the top of `tracker.py`.
+
+## Sell on eBay
+
+The page's **Sell on eBay** section creates listings in your own eBay account through eBay's Sell APIs (`sell.py`, run by `.github/workflows/ebay-sell.yml`).
+
+- Each action starts with an eBay sign-in. eBay returns a one-time code (works once, expires in 5 minutes) that the workflow uses right away. No eBay user token is ever stored.
+- **Prepare** sets up the selling policies (USPS Ground Advantage calculated shipping, 1-day handling, immediate payment, returns per the `RETURNS` variable) and your ship-from location, then creates an unpublished listing for each bucket in `LISTINGS`.
+- **Publish** uploads your photos into `photos/` (resized and stripped of location data in the browser), then publishes the listing, or updates it if it's already live.
+- Needs: repository secret `SHIP_ZIP` (ship-from ZIP, kept private), optional repository variable `RETURNS` (`none` or `30`, default `none`), and the GitHub key's **Contents: Read and write** permission for photo uploads.
+- `sell.json` holds listing status (no personal data).

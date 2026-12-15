@@ -7,6 +7,6 @@ body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;max
 // eBay sends the one-time sign-in code here. Hand it to the main page, which uses it right away.
 const p = new URLSearchParams(location.search);
 const code = p.get("code");
-if (code) { try { sessionStorage.setItem("bw-ebay-code", JSON.stringify({code, at: Date.now()})); } catch(e){} location.replace("./#sell"); }
+if (code) { try { sessionStorage.setItem("bw-ebay-code", JSON.stringify({code, state: p.get("state"), at: Date.now()})); } catch(e){} location.replace("./#sell"); }
 else document.getElementById("msg").textContent = "eBay sign-in was cancelled. You can close this page.";
 </script></body></html>

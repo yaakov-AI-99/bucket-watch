@@ -108,7 +108,7 @@ td a{color:var(--stripe);font-weight:600;text-decoration:none}
 h3.minor{font-family:var(--display);font-size:1.1rem;margin:28px 0 10px}
 h3.minor + .sub{margin-top:-6px}
 .refresh{margin-top:16px!important;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
-.rbtn{font:600 14px var(--body);background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+.rbtn{white-space:nowrap;font:600 14px var(--body);background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
 .rbtn[disabled]{opacity:.6;cursor:progress}
 .rlink{font:600 13px var(--body);color:var(--stripe);text-decoration:none}
 .rlink:hover{text-decoration:underline}
@@ -127,6 +127,20 @@ h3.minor + .sub{margin-top:-6px}
 .keyrow input:focus-visible{outline:3px solid var(--butter);outline-offset:1px}
 .keyrow .asbtn{margin-left:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sellbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.sellgrid{display:grid;gap:12px}
+.sellitem{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sellitem h4{margin:0 0 4px;font-size:1rem}
+.sellitem .meta{font-size:13px;color:var(--muted);margin:0 0 8px}
+.sellitem .meta a{color:var(--stripe);font-weight:600}
+.sellform{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px 10px;align-items:end;font-size:13px;color:var(--muted)}
+.sellform label{display:grid;gap:3px}
+.sellform input{font:500 14px var(--mono);padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0}
+.sellform input:focus-visible{outline:3px solid var(--butter);outline-offset:1px}
+.sellform .wide{grid-column:1/-1}
+.badge{display:inline-block;font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:middle;background:var(--line);color:var(--muted)}
+.badge.live{background:var(--ok-soft);color:var(--ok)}
+.badge.draft{background:var(--warn-soft);color:var(--warn)}
 .livebar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--muted);margin:0 0 12px}
 .livebar .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:6px}
 .stats{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:6px}
@@ -185,10 +199,10 @@ h3.minor + .sub{margin-top:-6px}
     <form class="keybox" id="key-box" hidden>
       <p><b>One-time setup so Refresh runs a new search.</b> The key is saved only in this browser and can only start this page's price update.</p>
       <ol>
-        <li>Open <a href="https://github.com/settings/personal-access-tokens/new?name=Bucket+Watch+refresh&amp;description=Lets+the+Bucket+Watch+Refresh+button+start+a+new+price+search&amp;target_name=yaakov-AI-99&amp;expires_in=365&amp;actions=write" target="_blank" rel="noopener">GitHub → New fine-grained token ↗</a> (most of the form is filled in for you)</li>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new?name=Bucket+Watch+refresh&amp;description=Lets+the+Bucket+Watch+Refresh+button+start+a+new+price+search&amp;target_name=yaakov-AI-99&amp;expires_in=365&amp;actions=write&amp;contents=write" target="_blank" rel="noopener">GitHub → New fine-grained token ↗</a> (most of the form is filled in for you)</li>
         <li>Name: <b>Bucket Watch refresh</b>. Expiration: <b>1 year</b> (or whatever you like).</li>
         <li>Repository access: <b>Only select repositories</b> → <b>bucket-watch</b>.</li>
-        <li>Permissions → Repository permissions → <b>Actions: Read and write</b>. Leave everything else as is.</li>
+        <li>Permissions → Repository permissions → <b>Actions: Read and write</b> and <b>Contents: Read and write</b> (Contents lets the Sell on eBay section upload your listing photos). Leave everything else as is.</li>
         <li>Click <b>Generate token</b>, copy it, and paste it here.</li>
       </ol>
       <div class="keyrow">
@@ -227,6 +241,16 @@ h3.minor + .sub{margin-top:-6px}
       <tbody id="hot"></tbody>
     </table></div>
   </div>
+
+  <h2 id="sell">Sell on eBay</h2>
+  <p class="sub">Creates your listings in your own eBay account. Each step asks you to sign in to eBay once; nothing that can reach your eBay account is saved. Listings stay unpublished (they won't show in the eBay app's Drafts) until you add photos and tap Publish.</p>
+  <div class="sellbox">
+    <div class="keyrow">
+      <button class="rbtn" id="sell-prepare" type="button">Sign in to eBay and prepare listings</button>
+      <span class="rstatus" id="sell-status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <div class="sellgrid" id="sell-items"></div>
 
   <h3 class="minor">What past buckets resold for</h3>
   <div class="tablewrap"><table>
@@ -581,5 +605,139 @@ document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
   render();
 });
 render();
+
+// ---- Sell on eBay ----
+// Each action: (photos upload to the repo) -> eBay sign-in -> ebay.html hands back a one-time code
+// -> start the "Sell on eBay" workflow with it -> wait -> reload sell.json.
+const SELL_WF = "ebay-sell.yml";
+const EBAY_APP = "JacobKat-bucketwa-PRD-076b6e384-117e1592", RUNAME = "Jacob_Katz-JacobKat-bucket-crpngn";
+const EBAY_SCOPES = ["https://api.ebay.com/oauth/api_scope", "https://api.ebay.com/oauth/api_scope/sell.inventory",
+                     "https://api.ebay.com/oauth/api_scope/sell.account"];
+const PLANNED = [
+  {sku:"bw-doom-statue", name:"Doctor Doom statue popcorn bucket", price:109.99},
+  {sku:"bw-doom-throne", name:"Doom's Throne popcorn bucket (Regal exclusive)", price:94.99},
+  {sku:"bw-doom-sentinel", name:"Sentinel Head popcorn bucket (AMC exclusive)", price:109.99}];
+let sellState = null, sellBusy = false;
+const ss = { get(k){ try{ return JSON.parse(sessionStorage.getItem(k)||"null"); }catch(e){ return null; } },
+             set(k,v){ try{ v==null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+function sellMsg(html, cls){ const el=$("#sell-status"); el.innerHTML=html; el.className="rstatus"+(cls?" "+cls:""); }
+async function loadSell(){
+  let d=null;
+  if(getKey()){ try{ const r=await gh("/contents/sell.json?ref=main&t="+Date.now(), {headers:{"Accept":"application/vnd.github.raw+json"}}); if(r.ok) d=await r.json(); }catch(e){} }
+  if(!d){ try{ const r=await fetch("sell.json?t="+Date.now(), {cache:"no-store"}); if(r.ok) d=await r.json(); }catch(e){} }
+  sellState = d; renderSell(); return d;
+}
+const ozToLbOz = oz => [Math.floor((oz||48)/16), Math.round((oz||48)%16)];
+function renderSell(){
+  const st = sellState || {items:{}};
+  const items = PLANNED.map(p=>({...p, ...(st.items||{})[p.sku]}));
+  $("#sell-prepare").textContent = st.policies ? "Sign in to eBay and re-prepare drafts" : "Sign in to eBay and prepare listings";
+  if(!sellBusy){
+    if(!getKey()) sellMsg("First do the one-time GitHub key setup under <b>Refresh settings</b> at the top of the page.");
+    else if(st.last) sellMsg(`${st.last.ok?"<b>Done:</b> ":"<b>Last try didn't work:</b> "}${esc(st.last.message)} <span class="conf">(${ago(st.last.at)})</span>`, st.last.ok?"ok":"wait");
+    else sellMsg("Not connected yet. Tap the button to set up your eBay shipping, payment and return settings and create the three listings.");
+  }
+  $("#sell-items").innerHTML = items.map(it=>{
+    const status = it.status || "none";
+    const [lb,oz] = ozToLbOz(it.weight_oz), d = it.dims || [14,12,12];
+    const badge = status==="live" ? `<span class="badge live">Live</span>` : status==="draft" ? `<span class="badge draft">Ready to publish</span>` : `<span class="badge">Not created</span>`;
+    const form = status==="none" ? "" : `
+      <form class="sellform" data-sku="${it.sku}">
+        <label>Price ($)<input name="price" inputmode="decimal" value="${it.price}"></label>
+        <label>Quantity<input name="qty" inputmode="numeric" value="${it.qty||1}"></label>
+        <label>Weight (lb)<input name="lb" inputmode="numeric" value="${lb}"></label>
+        <label>+ oz<input name="oz" inputmode="numeric" value="${oz}"></label>
+        <label>Box L×W×H (in)<input name="dims" value="${d.join("x")}"></label>
+        <label class="wide">Photos${status==="live"?" (only to replace them)":" (at least 1, up to 12)"}<input name="photos" type="file" accept="image/*" multiple></label>
+        <button class="rbtn" type="submit">${status==="live"?"Update on eBay":"Publish on eBay"}</button>
+      </form>`;
+    return `<div class="sellitem"><h4>${esc(it.name)}${badge}</h4>
+      <p class="meta">${status==="live"&&it.url?`<a href="${safeUrl(it.url)}" target="_blank" rel="noopener">View on eBay ↗</a> · `:""}$${Number(it.price).toFixed(2)}${it.qty?` · qty ${it.qty}`:""}</p>${form}</div>`;
+  }).join("");
+  document.querySelectorAll(".sellform").forEach(f=>f.addEventListener("submit", e=>{ e.preventDefault(); publish(f); }));
+}
+function toJpeg(file){   // shrink to 1600px and re-encode: also strips the photo's location data
+  return new Promise((ok,bad)=>{
+    const img=new Image(), url=URL.createObjectURL(file);
+    img.onload=()=>{ const k=Math.min(1, 1600/Math.max(img.width,img.height)); const c=document.createElement("canvas");
+      c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg",0.88).split(",")[1]); };
+    img.onerror=()=>bad(new Error("Couldn't read "+file.name)); img.src=url; });
+}
+async function uploadPhotos(sku, files){
+  const paths=[], stamp=Date.now();
+  for(let i=0;i<files.length && i<12;i++){
+    sellMsg(`<b>Uploading photo ${i+1} of ${Math.min(files.length,12)}…</b>`, "wait");
+    const path=`photos/${sku}-${stamp}-${i+1}.jpg`;
+    const r=await gh("/contents/"+path, {method:"PUT", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:"Add listing photo", content: await toJpeg(files[i]), branch:"main"})});
+    if(r.status===403||r.status===404) throw new Error("perm");
+    if(!r.ok) throw new Error("GitHub error "+r.status);
+    paths.push(path);
+  }
+  return paths;
+}
+function ebaySignIn(action, payload){
+  const state = Math.random().toString(36).slice(2);
+  ss.set("bw-ebay-pending", {action, payload, state, at:Date.now()});
+  location.href = "https://auth.ebay.com/oauth2/authorize?" + new URLSearchParams({client_id:EBAY_APP, response_type:"code",
+    redirect_uri:RUNAME, scope:EBAY_SCOPES.join(" "), state}).toString();
+}
+async function publish(f){
+  if(sellBusy) return;
+  if(!getKey()){ sellMsg("Do the GitHub key setup under <b>Refresh settings</b> first.", "wait"); return; }
+  const v = n => f.elements[n].value.trim();
+  const dims = v("dims").split(/[x×*, ]+/).map(Number).filter(n=>n>0);
+  const price = parseFloat(v("price")), qty = parseInt(v("qty"),10), weight = (parseFloat(v("lb"))||0)*16 + (parseFloat(v("oz"))||0);
+  if(!(price>0) || !(qty>0) || !(weight>0) || dims.length!==3){ sellMsg("<b>Check the form:</b> price, quantity, weight and a box size like 14x12x12 are all needed.", "wait"); return; }
+  const files = f.elements.photos.files, sku = f.dataset.sku;
+  const live = ((sellState||{}).items||{})[sku]?.status==="live";
+  if(!files.length && !live){ sellMsg("<b>Add at least one photo</b> before publishing.", "wait"); return; }
+  sellBusy = true; f.querySelector("button").disabled = true;
+  try{
+    const photos = files.length ? await uploadPhotos(sku, files) : [];
+    sellMsg("<b>Opening eBay sign-in…</b>", "wait");
+    ebaySignIn("publish", {sku, price:price.toFixed(2), qty, weight_oz:weight, dims, photos});
+  }catch(e){
+    sellBusy=false; f.querySelector("button").disabled=false;
+    sellMsg(e.message==="perm" ? "<b>Your GitHub key can't upload photos.</b> Edit the token on GitHub and add <b>Contents: Read and write</b> (Settings → Developer settings → Fine-grained tokens → Bucket Watch refresh → Edit), then try again."
+                               : "<b>Photo upload failed:</b> "+esc(e.message), "wait");
+  }
+}
+async function latestSellRun(){
+  const r = await gh(`/actions/workflows/${SELL_WF}/runs?per_page=1`); if(!r.ok) return null;
+  return ((await r.json()).workflow_runs||[])[0] || null;
+}
+async function finishSignIn(){
+  const got = ss.get("bw-ebay-code"), pend = ss.get("bw-ebay-pending");
+  if(!got) return;
+  ss.set("bw-ebay-code", null); ss.set("bw-ebay-pending", null);
+  if(!pend || got.state!==pend.state){ sellMsg("<b>That eBay sign-in didn't match a request from this page.</b> Start again.", "wait"); return; }
+  if(Date.now()-got.at > 4*60000){ sellMsg("<b>The eBay sign-in expired.</b> Tap the button again.", "wait"); return; }
+  sellBusy = true; location.hash = "sell"; $("#sell").scrollIntoView();
+  const t0 = Date.now(), before = (sellState||{}).updated;
+  const r = await gh(`/actions/workflows/${SELL_WF}/dispatches`, {method:"POST", headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({ref:"main", inputs:{action:pend.action, code:got.code, payload: pend.payload ? JSON.stringify(pend.payload) : ""}})});
+  if(!r.ok){ sellBusy=false; sellMsg(`<b>GitHub didn't start it</b> (error ${r.status}). Check your GitHub key under Refresh settings.`, "wait"); return; }
+  while(Date.now()-t0 < 8*60000){
+    await sleep(10000);
+    const secs=Math.round((Date.now()-t0)/1000);
+    sellMsg(`<b>Working with eBay…</b> ${Math.floor(secs/60)}:${String(secs%60).padStart(2,"0")} so far. Usually under a minute.`, "wait");
+    const run = await latestSellRun().catch(()=>null);
+    if(run && run.status==="completed" && Date.parse(run.created_at) >= t0-60000){
+      for(let i=0;i<6;i++){ const d = await loadSell(); if(d && d.updated!==before) break; await sleep(5000); }
+      sellBusy=false; renderSell();
+      if(run.conclusion!=="success" && !(sellState&&sellState.last&&sellState.last.ok===false))
+        sellMsg(`<b>It didn't finish.</b> <a class="rlink" href="${run.html_url}" target="_blank" rel="noopener">See what happened ↗</a>`, "wait");
+      return;
+    }
+  }
+  sellBusy=false; sellMsg("<b>This is taking longer than usual.</b> Check back in a few minutes.", "wait");
+}
+$("#sell-prepare").addEventListener("click", ()=>{
+  if(!getKey()){ sellMsg("Do the GitHub key setup under <b>Refresh settings</b> first.", "wait"); return; }
+  sellMsg("<b>Opening eBay sign-in…</b>", "wait"); ebaySignIn("prepare", null);
+});
+loadSell().then(finishSignIn);
 </script>
 </body></html>
