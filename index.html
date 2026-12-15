@@ -63,6 +63,14 @@ h2{font-family:var(--display);font-weight:800;font-size:1.5rem;margin:40px 0 4px
 .tag.Regal{background:var(--warn-soft);color:var(--warn);border-color:transparent}
 .tag.Cinemark{background:var(--ok-soft);color:var(--ok);border-color:transparent}
 .tag.Fandango,.tag.All,.tag.IMAX{color:var(--muted)}
+.bk{display:flex;gap:10px;align-items:flex-start}
+.bthumb,.fthumb{flex:none;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.bthumb img,.fthumb img{display:block;width:100%;height:100%;object-fit:cover}
+.bthumb{width:64px;height:64px}
+.fthumb{float:right;width:96px;height:96px;margin:0 0 8px 12px}
+.buylink{display:inline-block;margin-top:2px;font:600 12px var(--body);color:var(--stripe);text-decoration:none}
+.flip .buylink,.sellitem .buylink{font-size:13px;margin-top:0}
+.buylink:hover{text-decoration:underline}
 .buckets small{display:block;color:var(--muted);font-size:12px}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 /* ticket stub */
@@ -298,31 +306,31 @@ const MOVIES = [
   {id:"doomsday", title:"Avengers: Doomsday", items:["doom-throne","doom-sentinel","doom-statue"], open:"2026-12-18", preview:"2026-12-17", previewLabel:"Thu Dec 17 · evening previews",
    buzz:5, why:"All five big chains made a Doctor Doom statue bucket, AMC and Regal each have exclusives, and Fandango's bucket-and-ticket bundle is already selling for $79.99.",
    buckets:[
-    {chain:"All", name:"Doctor Doom statue bucket", detail:"Sold at AMC, Regal, Cinemark, Harkins and Marcus. AMC's comes with a large popcorn."},
-    {chain:"AMC", name:"Sentinel Head bucket (exclusive)", detail:"Comes with popcorn. Also on sale: a Team Icon collectible in 3 designs (A, X and Doom) and a Bottle of Doom drink.", sale:"2026-12-17"},
-    {chain:"Regal", name:"Doom's Throne bucket (exclusive)", detail:"Also on sale: a Sentinel-head drink vessel.", sale:"2026-12-17"},
-    {chain:"Cinemark", name:"Doctor Doom mask bucket with glowing LED eyes", detail:"Comes with a Doom throne cup. Sale date not announced yet."},
+    {chain:"All", item:"doom-statue", url:"https://www.regmovies.com/promotions/avengers", name:"Doctor Doom statue bucket", detail:"Sold at AMC, Regal, Cinemark, Harkins and Marcus. AMC's comes with a large popcorn."},
+    {chain:"AMC", item:"doom-sentinel", url:"https://amctheatresshop.com/collections/avengers-doomsday-merch", name:"Sentinel Head bucket (exclusive)", detail:"Comes with popcorn. Also on sale: a Team Icon collectible in 3 designs (A, X and Doom) and a Bottle of Doom drink.", sale:"2026-12-17"},
+    {chain:"Regal", item:"doom-throne", url:"https://www.regmovies.com/promotions/avengers", name:"Doom's Throne bucket (exclusive)", detail:"Also on sale: a Sentinel-head drink vessel.", sale:"2026-12-17"},
+    {chain:"Cinemark", url:"https://shop.cinemark.com/products/avengers-doomsday-dooms-popcorn-chest", name:"Doctor Doom mask bucket with glowing LED eyes", detail:"Comes with a Doom throne cup. Sale date not announced yet."},
     {chain:"Fandango", name:"Doom statue bucket + advance ticket", detail:"$79.99, on sale now online."}
    ]},
   {id:"dune3", title:"Dune: Part Three", items:["dune-sandworm","dune-navigator","dune-imax"], open:"2026-12-18", preview:"2026-12-17", previewLabel:"Thu Dec 17 · evening previews",
    buzz:5, why:"The Part Two sandworm bucket went viral in 2024. AMC's new two-headed version is the follow-up, and all three big chains have a Dune bucket.",
    buckets:[
-    {chain:"AMC", name:"Double Sandworm bucket (exclusive)", detail:"A sandworm with two mouths. Also on sale: a Sandworm Thumper drink container. Price not announced yet. The Part Two bucket was $24.99 with popcorn.", sale:"2026-12-17"},
-    {chain:"Regal", name:"Spacing Guild Navigator bucket (exclusive)", detail:"Comes with a large popcorn. Regal also has a combo, a cup, a throw blanket and a plush."},
-    {chain:"IMAX", name:"IMAX projector bucket", detail:"$50 from the IMAX Fan Shop online. Ships in January 2027, so there is no line to wait in.", sale:"2026-12-18"},
-    {chain:"Cinemark", name:"Copper Sandworm bucket", detail:"\"Coming soon\" to select locations. No price or date yet."}
+    {chain:"AMC", item:"dune-sandworm", url:"https://amctheatresshop.com/", name:"Double Sandworm bucket (exclusive)", detail:"A sandworm with two mouths. Also on sale: a Sandworm Thumper drink container. Price not announced yet. The Part Two bucket was $24.99 with popcorn.", sale:"2026-12-17"},
+    {chain:"Regal", item:"dune-navigator", url:"https://store.regmovies.com/collections/popcorn-buckets", name:"Spacing Guild Navigator bucket (exclusive)", detail:"Comes with a large popcorn. Regal also has a combo, a cup, a throw blanket and a plush."},
+    {chain:"IMAX", item:"dune-imax", url:"https://store.imax.com/", name:"IMAX projector bucket", detail:"$50 from the IMAX Fan Shop online. Ships in January 2027, so there is no line to wait in.", sale:"2026-12-18"},
+    {chain:"Cinemark", url:"https://shop.cinemark.com/", name:"Copper Sandworm bucket", detail:"\"Coming soon\" to select locations. No price or date yet."}
    ]},
   {id:"hunger", title:"The Hunger Games: Sunrise on the Reaping", items:["hg-tin"], open:"2026-11-20", preview:"2026-11-19", previewLabel:"Thu Nov 19 · evening previews",
    buzz:4, why:"This is the next bucket to go on sale. Regal's book-shaped tin starts selling Wednesday, November 18, two days before the movie opens.",
    buckets:[
-    {chain:"Regal", name:"Book-shaped popcorn tin (exclusive)", detail:"Only at Regal.", sale:"2026-11-18"},
+    {chain:"Regal", item:"hg-tin", url:"https://store.regmovies.com/collections/popcorn-buckets", name:"Book-shaped popcorn tin (exclusive)", detail:"Only at Regal.", sale:"2026-11-18"},
     {chain:"Cinemark", name:"$40 Super Ticket", detail:"Includes a 130 oz popcorn tin, a pin, a drink and a ticket."},
     {chain:"AMC", name:"Bucket with keychain", detail:"AMC also has Haymitch-themed tumblers. Price not announced yet."}
    ]},
   {id:"godzilla", title:"Godzilla Minus Zero", items:["godzilla"], open:"2026-11-06", preview:"2026-11-05", previewLabel:"Opened Fri Nov 6",
    buzz:5, why:"The best flip right now. The 19.5-inch giant Godzilla figure bucket is about $99 at the counter, sold out online, and reselling for around $330 on eBay. Google searches for it more than doubled this week. Call the theater first, because stock is going fast.",
    buckets:[
-    {chain:"All", name:"Giant 19.5\" Godzilla figure bucket", detail:"About $99 with popcorn ($98.99 at Regal). Sold at AMC, Regal and Cinemark while supplies last. Sold out at Fandango and every other online store."},
+    {chain:"All", item:"godzilla", url:"https://store.regmovies.com/collections/popcorn-buckets", name:"Giant 19.5\" Godzilla figure bucket", detail:"About $99 with popcorn ($98.99 at Regal). Sold at AMC, Regal and Cinemark while supplies last. Sold out at Fandango and every other online store."},
     {chain:"Fandango", name:"Ticket + Godzilla bucket bundle", detail:"$100. Sold out."}
    ]}
 ];
@@ -412,7 +420,7 @@ function card(m,i){
       <div class="meta"><span>Opens <b>${fmt(m.open)}</b></span>
         <span>Buzz <span class="buzz" aria-label="${m.buzz} out of 5">${[1,2,3,4,5].map(n=>`<i class="${n<=m.buzz?"on":""}"></i>`).join("")}</span></span></div>
       <p class="why">${m.why}</p>
-      <ul class="buckets">${bs.map(b=>`<li><span class="tag ${b.chain}">${b.chain==="All"?"All chains":b.chain}</span><div>${b.name}${b.sale?` <span class="mono" style="font-size:12px;color:var(--muted)">· on sale ${fmt(b.sale)}</span>`:""}<small>${b.detail}</small></div></li>`).join("")}</ul>
+      <ul class="buckets">${bs.map(b=>`<li><span class="tag ${b.chain}">${b.chain==="All"?"All chains":b.chain}</span><div class="bk">${b.item?thumb(b.item,"bthumb"):""}<div>${b.name}${b.sale?` <span class="mono" style="font-size:12px;color:var(--muted)">· on sale ${fmt(b.sale)}</span>`:""}<small>${b.detail}</small>${buyLink(b.url)}</div></div></li>`).join("")}</ul>
     </div>
     <aside class="stub">
       <div class="label">Opening night plan</div>
@@ -432,6 +440,23 @@ function visible(m){
 // Phase-out: a movie leaves the page once it has been out 21+ days and none of its
 // buckets is still worth flipping (or the tracker has retired them all).
 const KEEP_DAYS = 21;
+// Where to buy each tracked bucket (the chain's own page)
+const BUY = {
+  "doom-statue":  {label:"Regal's Avengers: Doomsday page", url:"https://www.regmovies.com/promotions/avengers"},
+  "doom-throne":  {label:"Regal's Avengers: Doomsday page", url:"https://www.regmovies.com/promotions/avengers"},
+  "doom-sentinel":{label:"AMC's Avengers: Doomsday collectibles", url:"https://amctheatresshop.com/collections/avengers-doomsday-merch"},
+  "dune-sandworm":{label:"AMC Theatres shop", url:"https://amctheatresshop.com/"},
+  "dune-navigator":{label:"Regal popcorn buckets", url:"https://store.regmovies.com/collections/popcorn-buckets"},
+  "dune-imax":    {label:"IMAX Fan Shop", url:"https://store.imax.com/"},
+  "godzilla":     {label:"Regal popcorn buckets", url:"https://store.regmovies.com/collections/popcorn-buckets"},
+  "hg-tin":       {label:"Regal popcorn buckets", url:"https://store.regmovies.com/collections/popcorn-buckets"}};
+const SELL_ITEM = {"bw-doom-statue":"doom-statue", "bw-doom-throne":"doom-throne", "bw-doom-sentinel":"doom-sentinel"};
+const OFFICIAL = /^https:\/\/((www\.)?regmovies\.com|store\.regmovies\.com|amctheatresshop\.com|shop\.cinemark\.com|store\.imax\.com)\//;
+const imgOf = id => { const f = liveData && (liveData.items||[]).find(x=>x.id===id); const im = f && f.image;
+  return im && /^https:\/\/i\.ebayimg\.com\//.test(im.src||"") ? im : null; };
+function thumb(id, cls){ const im = imgOf(id); if(!im) return "";
+  return `<a class="${cls}" href="${safeUrl(im.link)}" target="_blank" rel="noopener" title="Photo from an eBay listing: ${esc(im.title)}"><img src="${im.src}" alt="${esc(im.title)}" loading="lazy"></a>`; }
+const buyLink = (url, label) => url && OFFICIAL.test(url) ? `<a class="buylink" href="${url}" target="_blank" rel="noopener">${label||"Theater's page"} ↗</a>` : "";
 let liveData = null;
 const daysSince = iso => Math.floor((TODAY - new Date(iso+"T00:00:00"))/864e5);
 function statusOf(m){ return new Date(m.open+"T00:00:00") > TODAY ? "upcoming" : "current"; }
@@ -495,13 +520,13 @@ function renderLive(d){
   $("#flips").innerHTML = d.items.map((f,i)=>{
     const top = (f.top||[])[0];
     return `<div class="flip"><div class="n">${i+1}</div>
-      <div><h4>${esc(f.name)}<span class="verdict ${f.verdict}">${VLABEL[f.verdict]}</span></h4>
+      <div>${thumb(f.id,"fthumb")}<h4>${esc(f.name)}<span class="verdict ${f.verdict}">${VLABEL[f.verdict]}</span></h4>
         <p>${esc(f.chain)} · ${esc(f.store)} · on sale ${fmt(f.sale)}</p>
         <p>Sell price based on ${esc(f.basis)}. <span class="conf">${f.confidence} confidence</span></p>
         <div class="stats"><span><b>${f.listings}</b> listings</span><span>median ask <b>${money(f.median_ask)}</b></span>
           <span><b>${f.units_sold}</b> sold${f.sold_avg?` at <b>${money(f.sold_avg)}</b> avg`:""}</span>${f.watchers?`<span><b>${f.watchers}</b> watching</span>`:""}
           ${f.ask_vs_sold_pct>15?`<span class="gap">Asks are ${f.ask_vs_sold_pct}% above real sales</span>`:""}</div>
-        <p><a href="${safeUrl(f.ebay)}" target="_blank" rel="noopener">eBay sold listings →</a>${top?` · <a href="${safeUrl(top.link)}" target="_blank" rel="noopener">Top listing (${money(top.price)})</a>`:""}</p></div>
+        <p><a href="${safeUrl(f.ebay)}" target="_blank" rel="noopener">eBay sold listings →</a>${top?` · <a href="${safeUrl(top.link)}" target="_blank" rel="noopener">Top listing (${money(top.price)})</a>`:""}${BUY[f.id]?` · ${buyLink(BUY[f.id].url, BUY[f.id].label)}`:""}</p></div>
       <div class="nums">You pay <b>${money(f.retail)}</b>Sells for <b>${money(f.est_sell)}</b>Profit each <b class="net ${(f.profit??0)<15?"neg":""}">${f.profit==null?"–":(f.profit<0?"−$"+Math.abs(Math.round(f.profit)):"$"+Math.round(f.profit))}</b></div></div>`;
   }).join("");
   $("#trends").innerHTML = (d.trends||[]).map(t=>`<div class="trend"><div class="q">${esc(t.q)}</div>
@@ -537,7 +562,7 @@ async function loadData(){
     try{ const r = await gh("/contents/data.json?ref=main&t="+Date.now(), {headers:{"Accept":"application/vnd.github.raw+json"}}); if(r.ok) d = await r.json(); }catch(e){}
   }
   if(!d){ const r = await fetch("data.json?t="+Date.now(), {cache:"no-store"}); if(!r.ok) throw new Error("HTTP "+r.status); d = await r.json(); }
-  if(d && d.items){ liveData = d; renderLive(d); render(); lastUpdated = d.updated; }
+  if(d && d.items){ liveData = d; renderLive(d); render(); renderSell(); lastUpdated = d.updated; }
   return d;
 }
 async function latestRun(){
@@ -651,8 +676,9 @@ function renderSell(){
         <label class="wide">Photos${status==="live"?" (only to replace them)":" (at least 1, up to 12)"}<input name="photos" type="file" accept="image/*" multiple></label>
         <button class="rbtn" type="submit">${status==="live"?"Update on eBay":"Publish on eBay"}</button>
       </form>`;
-    return `<div class="sellitem"><h4>${esc(it.name)}${badge}</h4>
-      <p class="meta">${status==="live"&&it.url?`<a href="${safeUrl(it.url)}" target="_blank" rel="noopener">View on eBay ↗</a> · `:""}$${Number(it.price).toFixed(2)}${it.qty?` · qty ${it.qty}`:""}</p>${form}</div>`;
+    const tid = SELL_ITEM[it.sku], b = BUY[tid] || {};
+    return `<div class="sellitem">${thumb(tid,"fthumb")}<h4>${esc(it.name)}${badge}</h4>
+      <p class="meta">${status==="live"&&it.url?`<a href="${safeUrl(it.url)}" target="_blank" rel="noopener">View on eBay ↗</a> · `:""}$${Number(it.price).toFixed(2)}${it.qty?` · qty ${it.qty}`:""}${b.url?` · ${buyLink(b.url, b.label)}`:""}</p>${form}</div>`;
   }).join("");
   document.querySelectorAll(".sellform").forEach(f=>f.addEventListener("submit", e=>{ e.preventDefault(); publish(f); }));
 }

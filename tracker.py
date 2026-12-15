@@ -119,6 +119,7 @@ def ebay_search(q, keep=lambda title: True, enrich=50):
             "shipping":{"extracted":float(ship)} if ship else {}, "bids":it.get("bidCount") or 0,
             "buying_format":"auction" if "AUCTION" in opts else "buy_it_now",
             "link":(it.get("itemWebUrl") or "").split("?")[0], "_id":it.get("itemId"),
+            "thumbnail":(it.get("image") or {}).get("imageUrl") or ((it.get("thumbnailImages") or [{}])[0]).get("imageUrl"),
             "extracted_quantity_sold":0, "extracted_watchers":0})
     for r in rows[:enrich]:   # sold counts live on the item detail
         try:
@@ -239,7 +240,8 @@ def analyze(item, data):
         ship = (sh.get("extracted") if isinstance(sh, dict) else 0) or 0
         rows.append({"title":title[:110],"price":round(p,2),"ship":round(ship,2),
             "sold":x.get("extracted_quantity_sold") or 0,"watchers":x.get("extracted_watchers") or 0,
-            "bids":x.get("bids") or 0,"format":x.get("buying_format") or "","link":x.get("link")})
+            "bids":x.get("bids") or 0,"format":x.get("buying_format") or "","link":x.get("link"),
+            "img":x.get("thumbnail")})
     # drop obvious outliers (bundles / joke prices)
     if len(rows) >= 5:
         med = statistics.median(r["price"] for r in rows)
@@ -266,11 +268,14 @@ def analyze(item, data):
     verdict = ("buy" if profit and profit >= 30 and conf != "low" else
                "maybe" if profit and profit >= 15 else "skip")
     top = sorted(rows, key=lambda r:(r["sold"], r["watchers"]), reverse=True)[:5]
+    # photo of the bucket: from the best-selling matching listing that has one
+    pic = next((r for r in sorted(rows, key=lambda r:(r["sold"], r["watchers"]), reverse=True) if r.get("img")), None)
+    image = {"src":pic["img"].replace("s-l225.", "s-l500.").replace("s-l140.", "s-l500."), "link":pic["link"], "title":pic["title"]} if pic else None
     return {**{k:item[k] for k in ("id","name","chain","store","sale","retail")},
         "listings":len(rows),"low_ask":asks[0] if asks else None,"high_ask":asks[-1] if asks else None,
         "median_ask":med_ask,"units_sold":units,"sold_avg":sold_avg,"watchers":watchers,"bids":bids,
         "ask_vs_sold_pct":gap,"est_sell":est,"basis":basis,"confidence":conf,"profit":profit,
-        "score":score,"verdict":verdict,"top":top,
+        "score":score,"verdict":verdict,"top":top,"image":image,
         "ebay":"https://www.ebay.com/sch/i.html?_nkw="+urllib.parse.quote_plus(item["q"])+"&LH_Sold=1&LH_Complete=1"}
 
 def trends():
