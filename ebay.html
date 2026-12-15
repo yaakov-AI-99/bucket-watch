@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bucket Watch eBay sign-in</title>
+<style>:root{--bg:#fff;--fg:#1a1a1a}@media (prefers-color-scheme:dark){:root{--bg:#121212;--fg:#eee}}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 16px}</style></head>
+<body><h1>eBay sign-in</h1><p id="msg">Returning to Bucket Watch…</p>
+<script>
+// eBay sends the one-time sign-in code here. Hand it to the main page, which uses it right away.
+const p = new URLSearchParams(location.search);
+const code = p.get("code");
+if (code) { try { sessionStorage.setItem("bw-ebay-code", JSON.stringify({code, at: Date.now()})); } catch(e){} location.replace("./#sell"); }
+else document.getElementById("msg").textContent = "eBay sign-in was cancelled. You can close this page.";
+</script></body></html>
