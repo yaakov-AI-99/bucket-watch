@@ -1,11 +1,57 @@
 {
- "items": {},
- "updated": "2026-12-15T03:11+00:00",
+ "items": {
+  "bw-doom-statue": {
+   "sku": "bw-doom-statue",
+   "name": "Doctor Doom statue popcorn bucket",
+   "title": "Avengers Doomsday Doctor Doom Statue Popcorn Bucket 2026 Regal AMC NEW Marvel",
+   "price": 109.99,
+   "qty": 1,
+   "status": "draft",
+   "offerId": "414430374011",
+   "weight_oz": 48,
+   "dims": [
+    14,
+    12,
+    12
+   ]
+  },
+  "bw-doom-throne": {
+   "sku": "bw-doom-throne",
+   "name": "Doom's Throne popcorn bucket (Regal exclusive)",
+   "title": "Avengers Doomsday Doom's Throne Popcorn Bucket Regal Exclusive 2026 NEW Marvel",
+   "price": 94.99,
+   "qty": 1,
+   "status": "draft",
+   "offerId": "414430404011",
+   "weight_oz": 48,
+   "dims": [
+    14,
+    12,
+    12
+   ]
+  },
+  "bw-doom-sentinel": {
+   "sku": "bw-doom-sentinel",
+   "name": "Sentinel Head popcorn bucket (AMC exclusive)",
+   "title": "Avengers Doomsday Sentinel Head Popcorn Bucket AMC Exclusive 2026 NEW Marvel",
+   "price": 109.99,
+   "qty": 1,
+   "status": "draft",
+   "offerId": "414430465011",
+   "weight_oz": 48,
+   "dims": [
+    14,
+    12,
+    12
+   ]
+  }
+ },
+ "updated": "2026-12-15T03:14+00:00",
  "last": {
   "action": "prepare",
-  "ok": false,
-  "message": "HTTP 400: Business Profile information in the request is the same as in the system (error 20403) [step: PUT /sell/account/v1/fulfillment_policy/282554325012]",
-  "at": "2026-12-15T03:11+00:00"
+  "ok": true,
+  "message": "Listings are ready. Add photos and publish each one on Thursday.",
+  "at": "2026-12-15T03:14+00:00"
  },
  "policies": {
   "fulfillment": "282554325012",
