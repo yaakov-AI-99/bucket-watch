@@ -8,5 +8,6 @@ body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;max
 const p = new URLSearchParams(location.search);
 const code = p.get("code");
 if (code) { try { sessionStorage.setItem("bw-ebay-code", JSON.stringify({code, state: p.get("state"), at: Date.now()})); } catch(e){} location.replace("./#sell"); }
-else document.getElementById("msg").textContent = "eBay sign-in was cancelled. You can close this page.";
+else if (p.get("error") || p.has("isAuthSuccessful")) document.getElementById("msg").innerHTML = 'eBay sign-in was cancelled. <a href="./#sell">Back to Bucket Watch</a>';
+else document.getElementById("msg").innerHTML = 'This page only finishes a sign-in started from the <b>Sell on eBay</b> section of Bucket Watch. <a href="./#sell">Go to Sell on eBay</a>';
 </script></body></html>
