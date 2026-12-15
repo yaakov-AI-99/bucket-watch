@@ -177,9 +177,11 @@ def setup(c, returns, zip_code):
             body = policy_body(kind, returns, service)
             mine = [p for p in (have or {}).get(key, []) if p.get("name") == body["name"]]
             try:
-                if mine:
+                if mine:             # already set up: reuse it as is
                     pid = mine[0][idkey]
-                    c.call("PUT", f"{path}/{pid}", body)
+                    if kind == "fulfillment":
+                        opts = mine[0].get("shippingOptions") or [{}]
+                        service = ((opts[0].get("shippingServices") or [{}])[0]).get("shippingServiceCode", service)
                 else:
                     _, made = c.call("POST", path, body)
                     pid = made[idkey]
