@@ -114,13 +114,38 @@ POLICY_KINDS = {
   "return": ("/sell/account/v1/return_policy", "returnPolicies", "returnPolicyId"),
 }
 
-def policy_body(kind, returns):
+def shipping_services(c):
+    """eBay's own list of shipping service codes (Trading API GeteBayDetails). Best match first."""
+    import re
+    req = urllib.request.Request(API + "/ws/api.dll", method="POST",
+        data=b'<?xml version="1.0" encoding="utf-8"?><GeteBayDetailsRequest xmlns="urn:ebay:apis:eBLBaseComponents">'
+             b'<DetailName>ShippingServiceDetails</DetailName></GeteBayDetailsRequest>',
+        headers={"X-EBAY-API-CALL-NAME": "GeteBayDetails", "X-EBAY-API-SITEID": "0",
+                 "X-EBAY-API-COMPATIBILITY-LEVEL": "1349", "X-EBAY-API-IAF-TOKEN": c.token, "Content-Type": "text/xml"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            xml = r.read().decode(errors="replace")
+    except Exception:
+        return []
+    picks = []
+    for block in re.findall(r"<ShippingServiceDetails>(.*?)</ShippingServiceDetails>", xml, re.S):
+        tag = lambda t: (re.search(rf"<{t}>(.*?)</{t}>", block, re.S) or [None, ""])[1]
+        if "<InternationalService>true" in block or "<ValidForSellingFlow>true" not in block: continue
+        if tag("ShippingCarrier") != "USPS" or "<ServiceType>Calculated</ServiceType>" not in block: continue
+        desc, code = tag("Description").lower(), tag("ShippingService")
+        rank = 0 if "ground advantage" in desc else 1 if "priority mail" in desc and "express" not in desc else None
+        if rank is not None and code: picks.append((rank, code))
+    return [code for _, code in sorted(picks)]
+
+SERVICE_FALLBACKS = ["USPSGroundAdvantage", "USPSFirstClass", "USPSParcel", "USPSPriority"]
+
+def policy_body(kind, returns, service="USPSGroundAdvantage"):
     base = {"marketplaceId": "EBAY_US", "categoryTypes": [{"name": "ALL_EXCLUDING_MOTORS_VEHICLES"}]}
     if kind == "fulfillment":
         return {**base, "name": f"{POLICY_PREFIX} shipping",
                 "handlingTime": {"value": 1, "unit": "DAY"},
                 "shippingOptions": [{"optionType": "DOMESTIC", "costType": "CALCULATED",
-                    "shippingServices": [{"shippingCarrierCode": "USPS", "shippingServiceCode": "USPSGroundAdvantage",
+                    "shippingServices": [{"shippingCarrierCode": "USPS", "shippingServiceCode": service,
                                           "sortOrder": 1, "buyerResponsibleForShipping": False}]}]}
     if kind == "payment":
         return {**base, "name": f"{POLICY_PREFIX} payment", "immediatePay": True}
@@ -136,17 +161,26 @@ def setup(c, returns, zip_code):
     except EbayError as e:
         if "already" not in str(e).lower(): raise
     ids = {}
+    services = list(dict.fromkeys(shipping_services(c) + SERVICE_FALLBACKS))
     for kind, (path, key, idkey) in POLICY_KINDS.items():
-        body = policy_body(kind, returns)
         _, have = c.call("GET", f"{path}?marketplace_id=EBAY_US")
-        mine = [p for p in (have or {}).get(key, []) if p.get("name") == body["name"]]
-        if mine:
-            pid = mine[0][idkey]
-            c.call("PUT", f"{path}/{pid}", body)
-        else:
-            _, made = c.call("POST", path, body)
-            pid = made[idkey]
+        tries = services if kind == "fulfillment" else [None]
+        for n, service in enumerate(tries):
+            body = policy_body(kind, returns, service)
+            mine = [p for p in (have or {}).get(key, []) if p.get("name") == body["name"]]
+            try:
+                if mine:
+                    pid = mine[0][idkey]
+                    c.call("PUT", f"{path}/{pid}", body)
+                else:
+                    _, made = c.call("POST", path, body)
+                    pid = made[idkey]
+                break
+            except EbayError as e:   # a shipping code eBay won't take: try the next one
+                if kind != "fulfillment" or n == len(tries) - 1 or "validation" not in str(e).lower():
+                    raise
         ids[kind] = pid
+        if kind == "fulfillment": ids["service"] = service
     loc = {"location": {"address": {"postalCode": zip_code, "country": "US"}},
            "locationTypes": ["WAREHOUSE"], "name": "Bucket Watch ship-from", "merchantLocationStatus": "ENABLED"}
     try:
