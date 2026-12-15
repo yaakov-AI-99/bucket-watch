@@ -1,10 +1,21 @@
 {
  "items": {},
- "updated": "2026-12-15T03:07+00:00",
+ "updated": "2026-12-15T03:08+00:00",
  "last": {
   "action": "prepare",
   "ok": false,
-  "message": "HTTP 400: LSAS validation failed. (error 20403); LSAS validation failed : USPSGroundAdvantage (error 20403)",
-  "at": "2026-12-15T03:07+00:00"
+  "message": "HTTP 500: A system error has occurred. Core Inventory Service internal error (error 25001)",
+  "at": "2026-12-15T03:08+00:00"
+ },
+ "policies": {
+  "fulfillment": "282554325012",
+  "service": "USPSParcel",
+  "payment": "282554326012",
+  "return": "282554327012"
+ },
+ "category": {
+  "bw-doom-statue": "98831",
+  "bw-doom-throne": "98831",
+  "bw-doom-sentinel": "98831"
  }
 }
