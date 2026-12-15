@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T02:32+00:00",
+ "updated": "2026-12-15T03:22+00:00",
  "source": "eBay API",
  "searches_used": 1,
  "ebay_calls": 342,
@@ -234,6 +234,82 @@
    "ebay": "https://www.ebay.com/sch/i.html?_nkw=doctor+doom+statue+popcorn+bucket&LH_Sold=1&LH_Complete=1"
   },
   {
+   "id": "doom-throne",
+   "name": "Doomsday: Doom's Throne",
+   "chain": "Regal",
+   "store": "Regal Lynbrook",
+   "sale": "2026-12-17",
+   "retail": 40,
+   "listings": 20,
+   "low_ask": 35.26,
+   "high_ask": 297.34,
+   "median_ask": 102.5,
+   "units_sold": 30,
+   "sold_avg": 91.13,
+   "watchers": 0,
+   "bids": 0,
+   "ask_vs_sold_pct": 12,
+   "est_sell": 91.13,
+   "basis": "30 sold at an average of $91",
+   "confidence": "high",
+   "profit": 38.66,
+   "score": 152.1,
+   "verdict": "buy",
+   "top": [
+    {
+     "title": "Avengers Doomsday Doctor Doom Light Up Throne Popcorn Bucket Presale 12/18",
+     "price": 60.0,
+     "ship": 0,
+     "sold": 17,
+     "watchers": 0,
+     "bids": 0,
+     "format": "buy_it_now",
+     "link": "https://www.ebay.com/itm/800970409851"
+    },
+    {
+     "title": "Avengers Doomsday Doctor Doom\u2019s Throne Popcorn Bucket Presale 12/18",
+     "price": 149.99,
+     "ship": 14.99,
+     "sold": 8,
+     "watchers": 0,
+     "bids": 0,
+     "format": "buy_it_now",
+     "link": "https://www.ebay.com/itm/407324979197"
+    },
+    {
+     "title": "PRESALE Disney Avengers Doomsday' Doomstadt Throne Popcorn Bucket Doctor Doom",
+     "price": 99.95,
+     "ship": 0,
+     "sold": 1,
+     "watchers": 0,
+     "bids": 0,
+     "format": "buy_it_now",
+     "link": "https://www.ebay.com/itm/960300397812"
+    },
+    {
+     "title": "Avengers Doomsday Doctor Doom Light Up Throne Popcorn Bucket Presale 12/18.",
+     "price": 62.99,
+     "ship": 0,
+     "sold": 1,
+     "watchers": 0,
+     "bids": 0,
+     "format": "buy_it_now",
+     "link": "https://www.ebay.com/itm/960304569414"
+    },
+    {
+     "title": "Avengers Doomsday Doctor Doom\u2019s Throne Popcorn Bucket Presale 12/18",
+     "price": 120.0,
+     "ship": 25.0,
+     "sold": 1,
+     "watchers": 0,
+     "bids": 0,
+     "format": "buy_it_now",
+     "link": "https://www.ebay.com/itm/137979307398"
+    }
+   ],
+   "ebay": "https://www.ebay.com/sch/i.html?_nkw=doom+throne+popcorn+bucket&LH_Sold=1&LH_Complete=1"
+  },
+  {
    "id": "dune-sandworm",
    "name": "Dune: Part Three Double Sandworm",
    "chain": "AMC",
@@ -243,7 +319,7 @@
    "listings": 74,
    "low_ask": 38.99,
    "high_ask": 130.0,
-   "median_ask": 74.49,
+   "median_ask": 73.81,
    "units_sold": 49,
    "sold_avg": 74.18,
    "watchers": 0,
@@ -308,82 +384,6 @@
     }
    ],
    "ebay": "https://www.ebay.com/sch/i.html?_nkw=dune+sandworm+popcorn+bucket&LH_Sold=1&LH_Complete=1"
-  },
-  {
-   "id": "doom-throne",
-   "name": "Doomsday: Doom's Throne",
-   "chain": "Regal",
-   "store": "Regal Lynbrook",
-   "sale": "2026-12-17",
-   "retail": 40,
-   "listings": 20,
-   "low_ask": 35.26,
-   "high_ask": 297.34,
-   "median_ask": 102.5,
-   "units_sold": 28,
-   "sold_avg": 91.1,
-   "watchers": 0,
-   "bids": 0,
-   "ask_vs_sold_pct": 13,
-   "est_sell": 91.1,
-   "basis": "28 sold at an average of $91",
-   "confidence": "high",
-   "profit": 38.63,
-   "score": 149.4,
-   "verdict": "buy",
-   "top": [
-    {
-     "title": "Avengers Doomsday Doctor Doom Light Up Throne Popcorn Bucket Presale 12/18",
-     "price": 60.0,
-     "ship": 0,
-     "sold": 17,
-     "watchers": 0,
-     "bids": 0,
-     "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/800970409851"
-    },
-    {
-     "title": "Avengers Doomsday Doctor Doom\u2019s Throne Popcorn Bucket Presale 12/18",
-     "price": 149.99,
-     "ship": 14.99,
-     "sold": 8,
-     "watchers": 0,
-     "bids": 0,
-     "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/407324979197"
-    },
-    {
-     "title": "PRESALE Disney Avengers Doomsday' Doomstadt Throne Popcorn Bucket Doctor Doom",
-     "price": 99.95,
-     "ship": 0,
-     "sold": 1,
-     "watchers": 0,
-     "bids": 0,
-     "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/960300397812"
-    },
-    {
-     "title": "PRESALE Disney Avengers Doomsday' Doomstadt Throne Popcorn Bucket 2026 Brand New",
-     "price": 115.95,
-     "ship": 0,
-     "sold": 1,
-     "watchers": 0,
-     "bids": 0,
-     "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/960242788313"
-    },
-    {
-     "title": "Avengers Doomsday Doctor Doom\u2019s Throne Popcorn Bucket Presale 12/18",
-     "price": 115.0,
-     "ship": 0,
-     "sold": 1,
-     "watchers": 0,
-     "bids": 0,
-     "format": "buy_it_now",
-     "link": "https://www.ebay.com/itm/227589050785"
-    }
-   ],
-   "ebay": "https://www.ebay.com/sch/i.html?_nkw=doom+throne+popcorn+bucket&LH_Sold=1&LH_Complete=1"
   },
   {
    "id": "dune-imax",
@@ -633,7 +633,7 @@
   {
    "title": "Masters of the Universe Skeletor Light Up Popcorn Bucket AMC He-MAN 2026 ships \u2b07",
    "price": 35.0,
-   "sold": 51,
+   "sold": 52,
    "watchers": 0,
    "link": "https://www.ebay.com/itm/327198465125"
   },
