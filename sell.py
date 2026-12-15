@@ -77,6 +77,8 @@ class Client:
         self.token = token
     def call(self, method, path, body=None, ok=(200, 201, 204)):
         """Returns (status, json or None). Raises EbayError with eBay's message on failure."""
+        step = f"{method} {path.split('?')[0]}"
+        print("eBay:", step, flush=True)
         req = urllib.request.Request(API + path, method=method,
             data=json.dumps(body).encode() if body is not None else None,
             headers={"Authorization": "Bearer " + self.token, "Content-Type": "application/json",
@@ -92,7 +94,8 @@ class Client:
             except Exception: data = {"errors": [{"message": raw[:300]}]}
             if e.code in ok:
                 return e.code, data
-            raise EbayError(errmsg(data, e.code), data)
+            print("  failed:", json.dumps(data)[:1500], flush=True)
+            raise EbayError(errmsg(data, e.code) + f" [step: {step}]", data)
 
 def errmsg(data, code):
     errs = (data or {}).get("errors") or []
@@ -125,8 +128,11 @@ def shipping_services(c):
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             xml = r.read().decode(errors="replace")
-    except Exception:
+    except Exception as e:
+        print("GeteBayDetails failed:", e, flush=True)
         return []
+    if "<Ack>Failure</Ack>" in xml:
+        print("GeteBayDetails error:", (re.search(r"<LongMessage>(.*?)</LongMessage>", xml) or [None, xml[:300]])[1], flush=True)
     picks = []
     for block in re.findall(r"<ShippingServiceDetails>(.*?)</ShippingServiceDetails>", xml, re.S):
         tag = lambda t: (re.search(rf"<{t}>(.*?)</{t}>", block, re.S) or [None, ""])[1]
@@ -142,7 +148,7 @@ SERVICE_FALLBACKS = ["USPSGroundAdvantage", "USPSFirstClass", "USPSParcel", "USP
 def policy_body(kind, returns, service="USPSGroundAdvantage"):
     base = {"marketplaceId": "EBAY_US", "categoryTypes": [{"name": "ALL_EXCLUDING_MOTORS_VEHICLES"}]}
     if kind == "fulfillment":
-        return {**base, "name": f"{POLICY_PREFIX} shipping",
+        return {**base, "name": f"{POLICY_PREFIX} shipping", "globalShipping": False,
                 "handlingTime": {"value": 1, "unit": "DAY"},
                 "shippingOptions": [{"optionType": "DOMESTIC", "costType": "CALCULATED",
                     "shippingServices": [{"shippingCarrierCode": "USPS", "shippingServiceCode": service,
@@ -161,7 +167,9 @@ def setup(c, returns, zip_code):
     except EbayError as e:
         if "already" not in str(e).lower(): raise
     ids = {}
-    services = list(dict.fromkeys(shipping_services(c) + SERVICE_FALLBACKS))
+    offered = shipping_services(c)
+    print("eBay USPS calculated services (best first):", offered or "none found", flush=True)
+    services = list(dict.fromkeys(offered + SERVICE_FALLBACKS))
     for kind, (path, key, idkey) in POLICY_KINDS.items():
         _, have = c.call("GET", f"{path}?marketplace_id=EBAY_US")
         tries = services if kind == "fulfillment" else [None]
