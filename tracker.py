@@ -78,8 +78,23 @@ def ebay_token():
         with urllib.request.urlopen(req, timeout=30, context=CTX) as r:
             _ebay_token = json.loads(r.read().decode())["access_token"]
     except urllib.error.HTTPError as e:
-        raise QuotaError(f"eBay rejected the app keys (HTTP {e.code}). Check EBAY_CLIENT_ID / EBAY_CLIENT_SECRET are the Production keyset.")
+        try: why = json.loads(e.read().decode()).get("error_description", "")
+        except Exception: why = ""
+        raise QuotaError(f"eBay rejected the app keys (HTTP {e.code}{': '+why if why else ''}). {ebay_key_hint()}")
     return _ebay_token
+
+def ebay_key_hint():
+    """Explain a rejected keyset without printing any part of the keys themselves."""
+    i, s = EBAY_ID, EBAY_SECRET
+    if "-SBX-" in i or s.startswith("SBX-"):
+        return "These are Sandbox keys. Use the Production keyset (App ID has -PRD- in it, Cert ID starts with PRD-)."
+    if i.startswith("PRD-") and "-PRD-" in s:
+        return "The two keys look swapped: EBAY_CLIENT_ID should be the App ID (has -PRD- in the middle), EBAY_CLIENT_SECRET the Cert ID (starts with PRD-)."
+    if "-PRD-" not in i:
+        return "EBAY_CLIENT_ID doesn't look like a Production App ID (it should contain -PRD-). Make sure you copied the App ID, not the Dev ID."
+    if not s.startswith("PRD-"):
+        return "EBAY_CLIENT_SECRET doesn't look like a Production Cert ID (it should start with PRD-). Make sure you copied the Cert ID, not the Dev ID."
+    return "The keys are the right shape, so the Production keyset may not be switched on yet: finish the Marketplace Account Deletion step (choose the exemption) on developer.ebay.com, then try again."
 
 def ebay_get(path, params=None):
     global ebay_calls
