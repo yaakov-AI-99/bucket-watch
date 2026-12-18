@@ -6,13 +6,20 @@
    "title": "Avengers Doomsday Doctor Doom Statue Popcorn Bucket 2026 Regal AMC NEW Marvel",
    "price": 109.99,
    "qty": 1,
-   "status": "draft",
+   "status": "live",
    "offerId": "414430374011",
-   "weight_oz": 48,
+   "listingId": "960324598458",
+   "url": "https://www.ebay.com/itm/960324598458",
+   "photos": [
+    "https://raw.githubusercontent.com/yaakov-AI-99/bucket-watch/main/photos/bw-doom-statue-1797554010935-1.jpg",
+    "https://raw.githubusercontent.com/yaakov-AI-99/bucket-watch/main/photos/bw-doom-statue-1797554010935-2.jpg",
+    "https://raw.githubusercontent.com/yaakov-AI-99/bucket-watch/main/photos/bw-doom-statue-1797554010935-3.jpg"
+   ],
+   "weight_oz": 48.0,
    "dims": [
-    14,
-    12,
-    12
+    14.0,
+    12.0,
+    12.0
    ]
   },
   "bw-doom-throne": {
@@ -46,12 +53,12 @@
    ]
   }
  },
- "updated": "2026-12-15T03:25+00:00",
+ "updated": "2026-12-18T00:34+00:00",
  "last": {
-  "action": "prepare",
+  "action": "publish",
   "ok": true,
-  "message": "Listings are ready. Add photos and publish each one on Thursday.",
-  "at": "2026-12-15T03:25+00:00"
+  "message": "Doctor Doom statue popcorn bucket is live on eBay.",
+  "at": "2026-12-18T00:34+00:00"
  },
  "policies": {
   "fulfillment": "282554325012",
