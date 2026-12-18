@@ -11,9 +11,9 @@
    "listingId": "960324598458",
    "url": "https://www.ebay.com/itm/960324598458",
    "photos": [
-    "https://raw.githubusercontent.com/yaakov-AI-99/bucket-watch/main/photos/bw-doom-statue-1797554010935-1.jpg",
-    "https://raw.githubusercontent.com/yaakov-AI-99/bucket-watch/main/photos/bw-doom-statue-1797554010935-2.jpg",
-    "https://raw.githubusercontent.com/yaakov-AI-99/bucket-watch/main/photos/bw-doom-statue-1797554010935-3.jpg"
+    "https://raw.githubusercontent.com/yaakov-AI-99/bucket-watch/main/photos/bw-doom-statue-1797554189622-1.jpg",
+    "https://raw.githubusercontent.com/yaakov-AI-99/bucket-watch/main/photos/bw-doom-statue-1797554189622-2.jpg",
+    "https://raw.githubusercontent.com/yaakov-AI-99/bucket-watch/main/photos/bw-doom-statue-1797554189622-3.jpg"
    ],
    "weight_oz": 48.0,
    "dims": [
@@ -53,12 +53,12 @@
    ]
   }
  },
- "updated": "2026-12-18T00:35+00:00",
+ "updated": "2026-12-18T00:36+00:00",
  "last": {
-  "action": "prepare",
+  "action": "publish",
   "ok": true,
-  "message": "Listings are ready. Add photos and publish each one on Thursday.",
-  "at": "2026-12-18T00:35+00:00"
+  "message": "Doctor Doom statue popcorn bucket was updated on eBay.",
+  "at": "2026-12-18T00:36+00:00"
  },
  "policies": {
   "fulfillment": "282554325012",
