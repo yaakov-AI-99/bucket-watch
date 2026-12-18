@@ -53,12 +53,12 @@
    ]
   }
  },
- "updated": "2026-12-18T00:34+00:00",
+ "updated": "2026-12-18T00:35+00:00",
  "last": {
-  "action": "publish",
+  "action": "prepare",
   "ok": true,
-  "message": "Doctor Doom statue popcorn bucket is live on eBay.",
-  "at": "2026-12-18T00:34+00:00"
+  "message": "Listings are ready. Add photos and publish each one on Thursday.",
+  "at": "2026-12-18T00:35+00:00"
  },
  "policies": {
   "fulfillment": "282554325012",
