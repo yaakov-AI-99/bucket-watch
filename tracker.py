@@ -24,26 +24,28 @@ import json, os, ssl, statistics, sys, time, urllib.request, urllib.parse, urlli
 from datetime import datetime, timezone
 
 MCP = "https://mcp.serpapi.com/mcp"
+TAX = 0.08625      # Nassau County sales tax, added to list prices
 EBAY_FEE = 0.1325      # eBay final value fee on item + shipping (most categories)
 PER_ORDER_FEE = 0.40
 
-# retail = what you pay at the theater (estimate unless noted); store = closest location to work
+# retail = theater list price before tax (price_src says where it comes from); store = closest location to work.
+# What you actually paid (paid.json, set from the page) always wins over these.
 ITEMS = [
-  {"id":"dune-sandworm","name":"Dune: Part Three Double Sandworm","chain":"AMC","store":"AMC Fantasy 5","sale":"2026-12-17","retail":30,
+  {"id":"dune-sandworm","name":"Dune: Part Three Double Sandworm","chain":"AMC","store":"AMC Fantasy 5","sale":"2026-12-17","retail":39.95,"price_src":"AMC list price",
    "q":"dune sandworm popcorn bucket","must":["sandworm"],"also":["three","part 3","dune 3","double","2026","part three"]},
-  {"id":"dune-navigator","name":"Dune: Part Three Navigator","chain":"Regal","store":"Regal Lynbrook","sale":"2026-12-17","retail":35,
+  {"id":"dune-navigator","name":"Dune: Part Three Navigator","chain":"Regal","store":"Regal Lynbrook","sale":"2026-12-17","retail":42.95,"price_src":"Regal list price",
    "q":"dune navigator popcorn bucket","must":["navigator"]},
-  {"id":"doom-throne","name":"Doomsday: Doom's Throne","chain":"Regal","store":"Regal Lynbrook","sale":"2026-12-17","retail":40,
+  {"id":"doom-throne","name":"Doomsday: Doom's Throne","chain":"Regal","store":"Regal Lynbrook","sale":"2026-12-17","retail":82.95,"price_src":"Regal list price",
    "q":"doom throne popcorn bucket","must":["throne","doom"],"exclude":["led","totem","cinemark","skeletor","masters"]},
-  {"id":"doom-sentinel","name":"Doomsday: Sentinel Head","chain":"AMC","store":"AMC Fantasy 5","sale":"2026-12-17","retail":40,
+  {"id":"doom-sentinel","name":"Doomsday: Sentinel Head","chain":"AMC","store":"AMC Fantasy 5","sale":"2026-12-17","retail":64.99,"price_src":"estimate (AMC hasn't published it)",
    "q":"sentinel popcorn bucket doomsday","must":["sentinel"],"exclude":["cup","drink","vessel"]},
-  {"id":"doom-statue","name":"Doomsday: Doctor Doom statue","chain":"All chains","store":"Regal Lynbrook","sale":"2026-12-17","retail":60,
+  {"id":"doom-statue","name":"Doomsday: Doctor Doom statue","chain":"All chains","store":"Regal Lynbrook","sale":"2026-12-17","retail":87.95,"price_src":"Regal list price",
    "q":"doctor doom statue popcorn bucket","must":["doom"],"also":["statue","bust"],"exclude":["throne","led","sentinel","combo"]},
-  {"id":"dune-imax","name":"Dune: Part Three IMAX projector bucket","chain":"IMAX (online)","store":"IMAX Fan Shop online","sale":"2026-12-18","retail":50,
+  {"id":"dune-imax","name":"Dune: Part Three IMAX projector bucket","chain":"IMAX (online)","store":"IMAX Fan Shop online","sale":"2026-12-18","retail":50,"price_src":"IMAX list price",
    "q":"imax projector popcorn bucket dune","must":["imax"],"also":["projector","70mm"]},
-  {"id":"godzilla","name":"Godzilla Minus Zero giant figure bucket","chain":"AMC / Regal","store":"Regal Lynbrook","sale":"2026-11-06","retail":99,
+  {"id":"godzilla","name":"Godzilla Minus Zero giant figure bucket","chain":"AMC / Regal","store":"Regal Lynbrook","sale":"2026-11-06","retail":98.99,"price_src":"Regal list price",
    "q":"godzilla minus zero popcorn bucket","must":["godzilla"],"also":["giant","3d","19"],"exclude":["ghidorah","tin"]},
-  {"id":"hg-tin","name":"Hunger Games: book tin","chain":"Regal","store":"Regal Lynbrook","sale":"2026-11-18","retail":30,
+  {"id":"hg-tin","name":"Hunger Games: book tin","chain":"Regal","store":"Regal Lynbrook","sale":"2026-11-18","retail":30,"price_src":"estimate",
    "q":"hunger games sunrise reaping popcorn","must":["hunger"],"also":["tin","bucket","book"]},
 ]
 KEEP_DAYS = 21   # after this many days on sale, a bucket is dropped once it stops being a profitable flip
@@ -260,7 +262,10 @@ def analyze(item, data):
         est, basis, conf = round(med_ask*0.8, 2), f"80% of median ask (${med_ask:.0f}), few confirmed sales", "low"
     else:
         est, basis, conf = None, "no listings yet", "none"
-    profit = round(est - EBAY_FEE*(est+med_ship) - PER_ORDER_FEE - item["retail"], 2) if est else None
+    paid = PAID.get(item["id"])
+    cost = round(float(paid), 2) if paid else round(item["retail"]*(1+TAX), 2)
+    cost_src = "what you paid" if paid else f'{item.get("price_src","estimate")} + tax'
+    profit = round(est - EBAY_FEE*(est+med_ship) - PER_ORDER_FEE - cost, 2) if est else None
     gap = round((med_ask - sold_avg)/sold_avg*100) if (med_ask and sold_avg) else None
     demand = math.log1p(units + watchers/5 + bids/2)
     weight = {"high":1.0,"medium":0.8,"low":0.5,"none":0}[conf]
@@ -271,11 +276,14 @@ def analyze(item, data):
     # photo of the bucket: from the best-selling matching listing that has one
     pic = next((r for r in sorted(rows, key=lambda r:(r["sold"], r["watchers"]), reverse=True) if r.get("img")), None)
     image = {"src":pic["img"].replace("s-l225.", "s-l500.").replace("s-l140.", "s-l500."), "link":pic["link"], "title":pic["title"]} if pic else None
-    return {**{k:item[k] for k in ("id","name","chain","store","sale","retail")},
+    return {**{k:item[k] for k in ("id","name","chain","store","sale","retail")}, "price_src":item.get("price_src"),
         "listings":len(rows),"low_ask":asks[0] if asks else None,"high_ask":asks[-1] if asks else None,
         "median_ask":med_ask,"units_sold":units,"sold_avg":sold_avg,"watchers":watchers,"bids":bids,
         "ask_vs_sold_pct":gap,"est_sell":est,"basis":basis,"confidence":conf,"profit":profit,
         "score":score,"verdict":verdict,"top":top,"image":image,
+        "cost":cost,"cost_src":cost_src,"ship_est":round(med_ship,2),
+        "market":[{k:r.get(k) for k in ("title","price","ship","sold","bids","format","link","img")}
+                  for r in sorted(rows, key=lambda r:r["price"]+r["ship"])[:40]],
         "ebay":"https://www.ebay.com/sch/i.html?_nkw="+urllib.parse.quote_plus(item["q"])+"&LH_Sold=1&LH_Complete=1"}
 
 def trends():
@@ -328,10 +336,17 @@ def active_items(out_path):
             keep.append(it)
     return keep, retired
 
+PAID = {}
+def load_paid(out_path):
+    global PAID
+    try: PAID = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(out_path)), "paid.json"))).items() if v}
+    except Exception: PAID = {}
+
 def main(out_path):
     import urllib.parse  # noqa
     global ITEMS
     raw_path = os.path.join(os.path.dirname(os.path.abspath(out_path)), "raw_results.json")
+    load_paid(out_path)
     ITEMS, retired = active_items(out_path)
     if "--reuse" in sys.argv and os.path.exists(raw_path):
         results = json.load(open(raw_path))

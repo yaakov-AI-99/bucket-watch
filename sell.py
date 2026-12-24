@@ -26,24 +26,43 @@ LOCATION_KEY = "bw-ship-from"
 POLICY_PREFIX = "Bucket Watch"
 DEFAULT_BOX = {"weight_oz": 48, "dims": [14, 12, 12]}   # roughly 3 lb in a 14x12x12 box: weigh yours
 
-DESC = ("<p>Brand new, unused {name}, purchased at {store} on opening day, December 17, 2026. "
+DESC = ("<p>Brand new, unused {name}, purchased at {store}. "
         "Never used for food. Popcorn not included.</p>"
         "<p>Ships double-boxed with padding to arrive in perfect condition. Ships within 1 business day.</p>")
-BASE_ASPECTS = {"Franchise": ["Marvel"], "Movie": ["Avengers: Doomsday"], "Type": ["Popcorn Bucket"],
-                "Theme": ["Movies"], "Year Manufactured": ["2026"], "Material": ["Plastic"],
-                "Original/Licensed Reproduction": ["Original"], "Signed": ["No"]}
+BASE_ASPECTS = {"Type": ["Popcorn Bucket"], "Theme": ["Movies"], "Year Manufactured": ["2026"],
+                "Material": ["Plastic"], "Original/Licensed Reproduction": ["Original"], "Signed": ["No"]}
+DOOM = {"Franchise": ["Marvel"], "Movie": ["Avengers: Doomsday"]}
+DUNE = {"Franchise": ["Dune"], "Movie": ["Dune: Part Three"]}
 
+# Every bucket the tracker follows can be listed. Title, description, price, quantity, box and
+# photos can all be changed on the page before publishing; these are the starting points.
 LISTINGS = [
   {"sku":"bw-doom-statue", "name":"Doctor Doom statue popcorn bucket", "store":"Regal",
    "title":"Avengers Doomsday Doctor Doom Statue Popcorn Bucket 2026 Regal AMC NEW Marvel",
-   "price":109.99, "q":"doctor doom statue popcorn bucket", "aspects":{"Character":["Doctor Doom"],"Brand":["Marvel Studios"]}},
+   "price":109.99, "q":"doctor doom statue popcorn bucket", "aspects":{**DOOM, "Character":["Doctor Doom"],"Brand":["Marvel Studios"]}},
   {"sku":"bw-doom-throne", "name":"Doom's Throne popcorn bucket (Regal exclusive)", "store":"Regal",
    "title":"Avengers Doomsday Doom's Throne Popcorn Bucket Regal Exclusive 2026 NEW Marvel",
-   "price":94.99, "q":"doom throne popcorn bucket", "aspects":{"Character":["Doctor Doom"],"Brand":["Regal"]}},
+   "price":94.99, "q":"doom throne popcorn bucket", "aspects":{**DOOM, "Character":["Doctor Doom"],"Brand":["Regal"]}},
   {"sku":"bw-doom-sentinel", "name":"Sentinel Head popcorn bucket (AMC exclusive)", "store":"AMC",
    "title":"Avengers Doomsday Sentinel Head Popcorn Bucket AMC Exclusive 2026 NEW Marvel",
-   "price":109.99, "q":"sentinel popcorn bucket doomsday", "aspects":{"Character":["Sentinel"],"Brand":["AMC Theatres"]}},
+   "price":109.99, "q":"sentinel popcorn bucket doomsday", "aspects":{**DOOM, "Character":["Sentinel"],"Brand":["AMC Theatres"]}},
+  {"sku":"bw-dune-sandworm", "name":"Dune: Part Three Double Sandworm popcorn bucket (AMC exclusive)", "store":"AMC",
+   "title":"Dune Part Three Double Sandworm Popcorn Bucket AMC Exclusive 2026 NEW Shai-Hulud",
+   "price":59.99, "q":"dune sandworm popcorn bucket", "aspects":{**DUNE, "Character":["Shai-Hulud"],"Brand":["AMC Theatres"]}},
+  {"sku":"bw-dune-navigator", "name":"Dune: Part Three Navigator popcorn bucket (Regal exclusive)", "store":"Regal",
+   "title":"Dune Part Three Spacing Guild Navigator Popcorn Bucket Regal Exclusive 2026 NEW",
+   "price":79.99, "q":"dune navigator popcorn bucket", "aspects":{**DUNE, "Character":["Guild Navigator"],"Brand":["Regal"]}},
+  {"sku":"bw-dune-imax", "name":"Dune: Part Three IMAX projector popcorn bucket", "store":"the IMAX Fan Shop",
+   "title":"Dune Part Three IMAX 70mm Film Projector Popcorn Bucket 2026 NEW IMAX Exclusive",
+   "price":139.99, "q":"imax projector popcorn bucket dune", "aspects":{**DUNE, "Brand":["IMAX"]}},
+  {"sku":"bw-godzilla", "name":"Godzilla Minus Zero giant figure popcorn bucket", "store":"Regal",
+   "title":"Godzilla Minus Zero Giant Figure Popcorn Bucket 19.5 in 2026 NEW Toho",
+   "price":339.99, "q":"godzilla minus zero popcorn bucket", "aspects":{"Franchise":["Godzilla"],"Movie":["Godzilla Minus Zero"],"Character":["Godzilla"],"Brand":["Toho"]}},
+  {"sku":"bw-hg-tin", "name":"Hunger Games: Sunrise on the Reaping book popcorn tin (Regal exclusive)", "store":"Regal",
+   "title":"Hunger Games Sunrise on the Reaping Book Popcorn Tin Regal Exclusive 2026 NEW",
+   "price":74.99, "q":"hunger games sunrise reaping popcorn", "aspects":{"Franchise":["The Hunger Games"],"Movie":["The Hunger Games: Sunrise on the Reaping"],"Brand":["Regal"]}},
 ]
+PREPARE = ["bw-doom-statue", "bw-doom-throne", "bw-doom-sentinel"]   # "prepare" makes drafts for these
 
 class EbayError(Exception):
     pass
@@ -215,10 +234,16 @@ def best_category(app, q):
     return s["categorySuggestions"][0]["category"]["categoryId"]
 
 # ---------- listings ----------
+def desc_of(L):
+    if L.get("description"):   # written on the page: plain text -> simple HTML paragraphs
+        import html
+        return "".join(f"<p>{html.escape(p.strip())}</p>" for p in L["description"].split("\n") if p.strip())
+    return DESC.format(name=L["name"], store=L["store"])
+
 def inventory_item(L, qty, weight_oz, dims, photos):
     item = {"availability": {"shipToLocationAvailability": {"quantity": qty}},
             "condition": "NEW",
-            "product": {"title": L["title"], "description": DESC.format(name=L["name"], store=L["store"]),
+            "product": {"title": L["title"][:80], "description": desc_of(L),
                         "aspects": {**BASE_ASPECTS, **L["aspects"]}},
             "packageWeightAndSize": {"weight": {"value": weight_oz, "unit": "OUNCE"},
                                      "dimensions": {"length": dims[0], "width": dims[1], "height": dims[2], "unit": "INCH"}}}
@@ -229,7 +254,7 @@ def inventory_item(L, qty, weight_oz, dims, photos):
 def offer_body(L, price, qty, category, ids):
     return {"sku": L["sku"], "marketplaceId": "EBAY_US", "format": "FIXED_PRICE",
             "availableQuantity": qty, "categoryId": category,
-            "listingDescription": DESC.format(name=L["name"], store=L["store"]),
+            "listingDescription": desc_of(L),
             "listingPolicies": {"fulfillmentPolicyId": ids["fulfillment"], "paymentPolicyId": ids["payment"],
                                 "returnPolicyId": ids["return"], "bestOfferTerms": {"bestOfferEnabled": True}},
             "pricingSummary": {"price": {"value": f"{price:.2f}", "currency": "USD"}},
@@ -274,23 +299,31 @@ def main():
             st["policies"] = setup(c, os.environ.get("RETURNS", "none").strip(), zip_code)
             app = Client(app_token())
             st["category"] = {L["sku"]: best_category(app, L["q"]) for L in LISTINGS}
-            for L in LISTINGS:
+            for L in (x for x in LISTINGS if x["sku"] in PREPARE):
                 cur = st["items"].get(L["sku"], {})
                 if cur.get("status") == "live":
                     continue     # don't touch a live listing from "prepare"
                 offer_id, _ = upsert(c, L, st, L["price"], 1, DEFAULT_BOX["weight_oz"], DEFAULT_BOX["dims"], None)
                 st["items"][L["sku"]] = {"sku": L["sku"], "name": L["name"], "title": L["title"], "price": L["price"],
                                          "qty": 1, "status": "draft", "offerId": offer_id, **DEFAULT_BOX}
-            save(st, action, True, "Listings are ready. Add photos and publish each one on Thursday.")
+            save(st, action, True, "Listings are ready. Add photos and publish each one when you have it.")
         elif action == "publish":
             sku = payload.get("sku")
             L = next((x for x in LISTINGS if x["sku"] == sku), None)
             if not L or not st.get("policies"):
                 raise EbayError("Prepare the listings first.")
+            cur0 = st["items"].get(sku, {})
+            title = (payload.get("title") or cur0.get("title") or L["title"]).strip()
+            if len(title) > 80:
+                raise EbayError(f"The title is {len(title)} characters; eBay allows 80.")
+            L = {**L, "title": title, "description": (payload.get("description") or cur0.get("description") or "").strip()}
+            st.setdefault("category", {})
+            if sku not in st["category"]:
+                st["category"][sku] = best_category(Client(app_token()), L["q"])
             photos = [REPO_RAW + urllib.parse.quote(p) for p in payload.get("photos") or []]
-            if not photos and not st["items"].get(sku, {}).get("photos"):
+            if not photos and not st["items"].get(sku, {}).get("photos"):  # noqa: keeps earlier photos
                 raise EbayError("Add at least one photo before publishing.")
-            photos = photos or st["items"][sku]["photos"]
+            photos = photos or cur0["photos"]
             cur = st["items"].get(sku, {})   # anything left blank keeps its last value
             price = float(payload.get("price") or cur.get("price") or L["price"])
             qty = int(payload.get("qty") or cur.get("qty") or 1)
@@ -303,7 +336,7 @@ def main():
                 msg = f"{L['name']} is live on eBay."
             else:
                 msg = f"{L['name']} was updated on eBay."
-            st["items"][sku] = {"sku": sku, "name": L["name"], "title": L["title"], "price": price, "qty": qty,
+            st["items"][sku] = {"sku": sku, "name": L["name"], "title": L["title"], "description": L["description"], "price": price, "qty": qty,
                                 "status": "live", "offerId": offer_id, "listingId": listing_id,
                                 "url": f"https://www.ebay.com/itm/{listing_id}", "photos": photos,
                                 "weight_oz": weight, "dims": dims}

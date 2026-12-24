@@ -111,6 +111,9 @@ td a{color:var(--stripe);font-weight:600;text-decoration:none}
 .verdict{display:inline-block;font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
 .verdict.buy{background:var(--ok-soft);color:var(--ok)}
 .verdict.maybe{background:var(--warn-soft);color:var(--warn)}
+.costsrc{display:block;font:500 11px var(--body);color:var(--muted);margin:-2px 0 2px}
+.paidbtn{display:block;margin:0 0 8px auto;background:none;border:0;padding:0;font:600 12px var(--body);color:var(--stripe);cursor:pointer}
+@media (max-width:620px){.paidbtn{margin-left:0}}
 .verdict.skip{background:var(--line);color:var(--muted)}
 .flip a{color:var(--stripe);font-weight:600;font-size:13px;text-decoration:none}
 h3.minor{font-family:var(--display);font-size:1.1rem;margin:28px 0 10px}
@@ -136,7 +139,10 @@ h3.minor + .sub{margin-top:-6px}
 .keyrow .asbtn{margin-left:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .sellbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px}
-.sellgrid{display:grid;gap:12px}
+.sellgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.sellitem{min-width:0}
+.sellform input,.sellform textarea{width:100%;box-sizing:border-box}
+.sellform .assist .asbtn{white-space:normal;text-align:left}
 .sellitem{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .sellitem h4{margin:0 0 4px;font-size:1rem}
 .sellitem .meta{font-size:13px;color:var(--muted);margin:0 0 8px}
@@ -146,9 +152,32 @@ h3.minor + .sub{margin-top:-6px}
 .sellform input{font:500 14px var(--mono);padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0}
 .sellform input:focus-visible{outline:3px solid var(--butter);outline-offset:1px}
 .sellform .wide{grid-column:1/-1}
+.sellform textarea{font:500 14px var(--body);padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0;resize:vertical}
+.sellform .count{float:right;font:500 11px var(--mono)}
+.sellform .assist{margin:0;font-size:13px;color:var(--muted)}
+.sellform .assist .asbtn{margin:0 6px 0 0}
+.sellform .preview{display:block;margin-top:4px}
+.okt{color:var(--ok)}.warnt{color:var(--warn)}
+.paidbtn.inline{display:inline;margin:0}
+.addmore label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.addmore select{font:500 14px var(--body);padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
 .badge{display:inline-block;font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:middle;background:var(--line);color:var(--muted)}
 .badge.live{background:var(--ok-soft);color:var(--ok)}
 .badge.draft{background:var(--warn-soft);color:var(--warn)}
+.mkt-sum td,.mkt-sum th{white-space:nowrap}
+.mkt-sum tr{cursor:pointer}.mkt-sum tr.on td{background:var(--stripe-soft)}
+.mkt-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:14px 0 8px;font-size:14px;color:var(--muted)}
+.mkt-bar select{font:500 14px var(--body);padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);max-width:100%}
+.mkt-head{font-size:14px;color:var(--muted);margin:0 0 10px}.mkt-head b{color:var(--ink)}
+.mkt-head a,.mkt-list a{color:var(--stripe);font-weight:600;text-decoration:none}
+.mkt-list{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.mrow img{width:56px;height:56px;object-fit:cover;border-radius:8px;display:block;background:#fff}
+.mrow .t{font-size:13px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mrow .m{font-size:12px;color:var(--muted);margin-top:2px}
+.mrow .p{text-align:right;font:600 15px var(--mono);color:var(--ink);white-space:nowrap}
+.mrow .p small{display:block;font:500 11px var(--body);color:var(--muted)}
+.mrow .sold{color:var(--ok);font-weight:600}
 .livebar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--muted);margin:0 0 12px}
 .livebar .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:6px}
 .stats{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:6px}
@@ -284,6 +313,18 @@ h3.minor + .sub{margin-top:-6px}
     <div class="note"><h4>Go the day before opening</h4><p>AMC and Regal usually start selling buckets on the Thursday preview night, the day before the Friday opening. The most popular ones sell out that night.</p></div>
     <div class="note"><h4>Showtimes</h4><p>Preview times are posted a few weeks ahead of opening. The "Showtimes" links search for the latest times at that exact theater. Evening previews usually start between 6 and 7 PM.</p></div>
   </div>
+
+  <h2 id="market">eBay market: what's listed and what's selling</h2>
+  <p class="sub">Every matching eBay listing from the last price search. Tap <b>Refresh</b> at the top for a new one. "Sold" counts units that have sold through listings that are still up (mostly multi-quantity Buy It Now listings), at that listing's price. eBay doesn't share the prices of finished one-off sales through its API, so each bucket also links to eBay's own sold listings.</p>
+  <div class="tablewrap"><table class="mkt-sum">
+    <thead><tr><th>Bucket</th><th>Listed</th><th>Cheapest</th><th>Typical ask</th><th>Sold</th><th>Avg sold</th><th>You pay</th><th>Profit each</th></tr></thead>
+    <tbody id="mkt-sum"></tbody>
+  </table></div>
+  <div class="mkt-bar">
+    <label>Listings for <select id="mkt-select"></select></label>
+    <label>Sort <select id="mkt-sort"><option value="price">Cheapest first</option><option value="sold">Most sold first</option></select></label>
+  </div>
+  <div id="mkt-detail"></div>
 
   <p class="sources">Sources: <a href="https://www.comicbasics.com/every-avengers-doomsday-theater-merch-item-revealed-at-amc-regal-and-cinemark/">ComicBasics</a> · <a href="https://wdwnt.com/2026/10/amc-theatres-reveals-avengers-doomsday-popcorn-bucket-collectibles/">WDW News Today</a> · <a href="https://attractionsmagazine.com/dune-part-three-popcorn-bucketsk-collectibles/">Attractions Magazine</a> · <a href="https://hollywoodlife.com/2026/10/29/dune-3-popcorn-bucket-cost/">HollywoodLife</a> · <a href="https://www.fantasylandnews.com/2026/10/28/hunger-games-sunrise-on-the-reaping-popcorn-buckets/">Fantasy Land News</a> · <a href="https://www.moneytalksnews.com/from-dune-to-avengers-doomsday-see-collectibles-coming-to-theaters/">Money Talks News</a> · <a href="https://pixeltwelve.com/articles/the-cat-in-the-hat-fishbowl-popcorn-bucket-regal">Pixel Twelve</a> · <a href="https://www.yahoo.com/entertainment/movies/articles/cat-hat-popcorn-buckets-absolutely-222700853.html">Yahoo</a> · <a href="https://cinematreasures.org/theaters/4660">Cinema Treasures</a> · <a href="https://gizmodo.com/dune-sandworm-popcorn-bucket-ebay-expensive-resellers-1851351193">Gizmodo</a> · <a href="https://www.resell.ing/blog/godzilla-minus-zero-popcorn-bucket-price">resell.ing</a> · <a href="https://resellcalendar.com/news/news/avatar-fire-and-ash-banshee-popcorn-bucket-reseller/">ResellCalendar</a> · <a href="https://hauntedattractionnetwork.com/resident-evil-popcorn-bucket-2026/">Haunted Attraction Network</a> · <a href="https://www.ebay.com/itm/206633526054">eBay presale listing</a> · <a href="https://www.yahoo.com/entertainment/movies/article/from-dune-to-godzilla-movie-popcorn-buckets-are-getting-bigger-and-stranger--thats-kind-of-the-point-194536614.html">Yahoo</a></p>
 </div>
@@ -450,7 +491,6 @@ const BUY = {
   "dune-imax":    {label:"IMAX Fan Shop", url:"https://store.imax.com/"},
   "godzilla":     {label:"Regal popcorn buckets", url:"https://store.regmovies.com/collections/popcorn-buckets"},
   "hg-tin":       {label:"Regal popcorn buckets", url:"https://store.regmovies.com/collections/popcorn-buckets"}};
-const SELL_ITEM = {"bw-doom-statue":"doom-statue", "bw-doom-throne":"doom-throne", "bw-doom-sentinel":"doom-sentinel"};
 const OFFICIAL = /^https:\/\/((www\.)?regmovies\.com|store\.regmovies\.com|amctheatresshop\.com|shop\.cinemark\.com|store\.imax\.com)\//;
 const imgOf = id => { const f = liveData && (liveData.items||[]).find(x=>x.id===id); const im = f && f.image;
   return im && /^https:\/\/i\.ebayimg\.com\//.test(im.src||"") ? im : null; };
@@ -500,6 +540,50 @@ $("#flips").innerHTML = FLIPS.map((f,i)=>{
 }).join("");
 // ---- Live data (written by the tracker into data.json each time Refresh runs a search, saved next to this page) ----
 const money = v => v==null ? "–" : "$"+Math.round(v);
+const money2 = v => v==null ? "–" : "$"+Number(v).toFixed(2);
+const signed = v => v==null ? "–" : (v<0 ? "−$"+Math.abs(Math.round(v)) : "$"+Math.round(v));
+// ---- Real cost and profit (recomputed here so a price you enter shows up right away) ----
+const TAX = 0.08625, EFEE = 0.1325, ORDER_FEE = 0.40;   // Nassau sales tax; eBay fee on item + shipping
+const LIST_PRICE = {"doom-statue":[87.95,"Regal list price"], "doom-throne":[82.95,"Regal list price"],
+  "doom-sentinel":[64.99,"estimate (AMC hasn't published it)"], "dune-sandworm":[39.95,"AMC list price"],
+  "dune-navigator":[42.95,"Regal list price"], "dune-imax":[50,"IMAX list price"], "godzilla":[98.99,"Regal list price"], "hg-tin":[30,"estimate"]};
+let PAID = {}, paidSha = null;
+const netAt = (price, f, cost) => price - EFEE*(price + (f.ship_est ?? 12)) - ORDER_FEE - cost;
+function adjustLive(d){
+  (d.items||[]).forEach(f=>{
+    const lp = LIST_PRICE[f.id] || [f.retail, f.price_src || "estimate"];
+    if(PAID[f.id]){ f.cost = +PAID[f.id]; f.cost_label = "what you paid"; }
+    else { f.cost = Math.round(lp[0]*(1+TAX)*100)/100; f.cost_label = lp[1]+" + tax"; }
+    f.profit = f.est_sell ? Math.round(netAt(f.est_sell, f, f.cost)*100)/100 : null;
+    f.verdict = f.profit!=null && f.profit>=30 && f.confidence!=="low" ? "buy" : f.profit!=null && f.profit>=15 ? "maybe" : "skip";
+  });
+  (d.items||[]).sort((a,b)=>(b.profit??-1e9)-(a.profit??-1e9));
+  return d;
+}
+async function loadPaid(){
+  try{
+    if(getKey()){ const r = await gh("/contents/paid.json?ref=main&t="+Date.now());
+      if(r.ok){ const j = await r.json(); paidSha = j.sha; PAID = JSON.parse(atob(j.content.replace(/\s/g,""))); return; } }
+    const r = await fetch("paid.json?t="+Date.now(), {cache:"no-store"}); if(r.ok) PAID = await r.json();
+  }catch(e){}
+  try{ Object.assign(PAID, JSON.parse(localStorage.getItem("bw-paid")||"{}")); }catch(e){}
+}
+async function editPaid(id){
+  const f = liveData && liveData.items.find(x=>x.id===id); if(!f) return;
+  const v = prompt(`What did you pay for the ${f.name}, including tax?\n(Leave empty to go back to the list price + tax.)`, PAID[id] ?? f.cost.toFixed(2));
+  if(v===null) return;
+  const n = parseFloat(String(v).replace(/[$,]/g,""));
+  if(v.trim() && !(n>0)){ alert("Type a price like 95 or 94.50."); return; }
+  if(v.trim()) PAID[id] = Math.round(n*100)/100; else delete PAID[id];
+  adjustLive(liveData); renderLive(liveData); render(); renderSell(); renderMarket();
+  if(!getKey()){ try{ localStorage.setItem("bw-paid", JSON.stringify(PAID)); }catch(e){}
+    setStatus("<b>Saved on this device only.</b> Set up the GitHub key under Refresh settings so price searches use it too.", "wait"); return; }
+  const body = {message:"Update what I paid", content:btoa(JSON.stringify(PAID, null, 1)), branch:"main"};
+  if(paidSha) body.sha = paidSha;
+  const r = await gh("/contents/paid.json", {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)}).catch(()=>null);
+  if(r && r.ok){ paidSha = (await r.json()).content.sha; setStatus(`<b>Saved:</b> you paid ${money2(PAID[id])} for the ${esc(f.name)}. Profit updated.`, "ok"); }
+  else setStatus("<b>Couldn't save it to GitHub.</b> Your key needs Contents: Read and write.", "wait");
+}
 const esc = s => String(s??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const safeUrl = u => /^https:\/\/(www\.)?ebay\.com\//.test(u||"") ? u : "#";
 function spark(s){
@@ -527,8 +611,9 @@ function renderLive(d){
           <span><b>${f.units_sold}</b> sold${f.sold_avg?` at <b>${money(f.sold_avg)}</b> avg`:""}</span>${f.watchers?`<span><b>${f.watchers}</b> watching</span>`:""}
           ${f.ask_vs_sold_pct>15?`<span class="gap">Asks are ${f.ask_vs_sold_pct}% above real sales</span>`:""}</div>
         <p><a href="${safeUrl(f.ebay)}" target="_blank" rel="noopener">eBay sold listings →</a>${top?` · <a href="${safeUrl(top.link)}" target="_blank" rel="noopener">Top listing (${money(top.price)})</a>`:""}${BUY[f.id]?` · ${buyLink(BUY[f.id].url, BUY[f.id].label)}`:""}</p></div>
-      <div class="nums">You pay <b>${money(f.retail)}</b>Sells for <b>${money(f.est_sell)}</b>Profit each <b class="net ${(f.profit??0)<15?"neg":""}">${f.profit==null?"–":(f.profit<0?"−$"+Math.abs(Math.round(f.profit)):"$"+Math.round(f.profit))}</b></div></div>`;
+      <div class="nums">You pay <b>${money2(f.cost)}</b><span class="costsrc">${esc(f.cost_label)}</span><button class="paidbtn" type="button" data-id="${f.id}">${PAID[f.id]?"Change what I paid":"I paid a different price"}</button>Sells for <b>${money(f.est_sell)}</b>Profit each <b class="net ${(f.profit??0)<15?"neg":""}">${signed(f.profit)}</b></div></div>`;
   }).join("");
+  document.querySelectorAll(".paidbtn").forEach(b=>b.onclick=()=>editPaid(b.dataset.id));
   $("#trends").innerHTML = (d.trends||[]).map(t=>`<div class="trend"><div class="q">${esc(t.q)}</div>
     <div class="v">${t.current}<small class="${(t.change_pct??0)>=0?"up":"down"}">${t.change_pct==null?"":(t.change_pct>=0?"▲ ":"▼ ")+Math.abs(t.change_pct)+"% vs last week"}</small></div>${spark(t.series)}</div>`).join("");
   $("#hot").innerHTML = (d.hot||[]).map(h=>`<tr><td><a href="${safeUrl(h.link)}" target="_blank" rel="noopener">${esc(h.title)}</a></td><td class="mono">${money(h.price)}</td><td class="mono">${h.sold||"–"}</td><td class="mono">${h.watchers||"–"}</td></tr>`).join("") || `<tr><td colspan="4" class="none">No listings with sales or watchers yet.</td></tr>`;
@@ -556,13 +641,15 @@ function ago(iso){
 }
 function setStatus(html, cls){ const el=$("#refresh-status"); el.innerHTML=html; el.className="rstatus"+(cls?" "+cls:""); }
 function showAge(){ if(lastUpdated) setStatus(`eBay prices from <b>${ago(lastUpdated)}</b>${getKey()?"":" · tap Refresh settings to turn on live searches"}`); }
+let paidReady = Promise.resolve();
 async function loadData(){
+  paidReady = loadPaid();
   let d = null;
   if(getKey()){ // straight from the repo: no GitHub Pages cache delay
     try{ const r = await gh("/contents/data.json?ref=main&t="+Date.now(), {headers:{"Accept":"application/vnd.github.raw+json"}}); if(r.ok) d = await r.json(); }catch(e){}
   }
   if(!d){ const r = await fetch("data.json?t="+Date.now(), {cache:"no-store"}); if(!r.ok) throw new Error("HTTP "+r.status); d = await r.json(); }
-  if(d && d.items){ liveData = d; renderLive(d); render(); renderSell(); lastUpdated = d.updated; }
+  if(d && d.items){ await paidReady; liveData = adjustLive(d); renderLive(d); render(); renderSell(); renderMarket(); lastUpdated = d.updated; }
   return d;
 }
 async function latestRun(){
@@ -631,6 +718,37 @@ document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
 });
 render();
 
+// ---- eBay market ----
+let mktPick = null;
+function renderMarket(){
+  const items = (liveData && liveData.items) || [];
+  if(!items.length){ $("#mkt-sum").innerHTML = `<tr><td colspan="8">No price search yet.</td></tr>`; return; }
+  if(!mktPick || !items.some(f=>f.id===mktPick)) mktPick = items[0].id;
+  $("#mkt-sum").innerHTML = items.map(f=>`<tr data-id="${f.id}" class="${f.id===mktPick?"on":""}">
+    <td>${esc(f.name)}</td><td class="mono">${f.listings}</td><td class="mono">${money(f.low_ask)}</td><td class="mono">${money(f.median_ask)}</td>
+    <td class="mono">${f.units_sold}</td><td class="mono">${money(f.sold_avg)}</td><td class="mono">${money(f.cost)}</td>
+    <td class="mono"><b class="net ${(f.profit??0)<15?"neg":""}" style="color:${(f.profit??0)<15?"var(--warn)":"var(--ok)"}">${signed(f.profit)}</b></td></tr>`).join("");
+  document.querySelectorAll("#mkt-sum tr").forEach(tr=>tr.onclick=()=>{ mktPick=tr.dataset.id; renderMarket(); $("#mkt-select").scrollIntoView({block:"nearest"}); });
+  $("#mkt-select").innerHTML = items.map(f=>`<option value="${f.id}" ${f.id===mktPick?"selected":""}>${esc(f.name)}</option>`).join("");
+  const f = items.find(x=>x.id===mktPick), by = $("#mkt-sort").value;
+  const rows = (f.market||[]).slice().sort(by==="sold" ? (a,b)=>(b.sold-a.sold)||(a.price-b.price) : (a,b)=>(a.price+a.ship)-(b.price+b.ship));
+  const sellers = rows.filter(r=>r.sold>0).length;
+  const canList = SELL_CATALOG.some(c=>c.id===f.id);
+  $("#mkt-detail").innerHTML = `<p class="mkt-head"><b>${f.listings}</b> listed from <b>${money(f.low_ask)}</b> to <b>${money(f.high_ask)}</b>, typical ask <b>${money(f.median_ask)}</b>.
+      ${f.units_sold?`<b>${f.units_sold}</b> sold through ${sellers} listing${sellers===1?"":"s"}${f.sold_avg?` at <b>${money(f.sold_avg)}</b> on average`:""}.`:"No confirmed sales yet."}
+      At ${money(f.est_sell)} you'd net about <b>${signed(f.profit)}</b> each on ${money2(f.cost)} (${esc(f.cost_label)}).
+      <a href="${safeUrl(f.ebay)}" target="_blank" rel="noopener">eBay sold listings ↗</a>${canList?` · <a href="#sell" data-list="${f.id}" class="listit">List this bucket</a>`:""}</p>
+    <div class="mkt-list">${rows.length ? rows.map(r=>`<a class="mrow" href="${safeUrl(r.link)}" target="_blank" rel="noopener">
+        ${/^https:\/\/i\.ebayimg\.com\//.test(r.img||"") ? `<img src="${r.img}" alt="" loading="lazy">` : `<span></span>`}
+        <span><span class="t">${esc(r.title)}</span>
+          <span class="m">${r.format==="auction"?`Auction${r.bids?` · ${r.bids} bid${r.bids===1?"":"s"}`:""}`:"Buy It Now"}${r.sold?` · <span class="sold">${r.sold} sold</span>`:""}</span></span>
+        <span class="p">${money2(r.price)}<small>${r.ship?"+ "+money2(r.ship)+" ship":"free ship"}</small></span></a>`).join("")
+      : `<p class="sub">Listing details show up after the next Refresh.</p>`}</div>`;
+  document.querySelectorAll(".listit").forEach(a=>a.onclick=()=>addSellItem(a.dataset.list));
+}
+$("#mkt-select").addEventListener("change", e=>{ mktPick=e.target.value; renderMarket(); });
+$("#mkt-sort").addEventListener("change", renderMarket);
+
 // ---- Sell on eBay ----
 // Each action: (photos upload to the repo) -> eBay sign-in -> ebay.html hands back a one-time code
 // -> start the "Sell on eBay" workflow with it -> wait -> reload sell.json.
@@ -638,10 +756,38 @@ const SELL_WF = "ebay-sell.yml";
 const EBAY_APP = "JacobKat-bucketwa-PRD-076b6e384-117e1592", RUNAME = "Jacob_Katz-JacobKat-bucket-crpngn";
 const EBAY_SCOPES = ["https://api.ebay.com/oauth/api_scope", "https://api.ebay.com/oauth/api_scope/sell.inventory",
                      "https://api.ebay.com/oauth/api_scope/sell.account"];
-const PLANNED = [
-  {sku:"bw-doom-statue", name:"Doctor Doom statue popcorn bucket", price:109.99},
-  {sku:"bw-doom-throne", name:"Doom's Throne popcorn bucket (Regal exclusive)", price:94.99},
-  {sku:"bw-doom-sentinel", name:"Sentinel Head popcorn bucket (AMC exclusive)", price:109.99}];
+// Every bucket the tracker follows can be listed (keep in step with LISTINGS in sell.py)
+const SELL_CATALOG = [
+  {sku:"bw-doom-statue", id:"doom-statue", name:"Doctor Doom statue popcorn bucket", store:"Regal", price:109.99,
+   title:"Avengers Doomsday Doctor Doom Statue Popcorn Bucket 2026 Regal AMC NEW Marvel"},
+  {sku:"bw-doom-throne", id:"doom-throne", name:"Doom's Throne popcorn bucket (Regal exclusive)", store:"Regal", price:94.99,
+   title:"Avengers Doomsday Doom's Throne Popcorn Bucket Regal Exclusive 2026 NEW Marvel"},
+  {sku:"bw-doom-sentinel", id:"doom-sentinel", name:"Sentinel Head popcorn bucket (AMC exclusive)", store:"AMC", price:109.99,
+   title:"Avengers Doomsday Sentinel Head Popcorn Bucket AMC Exclusive 2026 NEW Marvel"},
+  {sku:"bw-dune-sandworm", id:"dune-sandworm", name:"Dune: Part Three Double Sandworm popcorn bucket (AMC exclusive)", store:"AMC", price:59.99,
+   title:"Dune Part Three Double Sandworm Popcorn Bucket AMC Exclusive 2026 NEW Shai-Hulud"},
+  {sku:"bw-dune-navigator", id:"dune-navigator", name:"Dune: Part Three Navigator popcorn bucket (Regal exclusive)", store:"Regal", price:79.99,
+   title:"Dune Part Three Spacing Guild Navigator Popcorn Bucket Regal Exclusive 2026 NEW"},
+  {sku:"bw-dune-imax", id:"dune-imax", name:"Dune: Part Three IMAX projector popcorn bucket", store:"the IMAX Fan Shop", price:139.99,
+   title:"Dune Part Three IMAX 70mm Film Projector Popcorn Bucket 2026 NEW IMAX Exclusive"},
+  {sku:"bw-godzilla", id:"godzilla", name:"Godzilla Minus Zero giant figure popcorn bucket", store:"Regal", price:339.99,
+   title:"Godzilla Minus Zero Giant Figure Popcorn Bucket 19.5 in 2026 NEW Toho"},
+  {sku:"bw-hg-tin", id:"hg-tin", name:"Hunger Games: Sunrise on the Reaping book popcorn tin (Regal exclusive)", store:"Regal", price:74.99,
+   title:"Hunger Games Sunrise on the Reaping Book Popcorn Tin Regal Exclusive 2026 NEW"}];
+const defaultDesc = c => `Brand new, unused ${c.name}, purchased at ${c.store}. Never used for food. Popcorn not included.\nShips double-boxed with padding to arrive in perfect condition. Ships within 1 business day.`;
+const liveItem = id => liveData && (liveData.items||[]).find(x=>x.id===id);
+function suggestPrice(f){   // a price that should sell: just under what real buyers paid, else under the typical ask
+  if(!f) return null;
+  if(f.units_sold>=3 && f.sold_avg) return {price: Math.max(1, Math.floor(f.sold_avg)-0.01), why:`${f.units_sold} sold at ${money(f.sold_avg)} on average`};
+  if(f.median_ask) return {price: Math.max(1, Math.floor(f.median_ask*0.95)-0.01), why:`5% under the typical ask of ${money(f.median_ask)} (few confirmed sales)`};
+  return null;
+}
+let sellExtra = []; try{ sellExtra = JSON.parse(localStorage.getItem("bw-sell-extra")||"[]"); }catch(e){}
+function addSellItem(id){
+  const c = SELL_CATALOG.find(x=>x.id===id); if(!c) return;
+  if(!sellExtra.includes(c.sku)){ sellExtra.push(c.sku); try{ localStorage.setItem("bw-sell-extra", JSON.stringify(sellExtra)); }catch(e){} }
+  renderSell(); setTimeout(()=>{ const el=document.querySelector(`.sellitem[data-sku="${c.sku}"]`); if(el) el.scrollIntoView({behavior:"smooth"}); }, 50);
+}
 let sellState = null, sellBusy = false;
 const ss = { get(k){ try{ return JSON.parse(sessionStorage.getItem(k)||"null"); }catch(e){ return null; } },
              set(k,v){ try{ v==null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
@@ -655,31 +801,48 @@ async function loadSell(){
 const ozToLbOz = oz => [Math.floor((oz||48)/16), Math.round((oz||48)%16)];
 function renderSell(){
   const st = sellState || {items:{}};
-  const items = PLANNED.map(p=>({...p, ...(st.items||{})[p.sku]}));
   $("#sell-prepare").textContent = st.policies ? "Sign in to eBay and re-prepare drafts" : "Sign in to eBay and prepare listings";
   if(!sellBusy){
     if(!getKey()) sellMsg("First do the one-time GitHub key setup under <b>Refresh settings</b> at the top of the page.");
     else if(st.last) sellMsg(`${st.last.ok?"<b>Done:</b> ":"<b>Last try didn't work:</b> "}${esc(st.last.message)} <span class="conf">(${ago(st.last.at)})</span>`, st.last.ok?"ok":"wait");
     else sellMsg("Not connected yet. Tap the button to set up your eBay shipping, payment and return settings and create the three listings.");
   }
-  $("#sell-items").innerHTML = items.map(it=>{
+  const known = Object.keys(st.items||{});
+  const shown = SELL_CATALOG.filter(c=>known.includes(c.sku) || sellExtra.includes(c.sku));
+  const others = SELL_CATALOG.filter(c=>!shown.includes(c));
+  $("#sell-items").innerHTML = shown.map(c=>{
+    const it = {...c, ...(st.items||{})[c.sku]}, f = liveItem(c.id), sug = suggestPrice(f);
     const status = it.status || "none";
     const [lb,oz] = ozToLbOz(it.weight_oz), d = it.dims || [14,12,12];
-    const badge = status==="live" ? `<span class="badge live">Live</span>` : status==="draft" ? `<span class="badge draft">Ready to publish</span>` : `<span class="badge">Not created</span>`;
-    const form = status==="none" ? "" : `
-      <form class="sellform" data-sku="${it.sku}">
+    const badge = status==="live" ? `<span class="badge live">Live</span>` : status==="draft" ? `<span class="badge draft">Ready to publish</span>` : `<span class="badge">New</span>`;
+    const title = it.title || c.title, desc = it.description || defaultDesc(c);
+    const b = BUY[c.id] || {};
+    return `<div class="sellitem" data-sku="${c.sku}">${thumb(c.id,"fthumb")}<h4>${esc(c.name)}${badge}</h4>
+      <p class="meta">${status==="live"&&it.url?`<a href="${safeUrl(it.url)}" target="_blank" rel="noopener">View on eBay ↗</a> · `:""}${status==="none"?"Not on eBay yet":`$${Number(it.price).toFixed(2)} · qty ${it.qty||1}`}${f?` · you pay ${money2(f.cost)} (${esc(f.cost_label)}) <button class="paidbtn inline" type="button" data-id="${c.id}">change</button>`:""}${b.url?` · ${buyLink(b.url, b.label)}`:""}</p>
+      <form class="sellform" data-sku="${c.sku}" data-id="${c.id}">
+        <label class="wide">Title <span class="count">${title.length}/80</span><input name="title" maxlength="80" value="${esc(title)}"></label>
+        <label class="wide">Description<textarea name="description" rows="3">${esc(desc)}</textarea></label>
         <label>Price ($)<input name="price" inputmode="decimal" value="${it.price}"></label>
         <label>Quantity<input name="qty" inputmode="numeric" value="${it.qty||1}"></label>
         <label>Weight (lb)<input name="lb" inputmode="numeric" value="${lb}"></label>
         <label>+ oz<input name="oz" inputmode="numeric" value="${oz}"></label>
         <label>Box L×W×H (in)<input name="dims" value="${d.join("x")}"></label>
+        <p class="wide assist">${sug?`<button class="rlink asbtn usesug" type="button" data-p="${sug.price.toFixed(2)}">Use suggested price ${money2(sug.price)}</button> <span>based on ${esc(sug.why)}.</span>`:""}
+          <span class="preview"></span></p>
         <label class="wide">Photos${status==="live"?" (only to replace them)":" (at least 1, up to 12)"}<input name="photos" type="file" accept="image/*" multiple></label>
         <button class="rbtn" type="submit">${status==="live"?"Update on eBay":"Publish on eBay"}</button>
-      </form>`;
-    const tid = SELL_ITEM[it.sku], b = BUY[tid] || {};
-    return `<div class="sellitem">${thumb(tid,"fthumb")}<h4>${esc(it.name)}${badge}</h4>
-      <p class="meta">${status==="live"&&it.url?`<a href="${safeUrl(it.url)}" target="_blank" rel="noopener">View on eBay ↗</a> · `:""}$${Number(it.price).toFixed(2)}${it.qty?` · qty ${it.qty}`:""}${b.url?` · ${buyLink(b.url, b.label)}`:""}</p>${form}</div>`;
-  }).join("");
+      </form></div>`;
+  }).join("") + (others.length ? `<div class="sellitem addmore"><label>List another bucket <select id="sell-add"><option value="">Choose a bucket…</option>${others.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label></div>` : "");
+  const add = $("#sell-add"); if(add) add.onchange = ()=>{ if(add.value) addSellItem(add.value); };
+  document.querySelectorAll(".sellitem .paidbtn").forEach(b=>b.onclick=()=>editPaid(b.dataset.id));
+  document.querySelectorAll(".sellform").forEach(fm=>{
+    const f = liveItem(fm.dataset.id), price = fm.elements.price, out = fm.querySelector(".preview");
+    const upd = ()=>{ const p = parseFloat(price.value);
+      out.innerHTML = f && p>0 ? `At ${money2(p)} you'd net about <b class="${netAt(p,f,f.cost)<15?"warnt":"okt"}">${signed(netAt(p,f,f.cost))}</b> each after eBay fees, on your ${money2(f.cost)} cost.${f.median_ask?` Typical ask right now: ${money(f.median_ask)}.`:""}` : ""; };
+    price.addEventListener("input", upd); upd();
+    const sb = fm.querySelector(".usesug"); if(sb) sb.onclick = ()=>{ price.value = sb.dataset.p; upd(); };
+    const t = fm.elements.title, cnt = fm.querySelector(".count"); t.addEventListener("input", ()=>{ cnt.textContent = t.value.length+"/80"; });
+  });
   document.querySelectorAll(".sellform").forEach(f=>f.addEventListener("submit", e=>{ e.preventDefault(); publish(f); }));
 }
 function toJpeg(file){   // shrink to 1600px and re-encode: also strips the photo's location data
@@ -717,13 +880,16 @@ async function publish(f){
   const price = parseFloat(v("price")), qty = parseInt(v("qty"),10), weight = (parseFloat(v("lb"))||0)*16 + (parseFloat(v("oz"))||0);
   if(!(price>0) || !(qty>0) || !(weight>0) || dims.length!==3){ sellMsg("<b>Check the form:</b> price, quantity, weight and a box size like 14x12x12 are all needed.", "wait"); return; }
   const files = f.elements.photos.files, sku = f.dataset.sku;
+  if(!(sellState&&sellState.policies)){ sellMsg("<b>Tap “Sign in to eBay and prepare listings” first</b> so your shipping and payment settings exist.", "wait"); return; }
+  if(!f.elements.title.value.trim()){ sellMsg("<b>Add a title</b> first.", "wait"); return; }
   const live = ((sellState||{}).items||{})[sku]?.status==="live";
   if(!files.length && !live){ sellMsg("<b>Add at least one photo</b> before publishing.", "wait"); return; }
   sellBusy = true; f.querySelector("button").disabled = true;
   try{
     const photos = files.length ? await uploadPhotos(sku, files) : [];
     sellMsg("<b>Opening eBay sign-in…</b>", "wait");
-    ebaySignIn("publish", {sku, price:price.toFixed(2), qty, weight_oz:weight, dims, photos});
+    ebaySignIn("publish", {sku, price:price.toFixed(2), qty, weight_oz:weight, dims, photos,
+                           title:f.elements.title.value.trim(), description:f.elements.description.value.trim()});
   }catch(e){
     sellBusy=false; f.querySelector("button").disabled=false;
     sellMsg(e.message==="perm" ? "<b>Your GitHub key can't upload photos.</b> Edit the token on GitHub and add <b>Contents: Read and write</b> (Settings → Developer settings → Fine-grained tokens → Bucket Watch refresh → Edit), then try again."

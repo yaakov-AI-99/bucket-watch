@@ -49,4 +49,13 @@ The page's **Sell on eBay** section creates listings in your own eBay account th
 - **Prepare** sets up the selling policies (USPS Ground Advantage calculated shipping, 1-day handling, immediate payment, returns per the `RETURNS` variable) and your ship-from location, then creates an unpublished listing for each bucket in `LISTINGS`.
 - **Publish** uploads your photos into `photos/` (resized and stripped of location data in the browser), then publishes the listing, or updates it if it's already live.
 - Needs: repository secret `SHIP_ZIP` (ship-from ZIP, kept private), optional repository variable `RETURNS` (`none` or `30`, default `none`), and the GitHub key's **Contents: Read and write** permission for photo uploads.
+- Any tracked bucket can be listed. The page pre-fills the title (80-character limit) and description, suggests a price from the market data (just under the average real sale, or 5% under the typical ask), and shows your profit as you type.
 - `sell.json` holds listing status (no personal data).
+
+## Real cost and profit
+
+Profit is the expected sale price minus eBay's fee (13.25% of item + shipping, plus $0.40), minus your cost. Your cost is what you paid (set it on the page with "I paid a different price"; it's saved to `paid.json` and the tracker uses it too), or otherwise the theater's list price plus 8.625% Nassau sales tax.
+
+## eBay market
+
+The bottom of the page lists every matching eBay listing from the last price search for each bucket (price, shipping, units sold, auction or Buy It Now), with a summary table across all buckets. eBay's API doesn't give prices of finished one-off sales, so each bucket also links to eBay's sold listings.
