@@ -43,6 +43,8 @@ ITEMS = [
    "q":"doctor doom statue popcorn bucket","must":["doom"],"also":["statue","bust"],"exclude":["throne","led","sentinel","combo"]},
   {"id":"dune-imax","name":"Dune: Part Three IMAX projector bucket","chain":"IMAX (online)","store":"IMAX Fan Shop online","sale":"2026-12-18","retail":50,"price_src":"IMAX list price",
    "q":"imax projector popcorn bucket dune","must":["imax"],"also":["projector","70mm"]},
+  {"id":"werwulf-claw","name":"Werwulf claw bucket","chain":"All chains","store":"Regal Lynbrook","sale":"2026-12-18","retail":62.95,"price_src":"Regal online price",
+   "q":"werwulf popcorn bucket","must":["werwulf"],"also":["claw","paw","bucket","popcorn"]},
   {"id":"godzilla","name":"Godzilla Minus Zero giant figure bucket","chain":"AMC / Regal","store":"Regal Lynbrook","sale":"2026-11-06","retail":98.99,"price_src":"Regal list price",
    "q":"godzilla minus zero popcorn bucket","must":["godzilla"],"also":["giant","3d","19"],"exclude":["ghidorah","tin"]},
   {"id":"hg-tin","name":"Hunger Games: book tin","chain":"Regal","store":"Regal Lynbrook","sale":"2026-11-18","retail":30,"price_src":"estimate",
@@ -50,7 +52,7 @@ ITEMS = [
 ]
 KEEP_DAYS = 21   # after this many days on sale, a bucket is dropped once it stops being a profitable flip
 GLOBAL_EXCLUDE = ["poster","sticker","pin ","keychain","magnet","lot of","full set","print","shirt","card","replacement lid","lid only","3d print","stl","decal","photo"]
-TRENDS = ["dune popcorn bucket","doomsday popcorn bucket","godzilla popcorn bucket","hunger games popcorn bucket","imax popcorn bucket"]
+TRENDS = ["dune popcorn bucket","doomsday popcorn bucket","godzilla popcorn bucket","werwulf popcorn bucket","imax popcorn bucket"]
 DISCOVER_Q = "popcorn bucket 2026"
 
 searches_used = 0
@@ -305,6 +307,33 @@ def trends():
         out.append({"q":q,"current":cur,"change_pct":round((cur-prev)/prev*100) if prev else None,"series":s[-45:]})
     return out
 
+NEWS_Q = "popcorn bucket"
+
+def news(prev):
+    """Latest popcorn bucket headlines (Google News through SerpApi, 1 search). Keeps the last list if it fails."""
+    global searches_used
+    if not KEY and USE_EBAY_API:
+        return prev
+    try:
+        d = mcp_search({"engine": "google_news", "q": NEWS_Q, "gl": "us", "hl": "en"})
+        if not KEY: searches_used += 1
+    except Exception as e:   # nice to have, never worth failing the run
+        print("  news skipped:", e, file=sys.stderr); return prev
+    flat = []
+    for r in d.get("news_results", []):
+        flat.extend(r.get("stories") or [r])
+    out, seen = [], set()
+    for r in flat:
+        t, link = (r.get("title") or "").strip(), r.get("link") or ""
+        if not t or not link.startswith("https://") or "bucket" not in t.lower() or t.lower() in seen:
+            continue
+        seen.add(t.lower())
+        out.append({"title": t[:160], "link": link, "source": ((r.get("source") or {}).get("name") or "")[:60],
+                    "date": (r.get("date") or "")[:40], "img": r.get("thumbnail") if str(r.get("thumbnail", "")).startswith("https://") else None})
+        if len(out) >= 12:
+            break
+    return out or prev
+
 def discover(data):
     rows = []
     for x in (data or {}).get("organic_results", []):
@@ -393,10 +422,13 @@ def finish(out_path, results, retired=()):
     items = [analyze(it, results.get(it["id"])) for it in ITEMS]
     items.sort(key=lambda r: r["score"], reverse=True)
     tr = trends()  # run first so its search is counted
+    try: prev_news = json.load(open(out_path)).get("news", [])
+    except Exception: prev_news = []
+    nw = news(prev_news)
     data = {"updated":datetime.now(timezone.utc).isoformat(timespec="minutes"),
             "source":"eBay API" if USE_EBAY_API else "SerpApi",
             "searches_used":searches_used,"ebay_calls":ebay_calls,"fee_pct":EBAY_FEE,
-            "items":items,"retired":list(retired),"hot":discover(results.get("discover")),"trends":tr}
+            "items":items,"retired":list(retired),"hot":discover(results.get("discover")),"trends":tr,"news":nw}
     json.dump(data, open(out_path,"w"), indent=1)
     print("Wrote", out_path, "| SerpApi searches:", searches_used, "| eBay API calls:", ebay_calls, file=sys.stderr)
 

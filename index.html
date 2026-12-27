@@ -178,6 +178,11 @@ h3.minor + .sub{margin-top:-6px}
 .mrow .p{text-align:right;font:600 15px var(--mono);color:var(--ink);white-space:nowrap}
 .mrow .p small{display:block;font:500 11px var(--body);color:var(--muted)}
 .mrow .sold{color:var(--ok);font-weight:600}
+.news{display:grid;gap:8px}
+.newsrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.newsrow b{font-size:14px;font-weight:600;line-height:1.35}
+.newsrow small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.newsrow img{width:64px;height:48px;object-fit:cover;border-radius:8px}
 .livebar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--muted);margin:0 0 12px}
 .livebar .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:6px}
 .stats{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:6px}
@@ -259,6 +264,10 @@ h3.minor + .sub{margin-top:-6px}
   <p class="sub">These opened recently. Stock is first come, first served, so call the theater before you drive over.</p>
   <div class="movies" id="current"></div>
   <p class="sub" id="phased"></p>
+
+  <h2 id="news">Bucket news</h2>
+  <p class="sub">The latest popcorn bucket headlines from Google News, updated each time you tap Refresh. New bucket announcements show up here first.</p>
+  <div class="news" id="news-list"><div class="empty">Headlines show up after the next Refresh.</div></div>
 
   <h2 id="resale">Resale outlook</h2>
   <p class="sub">Buckets ranked by expected profit each, from live eBay listings. Where buckets have actually sold, the sell price comes from those sales. Where they haven't yet, it's 80% of the typical asking price, since asking prices run higher than what sells. What you pay at the theater is my estimate until prices are announced.</p>
@@ -367,6 +376,20 @@ const MOVIES = [
     {chain:"Regal", item:"hg-tin", url:"https://store.regmovies.com/collections/popcorn-buckets", name:"Book-shaped popcorn tin (exclusive)", detail:"Only at Regal.", sale:"2026-11-18"},
     {chain:"Cinemark", name:"$40 Super Ticket", detail:"Includes a 130 oz popcorn tin, a pin, a drink and a ticket."},
     {chain:"AMC", name:"Bucket with keychain", detail:"AMC also has Haymitch-themed tumblers. Price not announced yet."}
+   ]},
+  {id:"werwulf", title:"Werwulf", items:["werwulf-claw"], open:"2026-12-25", preview:"2026-12-24", previewLabel:"Thu Dec 24 · Christmas Eve previews",
+   buzz:4, why:"Robert Eggers' werewolf movie has one bucket design at every chain: a furry, bloodied werewolf paw. It's the newest sculpted bucket in theaters right now.",
+   buckets:[
+    {chain:"Regal", item:"werwulf-claw", url:"https://store.regmovies.com/collections/popcorn-buckets", name:"Werwulf claw bucket", detail:"Comes with a large popcorn at select theaters. $62.95 on Regal's online shop, limit 3.", sale:"2026-12-18"},
+    {chain:"AMC", url:"https://amctheatresshop.com/", name:"Claw Collectible", detail:"Same paw design, with popcorn. In theaters only, while supplies last.", sale:"2026-12-24"},
+    {chain:"Cinemark", url:"https://shop.cinemark.com/", name:"Werwulf claw bucket", detail:"Comes with an XL popcorn and a free same-day refill. $49.95 on Cinemark's online shop, limit 3."}
+   ]},
+  {id:"angry3", title:"The Angry Birds Movie 3", items:[], open:"2026-12-23", preview:"2026-12-22", previewLabel:"Opened Wed Dec 23",
+   buzz:2, why:"Kid-friendly combos, not sculpted buckets: printed tubs, slingshot cup toppers and mystery straws. Fun to keep, but these rarely resell for a profit.",
+   buckets:[
+    {chain:"Regal", url:"https://store.regmovies.com/collections/popcorn-buckets", name:"Collectible Combo", detail:"Red popcorn tub and a cup with 1 of 3 slingshot toppers (Red, Olly or Silver). There's also a smaller kids combo with crazy straws.", sale:"2026-12-18"},
+    {chain:"Cinemark", url:"https://shop.cinemark.com/", name:"Super Snack Pack", detail:"Black bucket printed with Red, Chuck and Bomb, plus a matching cup. Select locations."},
+    {chain:"AMC", name:"Mystery Silly Straw and Mystery Plush", detail:"Three straw designs; Chuck or Bomb plush. In theaters only.", sale:"2026-12-23"}
    ]},
   {id:"godzilla", title:"Godzilla Minus Zero", items:["godzilla"], open:"2026-11-06", preview:"2026-11-05", previewLabel:"Opened Fri Nov 6",
    buzz:5, why:"The best flip right now. The 19.5-inch giant Godzilla figure bucket is about $99 at the counter, sold out online, and reselling for around $330 on eBay. Google searches for it more than doubled this week. Call the theater first, because stock is going fast.",
@@ -489,6 +512,7 @@ const BUY = {
   "dune-sandworm":{label:"AMC Theatres shop", url:"https://amctheatresshop.com/"},
   "dune-navigator":{label:"Regal popcorn buckets", url:"https://store.regmovies.com/collections/popcorn-buckets"},
   "dune-imax":    {label:"IMAX Fan Shop", url:"https://store.imax.com/"},
+  "werwulf-claw": {label:"Regal popcorn buckets", url:"https://store.regmovies.com/collections/popcorn-buckets"},
   "godzilla":     {label:"Regal popcorn buckets", url:"https://store.regmovies.com/collections/popcorn-buckets"},
   "hg-tin":       {label:"Regal popcorn buckets", url:"https://store.regmovies.com/collections/popcorn-buckets"}};
 const OFFICIAL = /^https:\/\/((www\.)?regmovies\.com|store\.regmovies\.com|amctheatresshop\.com|shop\.cinemark\.com|store\.imax\.com)\//;
@@ -512,10 +536,11 @@ function render(){
   const gone = MOVIES.filter(m=>!relevant(m));
   $("#phased").innerHTML = gone.length ? "Dropped because they've been out 3+ weeks and their buckets no longer resell for a profit: "+gone.map(m=>m.title).join(", ")+"." : "";
   const up = shown.filter(m=>m.status==="upcoming").sort((a,b)=>b.buzz-a.buzz||a.open.localeCompare(b.open));
-  const cur = shown.filter(m=>m.status==="current");
+  const cur = shown.filter(m=>m.status==="current").sort((a,b)=>b.open.localeCompare(a.open));
   const upV = up.filter(visible), curV = cur.filter(visible);
   const empty = filter==="want" ? "Tap ☆ Want on a movie to add it here." : "No buckets for this chain right now.";
-  $("#upcoming").innerHTML = upV.length ? upV.map((m)=>card(m, up.indexOf(m))).join("") : `<div class="empty">${empty}</div>`;
+  const noneComing = filter==="want" ? empty : `No chain has announced a bucket yet for a movie opening in the next few weeks. When one is announced, it shows up under <a href="#news">Bucket news</a> after you tap Refresh, and I'll add it here.`;
+  $("#upcoming").innerHTML = upV.length ? upV.map((m)=>card(m, up.indexOf(m))).join("") : `<div class="empty">${up.length ? empty : noneComing}</div>`;
   $("#current").innerHTML = curV.length ? curV.map(m=>card(m,0)).join("") : `<div class="empty">${empty}</div>`;
   document.querySelectorAll(".star").forEach(b=>b.onclick=()=>{
     const id=b.dataset.id; want.has(id)?want.delete(id):want.add(id); saveWant(); render();
@@ -546,7 +571,7 @@ const signed = v => v==null ? "–" : (v<0 ? "−$"+Math.abs(Math.round(v)) : "$
 const TAX = 0.08625, EFEE = 0.1325, ORDER_FEE = 0.40;   // Nassau sales tax; eBay fee on item + shipping
 const LIST_PRICE = {"doom-statue":[87.95,"Regal list price"], "doom-throne":[82.95,"Regal list price"],
   "doom-sentinel":[64.99,"estimate (AMC hasn't published it)"], "dune-sandworm":[39.95,"AMC list price"],
-  "dune-navigator":[42.95,"Regal list price"], "dune-imax":[50,"IMAX list price"], "godzilla":[98.99,"Regal list price"], "hg-tin":[30,"estimate"]};
+  "dune-navigator":[42.95,"Regal list price"], "dune-imax":[50,"IMAX list price"], "godzilla":[98.99,"Regal list price"], "werwulf-claw":[62.95,"Regal online price"], "hg-tin":[30,"estimate"]};
 let PAID = {}, paidSha = null;
 const netAt = (price, f, cost) => price - EFEE*(price + (f.ship_est ?? 12)) - ORDER_FEE - cost;
 function adjustLive(d){
@@ -597,7 +622,15 @@ function spark(s){
     <polyline points="${line}" fill="none" stroke="var(--stripe)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
     <circle cx="${last[0]}" cy="${last[1]}" r="2.6" fill="var(--stripe)"/></svg>`;
 }
+function renderNews(d){
+  const n = (d.news||[]).filter(x=>/^https:\/\//.test(x.link||""));
+  if(!n.length) return;
+  $("#news-list").innerHTML = n.map(x=>`<a class="newsrow" href="${esc(x.link)}" target="_blank" rel="noopener">
+    <span><b>${esc(x.title)}</b><small>${esc(x.source)}${x.date?" · "+esc(String(x.date).split(",")[0]):""}</small></span>
+    ${/^https:\/\//.test(x.img||"") ? `<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</a>`).join("");
+}
 function renderLive(d){
+  renderNews(d);
   const when = new Date(d.updated);
   $("#live-status").innerHTML = `<span><span class="dot"></span>Live eBay data</span><span>Updated ${when.toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</span><span>Profit takes out eBay's ${(d.fee_pct*100).toFixed(1)}% fee. Buyer pays shipping.</span>`;
   $("#live-status").hidden = false;
@@ -770,6 +803,8 @@ const SELL_CATALOG = [
    title:"Dune Part Three Spacing Guild Navigator Popcorn Bucket Regal Exclusive 2026 NEW"},
   {sku:"bw-dune-imax", id:"dune-imax", name:"Dune: Part Three IMAX projector popcorn bucket", store:"the IMAX Fan Shop", price:139.99,
    title:"Dune Part Three IMAX 70mm Film Projector Popcorn Bucket 2026 NEW IMAX Exclusive"},
+  {sku:"bw-werwulf-claw", id:"werwulf-claw", name:"Werwulf claw popcorn bucket", store:"Regal", price:79.99,
+   title:"Werwulf Claw Popcorn Bucket 2026 Robert Eggers Werewolf Paw NEW Regal AMC"},
   {sku:"bw-godzilla", id:"godzilla", name:"Godzilla Minus Zero giant figure popcorn bucket", store:"Regal", price:339.99,
    title:"Godzilla Minus Zero Giant Figure Popcorn Bucket 19.5 in 2026 NEW Toho"},
   {sku:"bw-hg-tin", id:"hg-tin", name:"Hunger Games: Sunrise on the Reaping book popcorn tin (Regal exclusive)", store:"Regal", price:74.99,
