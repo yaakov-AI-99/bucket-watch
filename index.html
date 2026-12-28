@@ -449,6 +449,10 @@ function countdown(d,label){
   if(n===0) return `<span class="countdown">${label} today</span>`;
   return `<span class="countdown">${label} in ${n} day${n===1?"":"s"}</span>`;
 }
+function inTheaters(d){
+  const n=-daysUntil(d);
+  return `<span class="countdown past">${n<=0?"In theaters, opened today":`In theaters for ${n} day${n===1?"":"s"}`}</span>`;
+}
 const enc = encodeURIComponent;
 const dirs = t => `https://www.google.com/maps/dir/?api=1&origin=${enc(WORK.addr)}&destination=${enc(t.name+", "+t.addr)}`;
 const times = (m,t) => `https://www.google.com/search?q=${enc(m.title+" showtimes "+t.name+" "+t.addr.split(",")[1])}`;
@@ -481,7 +485,7 @@ function card(m,i){
         <h3>${m.title}</h3></div>
         <button class="star" data-id="${m.id}" id="want-${m.id}" aria-pressed="${on}">${on?"★ Want":"☆ Want"}</button>
       </div>
-      <div class="meta"><span>Opens <b>${fmt(m.open)}</b></span>
+      <div class="meta"><span>${m.status==="current"?"Opened":"Opens"} <b>${fmt(m.open)}</b></span>
         <span>Buzz <span class="buzz" aria-label="${m.buzz} out of 5">${[1,2,3,4,5].map(n=>`<i class="${n<=m.buzz?"on":""}"></i>`).join("")}</span></span></div>
       <p class="why">${m.why}</p>
       <ul class="buckets">${bs.map(b=>`<li><span class="tag ${b.chain}">${b.chain==="All"?"All chains":b.chain}</span><div class="bk">${b.item?thumb(b.item,"bthumb"):""}<div>${b.name}${b.sale?` <span class="mono" style="font-size:12px;color:var(--muted)">· on sale ${fmt(b.sale)}</span>`:""}<small>${b.detail}</small>${buyLink(b.url)}</div></div></li>`).join("")}</ul>
@@ -489,7 +493,7 @@ function card(m,i){
     <aside class="stub">
       <div class="label">Opening night plan</div>
       <div class="night">${m.status==="current"?"Opened "+fmt(m.open):m.previewLabel}</div>
-      <div>${m.status==="upcoming" ? countdown(sale||m.preview, sale?"Buckets on sale":"Previews") : countdown(m.open,"In theaters,")}</div>
+      <div>${m.status==="upcoming" ? countdown(sale||m.preview, sale?"Buckets on sale":"Previews") : inTheaters(m.open)}</div>
       ${plan(m)}
     </aside>
   </article>`;
