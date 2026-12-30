@@ -265,8 +265,10 @@ def analyze(item, data):
     else:
         est, basis, conf = None, "no listings yet", "none"
     paid = PAID.get(item["id"])
-    cost = round(float(paid), 2) if paid else round(item["retail"]*(1+TAX), 2)
-    cost_src = "what you paid" if paid else f'{item.get("price_src","estimate")} + tax'
+    mp = MOVIE_PRICES.get(item["id"]) or {}
+    base, src = (float(mp["price"]), mp.get("src", "store price")) if mp.get("price") else (item["retail"], item.get("price_src", "estimate"))
+    cost = round(float(paid), 2) if paid else round(base*(1+TAX), 2)
+    cost_src = "what you paid" if paid else f"{src} + tax"
     profit = round(est - EBAY_FEE*(est+med_ship) - PER_ORDER_FEE - cost, 2) if est else None
     gap = round((med_ask - sold_avg)/sold_avg*100) if (med_ask and sold_avg) else None
     demand = math.log1p(units + watchers/5 + bids/2)
@@ -366,8 +368,11 @@ def active_items(out_path):
     return keep, retired
 
 PAID = {}
+MOVIE_PRICES = {}
 def load_paid(out_path):
-    global PAID
+    global PAID, MOVIE_PRICES
+    try: MOVIE_PRICES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(out_path)), "movies.json"))).get("prices", {})
+    except Exception: MOVIE_PRICES = {}
     try: PAID = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(out_path)), "paid.json"))).items() if v}
     except Exception: PAID = {}
 
@@ -421,14 +426,13 @@ def finish(out_path, results, retired=()):
         sys.exit(3)
     items = [analyze(it, results.get(it["id"])) for it in ITEMS]
     items.sort(key=lambda r: r["score"], reverse=True)
-    tr = trends()  # run first so its search is counted
     try: prev_news = json.load(open(out_path)).get("news", [])
     except Exception: prev_news = []
     nw = news(prev_news)
     data = {"updated":datetime.now(timezone.utc).isoformat(timespec="minutes"),
             "source":"eBay API" if USE_EBAY_API else "SerpApi",
             "searches_used":searches_used,"ebay_calls":ebay_calls,"fee_pct":EBAY_FEE,
-            "items":items,"retired":list(retired),"hot":discover(results.get("discover")),"trends":tr,"news":nw}
+            "items":items,"retired":list(retired),"hot":discover(results.get("discover")),"news":nw}
     json.dump(data, open(out_path,"w"), indent=1)
     print("Wrote", out_path, "| SerpApi searches:", searches_used, "| eBay API calls:", ebay_calls, file=sys.stderr)
 

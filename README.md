@@ -1,17 +1,18 @@
 # Bucket Watch
 
-Tracks collectible movie-theater popcorn buckets: which ones are worth flipping on eBay, when they go on sale, and the closest theater to work (Hewlett, NY) for opening night.
+Live page: https://yaakov-ai-99.github.io/bucket-watch/
 
-- `index.html` – the page (served by GitHub Pages, embedded in Google Sites)
-- `data.json` – live resale data the page reads (eBay asks vs. confirmed "X sold", watchers, Google Trends)
-- `tracker.py` – pulls listings and sales from eBay's free official API (plus Google Trends through SerpApi) and estimates profit per bucket after eBay fees
-- `.github/workflows/update-data.yml` – runs the tracker every morning and commits `data.json`
+- `index.html` – the main page: what to do now, buckets in theaters (price with tax, online stock, eBay sale price, profit), what's coming up, past resale results and tips.
+- `tools.html` – Selling tools: profit per bucket with "I paid" editing, bucket news, Sell on eBay, and every live eBay listing.
+- `movies.json` – the facts: movies, buckets, store prices, online stock, store links, watch list. A daily Claude check updates it.
+- `tracker.py` – eBay prices (free eBay API) and bucket news headlines (1 SerpApi search); writes `data.json`. Runs when you tap Refresh.
+- `paid.json` – what you actually paid per bucket (set on the Selling tools page).
 
 ## One-time setup
 
 1. **Add your keys** – repo **Settings → Secrets and variables → Actions → New repository secret**:
    - `EBAY_CLIENT_ID` and `EBAY_CLIENT_SECRET` – the Production App ID and Cert ID from https://developer.ebay.com/my/keys (free, 5,000 calls a day).
-   - `SERPAPI_KEY` – optional, only for the Google Trends charts (1 search a run). From https://serpapi.com/manage-api-key.
+   - `SERPAPI_KEY` – optional, only for the bucket news headlines (1 search a run). From https://serpapi.com/manage-api-key.
 2. **Turn on GitHub Pages** – **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch `main`, folder `/ (root)`, Save. After a minute the page is live at `https://<your-username>.github.io/<repo-name>/`.
 3. **Test an update** – **Actions → Update resale data → Run workflow**. It takes about 2 minutes and commits a fresh `data.json`.
 
@@ -30,7 +31,7 @@ The button always opens the live GitHub Pages page, so it shows the latest saved
 EBAY_CLIENT_ID=... EBAY_CLIENT_SECRET=... SERPAPI_KEY=... python3 tracker.py data.json
 ```
 
-Searches run **only when you tap Refresh** on the page (or **Run workflow** in the Actions tab). There is no automatic schedule. With the eBay keys, each run uses at most a few hundred eBay API calls (the free limit is 5,000 a day) and 1 SerpApi search for the Trends charts. Without eBay keys it uses SerpApi for everything, about 8 searches a run. If a service runs out of searches, the run stops and the page keeps the last good data.
+Searches run **only when you tap Refresh** on the page (or **Run workflow** in the Actions tab). There is no automatic schedule. With the eBay keys, each run uses at most a few hundred eBay API calls (the free limit is 5,000 a day) and 1 SerpApi search for the bucket news headlines. Without eBay keys it uses SerpApi for everything, about 8 searches a run. If a service runs out of searches, the run stops and the page keeps the last good data.
 
 **Phase-out:** a bucket stops being tracked once it has been on sale more than 21 days and its last check said Skip. The page also hides a movie once it has been out 3+ weeks and none of its buckets is Buy or Maybe.
 

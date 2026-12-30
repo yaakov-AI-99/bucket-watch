@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bucket Watch · Selling tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Selling tools: resale outlook, bucket news, Sell on eBay and the eBay market, split off the main Bucket Watch page. */
+:root{
+  --bg:#f5f6fa; --surface:#ffffff; --ink:#18213a; --muted:#5c6684; --line:#dde1ec;
+  --butter:#f4b400; --butter-ink:#3a2a00; --stripe:#c8202f; --stripe-soft:#fbe3e5;
+  --ok:#1d7a4a; --ok-soft:#dff3e8; --warn:#9a5b00; --warn-soft:#fdf0d9;
+  --display:"Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1424; --surface:#182036; --ink:#eef0f7; --muted:#a2abc6; --line:#2a3452;
+  --butter:#ffc93c; --butter-ink:#2b1f00; --stripe:#ff5a67; --stripe-soft:#3a1d27;
+  --ok:#5fd39a; --ok-soft:#173528; --warn:#ffb54d; --warn-soft:#3a2b14; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1424; --surface:#182036; --ink:#eef0f7; --muted:#a2abc6; --line:#2a3452;
+  --butter:#ffc93c; --butter-ink:#2b1f00; --stripe:#ff5a67; --stripe-soft:#3a1d27;
+  --ok:#5fd39a; --ok-soft:#173528; --warn:#ffb54d; --warn-soft:#3a2b14; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.band{height:14px;background:repeating-linear-gradient(90deg,var(--stripe) 0 22px,var(--surface) 22px 44px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,6vw,3.3rem);line-height:1;margin:0;letter-spacing:-.02em}
+h1 span{background:var(--butter);color:var(--butter-ink);padding:0 .18em;border-radius:6px}
+.lede{color:var(--muted);max-width:60ch;margin:10px 0 0}
+.back{display:inline-block;margin:0 0 14px;font:600 14px var(--body);color:var(--stripe);text-decoration:none}
+.back:hover{text-decoration:underline}
+.label{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+a:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+h2{font-family:var(--display);font-weight:800;font-size:1.5rem;margin:40px 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.bthumb,.fthumb{flex:none;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.bthumb img,.fthumb img{display:block;width:100%;height:100%;object-fit:cover}
+.bthumb{width:64px;height:64px}
+.fthumb{float:right;width:96px;height:96px;margin:0 0 8px 12px}
+.buylink{display:inline-block;margin-top:2px;font:600 12px var(--body);color:var(--stripe);text-decoration:none}
+.flip .buylink,.sellitem .buylink{font-size:13px;margin-top:0}
+.buylink:hover{text-decoration:underline}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.none{font-size:13px;color:var(--muted)}
+.empty{padding:28px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:14px}
+/* tables */
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td a{color:var(--stripe);font-weight:600;text-decoration:none}
+.flips{display:grid;gap:12px}
+.flip{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.flip .n{font:800 1.6rem var(--display);color:var(--stripe);line-height:1}
+.flip h4{margin:0;font-size:1.02rem}
+.flip p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.flip .nums{text-align:right;font-size:13px;color:var(--muted);white-space:nowrap}
+.flip .nums b{display:block;font:500 1.05rem var(--mono);color:var(--ink)}
+.flip .nums .net{color:var(--ok)}
+.flip .nums .net.neg{color:var(--warn)}
+.verdict{display:inline-block;font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.verdict.buy{background:var(--ok-soft);color:var(--ok)}
+.verdict.maybe{background:var(--warn-soft);color:var(--warn)}
+.costsrc{display:block;font:500 11px var(--body);color:var(--muted);margin:-2px 0 2px}
+.paidbtn{display:block;margin:0 0 8px auto;background:none;border:0;padding:0;font:600 12px var(--body);color:var(--stripe);cursor:pointer}
+@media (max-width:620px){.paidbtn{margin-left:0}}
+.verdict.skip{background:var(--line);color:var(--muted)}
+.flip a{color:var(--stripe);font-weight:600;font-size:13px;text-decoration:none}
+h3.minor{font-family:var(--display);font-size:1.1rem;margin:28px 0 10px}
+h3.minor + .sub{margin-top:-6px}
+.refresh{margin-top:16px!important;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.rbtn{white-space:nowrap;font:600 14px var(--body);background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+.rbtn[disabled]{opacity:.6;cursor:progress}
+.rlink{font:600 13px var(--body);color:var(--stripe);text-decoration:none}
+.rlink:hover{text-decoration:underline}
+.rbtn:focus-visible,.rlink:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+.rstatus{font-size:13px;color:var(--muted);flex:1 1 220px;min-width:0}
+.rstatus b{color:var(--ink)}
+.rstatus.wait b{color:var(--warn)}
+.rstatus.ok b{color:var(--ok)}
+.asbtn{background:none;border:0;padding:0;cursor:pointer;margin-left:auto}
+.keybox{flex:1 1 100%;border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--muted)}
+.keybox p{margin:0 0 6px}.keybox b{color:var(--ink)}
+.keybox ol{margin:0 0 10px;padding-left:20px;display:grid;gap:3px}
+.keybox a{color:var(--stripe);font-weight:600}
+.keyrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.keyrow input{flex:1 1 240px;min-width:0;font:500 13px var(--mono);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.keyrow input:focus-visible{outline:3px solid var(--butter);outline-offset:1px}
+.keyrow .asbtn{margin-left:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sellbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.sellgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.sellitem{min-width:0}
+.sellform input,.sellform textarea{width:100%;box-sizing:border-box}
+.sellform .assist .asbtn{white-space:normal;text-align:left}
+.sellitem{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sellitem h4{margin:0 0 4px;font-size:1rem}
+.sellitem .meta{font-size:13px;color:var(--muted);margin:0 0 8px}
+.sellitem .meta a{color:var(--stripe);font-weight:600}
+.sellform{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px 10px;align-items:end;font-size:13px;color:var(--muted)}
+.sellform label{display:grid;gap:3px}
+.sellform input{font:500 14px var(--mono);padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0}
+.sellform input:focus-visible{outline:3px solid var(--butter);outline-offset:1px}
+.sellform .wide{grid-column:1/-1}
+.sellform textarea{font:500 14px var(--body);padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0;resize:vertical}
+.sellform .count{float:right;font:500 11px var(--mono)}
+.sellform .assist{margin:0;font-size:13px;color:var(--muted)}
+.sellform .assist .asbtn{margin:0 6px 0 0}
+.sellform .preview{display:block;margin-top:4px}
+.okt{color:var(--ok)}.warnt{color:var(--warn)}
+.paidbtn.inline{display:inline;margin:0}
+.addmore label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.addmore select{font:500 14px var(--body);padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
+.badge{display:inline-block;font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:middle;background:var(--line);color:var(--muted)}
+.badge.live{background:var(--ok-soft);color:var(--ok)}
+.badge.draft{background:var(--warn-soft);color:var(--warn)}
+.mkt-sum td,.mkt-sum th{white-space:nowrap}
+.mkt-sum tr{cursor:pointer}.mkt-sum tr.on td{background:var(--stripe-soft)}
+.mkt-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:14px 0 8px;font-size:14px;color:var(--muted)}
+.mkt-bar select{font:500 14px var(--body);padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);max-width:100%}
+.mkt-head{font-size:14px;color:var(--muted);margin:0 0 10px}.mkt-head b{color:var(--ink)}
+.mkt-head a,.mkt-list a{color:var(--stripe);font-weight:600;text-decoration:none}
+.mkt-list{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.mrow img{width:56px;height:56px;object-fit:cover;border-radius:8px;display:block;background:#fff}
+.mrow .t{font-size:13px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mrow .m{font-size:12px;color:var(--muted);margin-top:2px}
+.mrow .p{text-align:right;font:600 15px var(--mono);color:var(--ink);white-space:nowrap}
+.mrow .p small{display:block;font:500 11px var(--body);color:var(--muted)}
+.mrow .sold{color:var(--ok);font-weight:600}
+.news{display:grid;gap:8px}
+.newsrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.newsrow b{font-size:14px;font-weight:600;line-height:1.35}
+.newsrow small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.newsrow img{width:64px;height:48px;object-fit:cover;border-radius:8px}
+.livebar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--muted);margin:0 0 12px}
+.livebar .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:6px}
+.stats{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:6px}
+.stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.gap{color:var(--warn);font-weight:600}
+.conf{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+@media (max-width:620px){.flip{grid-template-columns:32px minmax(0,1fr)}.flip .nums{grid-column:2;text-align:left}}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+
+<div class="band" aria-hidden="true"></div>
+<div class="wrap">
+  <a class="back" href="./">← Back to Bucket Watch</a>
+  <header>
+    <div>
+      <h1>Bucket <span>Watch</span> · Selling tools</h1>
+      <p class="lede">Resale outlook, bucket news, eBay listings and the live eBay market for every bucket the tracker follows.</p>
+    </div>
+  </header>
+
+  <div class="refresh" id="refresh-box">
+    <button class="rbtn" id="refresh-btn" type="button">↻ Refresh</button>
+    <span class="rstatus" id="refresh-status" role="status" aria-live="polite">Loading prices…</span>
+    <button class="rlink asbtn" id="key-toggle" type="button">Refresh settings</button>
+    <form class="keybox" id="key-box" hidden>
+      <p><b>One-time setup so Refresh runs a new search.</b> The key is saved only in this browser and can only start this page's price update.</p>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new?name=Bucket+Watch+refresh&amp;description=Lets+the+Bucket+Watch+Refresh+button+start+a+new+price+search&amp;target_name=yaakov-AI-99&amp;expires_in=365&amp;actions=write&amp;contents=write" target="_blank" rel="noopener">GitHub → New fine-grained token ↗</a> (most of the form is filled in for you)</li>
+        <li>Name: <b>Bucket Watch refresh</b>. Expiration: <b>1 year</b> (or whatever you like).</li>
+        <li>Repository access: <b>Only select repositories</b> → <b>bucket-watch</b>.</li>
+        <li>Permissions → Repository permissions → <b>Actions: Read and write</b> and <b>Contents: Read and write</b> (Contents lets the Sell on eBay section upload your listing photos). Leave everything else as is.</li>
+        <li>Click <b>Generate token</b>, copy it, and paste it here.</li>
+      </ol>
+      <div class="keyrow">
+        <label for="key-input" class="sr">GitHub key</label>
+        <input id="key-input" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+        <button class="rbtn" id="key-save" type="submit">Save key</button>
+        <button class="rlink asbtn" id="key-forget" type="button">Remove saved key</button>
+      </div>
+    </form>
+  </div>
+
+  <h2 id="resale">Resale outlook</h2>
+  <p class="sub">Buckets ranked by expected profit each, from live eBay listings. Where buckets have actually sold, the sell price comes from those sales. Where they haven't yet, it's 80% of the typical asking price, since asking prices run higher than what sells. What you pay at the theater is my estimate until prices are announced.</p>
+  <div class="livebar" id="live-status" hidden></div>
+  <div class="flips" id="flips"></div>
+  <p class="sub" id="retired"></p>
+
+  <h2 id="news">Bucket news</h2>
+  <p class="sub">The latest popcorn bucket headlines from Google News, updated each time you tap Refresh. New bucket announcements show up here first.</p>
+  <div class="news" id="news-list"><div class="empty">Headlines show up after the next Refresh.</div></div>
+
+  <h2 id="sell">Sell on eBay</h2>
+  <p class="sub">Creates your listings in your own eBay account. Each step asks you to sign in to eBay once; nothing that can reach your eBay account is saved. Listings stay unpublished (they won't show in the eBay app's Drafts) until you add photos and tap Publish.</p>
+  <div class="sellbox">
+    <div class="keyrow">
+      <button class="rbtn" id="sell-prepare" type="button">Sign in to eBay and prepare listings</button>
+      <span class="rstatus" id="sell-status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <div class="sellgrid" id="sell-items"></div>
+
+  <h2 id="market">eBay market: what's listed and what's selling</h2>
+  <p class="sub">Every matching eBay listing from the last price search. Tap <b>Refresh</b> at the top for a new one. "Sold" counts units that have sold through listings that are still up (mostly multi-quantity Buy It Now listings), at that listing's price. eBay doesn't share the prices of finished one-off sales through its API, so each bucket also links to eBay's own sold listings.</p>
+  <div class="tablewrap"><table class="mkt-sum">
+    <thead><tr><th>Bucket</th><th>Listed</th><th>Cheapest</th><th>Typical ask</th><th>Sold</th><th>Avg sold</th><th>You pay</th><th>Profit each</th></tr></thead>
+    <tbody id="mkt-sum"></tbody>
+  </table></div>
+  <div class="mkt-bar">
+    <label>Listings for <select id="mkt-select"></select></label>
+    <label>Sort <select id="mkt-sort"><option value="price">Cheapest first</option><option value="sold">Most sold first</option></select></label>
+  </div>
+  <div id="mkt-detail"></div>
+
+</div>
+
+<script>
+const TODAY = new Date();
+const VLABEL = {buy:"Best bet", maybe:"Maybe", skip:"Keep, don't flip"};
+
+const $ = s => document.querySelector(s);
+const fmt = d => d ? new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}) : "date not announced";
+// Where to buy each tracked bucket (the chain's own page)
+const BUY = {
+  "doom-statue":  {label:"Regal's Avengers: Doomsday page", url:"https://www.regmovies.com/promotions/avengers"},
+  "doom-throne":  {label:"Regal's Avengers: Doomsday page", url:"https://www.regmovies.com/promotions/avengers"},
+  "doom-sentinel":{label:"AMC's Avengers: Doomsday collectibles", url:"https://amctheatresshop.com/collections/avengers-doomsday-merch"},
+  "dune-sandworm":{label:"AMC Theatres shop", url:"https://amctheatresshop.com/"},
+  "dune-navigator":{label:"Regal popcorn buckets", url:"https://store.regmovies.com/collections/popcorn-buckets"},
+  "dune-imax":    {label:"IMAX Fan Shop", url:"https://store.imax.com/"},
+  "werwulf-claw": {label:"Regal popcorn buckets", url:"https://store.regmovies.com/collections/popcorn-buckets"},
+  "godzilla":     {label:"Regal popcorn buckets", url:"https://store.regmovies.com/collections/popcorn-buckets"},
+  "hg-tin":       {label:"Regal popcorn buckets", url:"https://store.regmovies.com/collections/popcorn-buckets"}};
+const OFFICIAL = /^https:\/\/((www\.)?regmovies\.com|store\.regmovies\.com|amctheatresshop\.com|shop\.cinemark\.com|store\.imax\.com)\//;
+const imgOf = id => { const f = liveData && (liveData.items||[]).find(x=>x.id===id); const im = f && f.image;
+  return im && /^https:\/\/i\.ebayimg\.com\//.test(im.src||"") ? im : null; };
+function thumb(id, cls){ const im = imgOf(id); if(!im) return "";
+  return `<a class="${cls}" href="${safeUrl(im.link)}" target="_blank" rel="noopener" title="Photo from an eBay listing: ${esc(im.title)}"><img src="${im.src}" alt="${esc(im.title)}" loading="lazy"></a>`; }
+const buyLink = (url, label) => url && OFFICIAL.test(url) ? `<a class="buylink" href="${url}" target="_blank" rel="noopener">${label||"Theater's page"} ↗</a>` : "";
+let liveData = null;
+// ---- Live data (written by the tracker into data.json each time Refresh runs a search, saved next to this page) ----
+const money = v => v==null ? "–" : "$"+Math.round(v);
+const money2 = v => v==null ? "–" : "$"+Number(v).toFixed(2);
+const signed = v => v==null ? "–" : (v<0 ? "−$"+Math.abs(Math.round(v)) : "$"+Math.round(v));
+// ---- Real cost and profit (recomputed here so a price you enter shows up right away) ----
+const TAX = 0.08625, EFEE = 0.1325, ORDER_FEE = 0.40;   // Nassau sales tax; eBay fee on item + shipping
+let PRICES = {};   // what each bucket costs at the theater, from movies.json: {id:{price, src}}
+let PAID = {}, paidSha = null;
+const netAt = (price, f, cost) => price - EFEE*(price + (f.ship_est ?? 12)) - ORDER_FEE - cost;
+function adjustLive(d){
+  (d.items||[]).forEach(f=>{
+    if(f.cost0===undefined){ f.cost0 = f.cost; f.cost_label0 = f.cost_label || (f.price_src ? f.price_src+" + tax" : "estimate + tax"); }
+    const lp = PRICES[f.id];
+    if(PAID[f.id]){ f.cost = +PAID[f.id]; f.cost_label = "what you paid"; }
+    else if(lp && lp.price>0){ f.cost = Math.round(lp.price*(1+TAX)*100)/100; f.cost_label = (lp.src||"store price")+" + tax"; }
+    else { f.cost = f.cost0; f.cost_label = f.cost_label0; }   // movies.json didn't load: use the tracker's cost
+    f.profit = f.est_sell ? Math.round(netAt(f.est_sell, f, f.cost)*100)/100 : null;
+    f.verdict = f.profit!=null && f.profit>=30 && f.confidence!=="low" ? "buy" : f.profit!=null && f.profit>=15 ? "maybe" : "skip";
+  });
+  (d.items||[]).sort((a,b)=>(b.profit??-1e9)-(a.profit??-1e9));
+  return d;
+}
+async function loadPaid(){
+  try{
+    if(getKey()){ const r = await gh("/contents/paid.json?ref=main&t="+Date.now());
+      if(r.ok){ const j = await r.json(); paidSha = j.sha; PAID = JSON.parse(atob(j.content.replace(/\s/g,""))); return; } }
+    const r = await fetch("paid.json?t="+Date.now(), {cache:"no-store"}); if(r.ok) PAID = await r.json();
+  }catch(e){}
+  try{ Object.assign(PAID, JSON.parse(localStorage.getItem("bw-paid")||"{}")); }catch(e){}
+}
+async function loadPrices(){
+  try{
+    let m = null;
+    if(getKey()){ const r = await gh("/contents/movies.json?ref=main&t="+Date.now(), {headers:{"Accept":"application/vnd.github.raw+json"}}); if(r.ok) m = await r.json(); }
+    if(!m){ const r = await fetch("movies.json?t="+Date.now(), {cache:"no-store"}); if(r.ok) m = await r.json(); }
+    if(m && m.prices && typeof m.prices==="object") PRICES = m.prices;
+  }catch(e){}
+}
+async function editPaid(id){
+  const f = liveData && liveData.items.find(x=>x.id===id); if(!f) return;
+  const v = prompt(`What did you pay for the ${f.name}, including tax?\n(Leave empty to go back to the list price + tax.)`, PAID[id] ?? f.cost.toFixed(2));
+  if(v===null) return;
+  const n = parseFloat(String(v).replace(/[$,]/g,""));
+  if(v.trim() && !(n>0)){ alert("Type a price like 95 or 94.50."); return; }
+  if(v.trim()) PAID[id] = Math.round(n*100)/100; else delete PAID[id];
+  adjustLive(liveData); renderLive(liveData); renderSell(); renderMarket();
+  if(!getKey()){ try{ localStorage.setItem("bw-paid", JSON.stringify(PAID)); }catch(e){}
+    setStatus("<b>Saved on this device only.</b> Set up the GitHub key under Refresh settings so price searches use it too.", "wait"); return; }
+  const body = {message:"Update what I paid", content:btoa(JSON.stringify(PAID, null, 1)), branch:"main"};
+  if(paidSha) body.sha = paidSha;
+  const r = await gh("/contents/paid.json", {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)}).catch(()=>null);
+  if(r && r.ok){ paidSha = (await r.json()).content.sha; setStatus(`<b>Saved:</b> you paid ${money2(PAID[id])} for the ${esc(f.name)}. Profit updated.`, "ok"); }
+  else setStatus("<b>Couldn't save it to GitHub.</b> Your key needs Contents: Read and write.", "wait");
+}
+const esc = s => String(s??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const safeUrl = u => /^https:\/\/(www\.)?ebay\.com\//.test(u||"") ? u : "#";
+function renderNews(d){
+  const n = (d.news||[]).filter(x=>/^https:\/\//.test(x.link||""));
+  if(!n.length) return;
+  $("#news-list").innerHTML = n.map(x=>`<a class="newsrow" href="${esc(x.link)}" target="_blank" rel="noopener">
+    <span><b>${esc(x.title)}</b><small>${esc(x.source)}${x.date?" · "+esc(String(x.date).split(",")[0]):""}</small></span>
+    ${/^https:\/\//.test(x.img||"") ? `<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</a>`).join("");
+}
+function renderLive(d){
+  renderNews(d);
+  const when = new Date(d.updated);
+  $("#live-status").innerHTML = `<span><span class="dot"></span>Live eBay data</span><span>Updated ${when.toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</span><span>Profit takes out eBay's ${(d.fee_pct*100).toFixed(1)}% fee. Buyer pays shipping.</span>`;
+  $("#live-status").hidden = false;
+  $("#flips").innerHTML = d.items.map((f,i)=>{
+    const top = (f.top||[])[0];
+    return `<div class="flip"><div class="n">${i+1}</div>
+      <div>${thumb(f.id,"fthumb")}<h4>${esc(f.name)}<span class="verdict ${f.verdict}">${VLABEL[f.verdict]}</span></h4>
+        <p>${esc(f.chain)} · ${esc(f.store)} · on sale ${fmt(f.sale)}</p>
+        <p>Sell price based on ${esc(f.basis)}. <span class="conf">${f.confidence} confidence</span></p>
+        <div class="stats"><span><b>${f.listings}</b> listings</span><span>median ask <b>${money(f.median_ask)}</b></span>
+          <span><b>${f.units_sold}</b> sold${f.sold_avg?` at <b>${money(f.sold_avg)}</b> avg`:""}</span>${f.watchers?`<span><b>${f.watchers}</b> watching</span>`:""}
+          ${f.ask_vs_sold_pct>15?`<span class="gap">Asks are ${f.ask_vs_sold_pct}% above real sales</span>`:""}</div>
+        <p><a href="${safeUrl(f.ebay)}" target="_blank" rel="noopener">eBay sold listings →</a>${top?` · <a href="${safeUrl(top.link)}" target="_blank" rel="noopener">Top listing (${money(top.price)})</a>`:""}${BUY[f.id]?` · ${buyLink(BUY[f.id].url, BUY[f.id].label)}`:""}</p></div>
+      <div class="nums">You pay <b>${money2(f.cost)}</b><span class="costsrc">${esc(f.cost_label)}</span><button class="paidbtn" type="button" data-id="${f.id}">${PAID[f.id]?"Change what I paid":"I paid a different price"}</button>Sells for <b>${money(f.est_sell)}</b>Profit each <b class="net ${(f.profit??0)<15?"neg":""}">${signed(f.profit)}</b></div></div>`;
+  }).join("");
+  document.querySelectorAll(".paidbtn").forEach(b=>b.onclick=()=>editPaid(b.dataset.id));
+
+  $("#retired").innerHTML = (d.retired||[]).length ? "No longer tracked (not worth flipping anymore): "+d.retired.map(r=>esc(r.name)+" ("+esc(r.reason)+")").join("; ")+"." : "";
+}
+// ---- Refresh ----
+// Refresh = start a new eBay price search on GitHub (needs the one-time key saved in this browser),
+// then load the new data.json straight from the repo as soon as it's committed.
+const REPO = "yaakov-AI-99/bucket-watch", WF = "update-data.yml", API = "https://api.github.com/repos/"+REPO;
+const KEY_NAME = "bw-gh-key";
+let lastUpdated = null, busy = false;
+const getKey = () => { try { return localStorage.getItem(KEY_NAME) || ""; } catch(e){ return ""; } };
+const setKey = v => { try { v ? localStorage.setItem(KEY_NAME, v) : localStorage.removeItem(KEY_NAME); } catch(e){} };
+const gh = (path, opts={}) => fetch(API+path, {...opts, cache:"no-store", headers:{
+  "Authorization":"Bearer "+getKey(), "Accept":"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28", ...(opts.headers||{})}});
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+function ago(iso){
+  const m = Math.round((Date.now()-new Date(iso))/60000);
+  if(m<1) return "just now";
+  if(m<60) return m+" min ago";
+  const h = Math.round(m/60);
+  if(h<48) return h+" hour"+(h===1?"":"s")+" ago";
+  return Math.round(h/24)+" days ago";
+}
+function setStatus(html, cls){ const el=$("#refresh-status"); el.innerHTML=html; el.className="rstatus"+(cls?" "+cls:""); }
+function showAge(){ if(lastUpdated) setStatus(`eBay prices from <b>${ago(lastUpdated)}</b>${getKey()?"":" · tap Refresh settings to turn on live searches"}`); }
+let paidReady = Promise.resolve();
+async function loadData(){
+  paidReady = Promise.all([loadPaid(), loadPrices()]);
+  let d = null;
+  if(getKey()){ // straight from the repo: no GitHub Pages cache delay
+    try{ const r = await gh("/contents/data.json?ref=main&t="+Date.now(), {headers:{"Accept":"application/vnd.github.raw+json"}}); if(r.ok) d = await r.json(); }catch(e){}
+  }
+  if(!d){ const r = await fetch("data.json?t="+Date.now(), {cache:"no-store"}); if(!r.ok) throw new Error("HTTP "+r.status); d = await r.json(); }
+  if(d && d.items){ await paidReady; liveData = adjustLive(d); renderLive(d); renderSell(); renderMarket(); lastUpdated = d.updated; }
+  return d;
+}
+async function latestRun(){
+  const r = await gh(`/actions/workflows/${WF}/runs?per_page=1`);
+  if(!r.ok) return null;
+  return ((await r.json()).workflow_runs||[])[0] || null;
+}
+async function newSearch(){
+  const startedWith = lastUpdated;
+  setStatus("<b>Starting a new eBay search…</b>", "wait");
+  let run = await latestRun().catch(()=>null);
+  const alreadyRunning = run && run.status !== "completed";
+  if(!alreadyRunning){
+    const r = await gh(`/actions/workflows/${WF}/dispatches`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ref:"main"})});
+    if(r.status===401 || r.status===403 || r.status===404){
+      setStatus("<b>The saved GitHub key didn't work.</b> It may have expired or be missing Actions: Read and write. Open Refresh settings to replace it.", "wait");
+      $("#key-box").hidden=false; return;
+    }
+    if(!r.ok){ setStatus("<b>GitHub didn't start the search</b> (error "+r.status+"). Try again in a minute.", "wait"); return; }
+  }
+  const t0 = Date.now();
+  while(Date.now()-t0 < 12*60000){
+    await sleep(15000);
+    const secs = Math.round((Date.now()-t0)/1000);
+    run = await latestRun().catch(()=>null);
+    if(run && run.status==="completed" && run.conclusion && run.conclusion!=="success" && Date.parse(run.created_at) >= t0-60000){
+      setStatus(`<b>The search failed on GitHub.</b> <a class="rlink" href="${run.html_url}" target="_blank" rel="noopener">See what happened ↗</a>`, "wait"); return;
+    }
+    try{ const d = await loadData(); if(d.updated!==startedWith){ setStatus(`<b>New prices loaded</b> (searched ${ago(d.updated)})`, "ok"); return; } }catch(e){}
+    setStatus(`<b>Searching eBay and Google Trends…</b> ${Math.floor(secs/60)}:${String(secs%60).padStart(2,"0")} so far. This usually takes 2–3 minutes. The page updates by itself.`, "wait");
+  }
+  setStatus("<b>The search is taking longer than usual.</b> Tap Refresh again in a few minutes.", "wait");
+}
+async function refresh(){
+  if(busy) return;
+  busy = true; const b=$("#refresh-btn"); b.disabled=true;
+  try{
+    if(getKey()) await newSearch();
+    else { setStatus("Checking for the newest saved prices…"); await loadData(); showAge(); $("#key-box").hidden=false;
+           setStatus(`Loaded the newest saved prices (from <b>${ago(lastUpdated)}</b>). To run a brand-new search when you tap Refresh, do the one-time setup below.`); }
+  }catch(e){ setStatus("Couldn't reach the price data. Check your connection and tap Refresh again.", "wait"); }
+  b.disabled=false; busy=false;
+}
+$("#refresh-btn").addEventListener("click", refresh);
+$("#key-toggle").addEventListener("click", ()=>{ const k=$("#key-box"); k.hidden=!k.hidden; if(!k.hidden) $("#key-input").focus(); });
+$("#key-box").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const v=$("#key-input").value.trim();
+  if(!v){ setStatus("Paste the GitHub key first, then tap Save key.", "wait"); return; }
+  setKey(v); $("#key-input").value="";
+  setStatus("Checking the key…");
+  const r = await gh(`/actions/workflows/${WF}`).catch(()=>null);
+  if(r && r.ok){ $("#key-box").hidden=true; setStatus("<b>Key saved.</b> Tap Refresh to run a new search.", "ok"); }
+  else { setKey(""); setStatus("<b>That key didn't work.</b> Make sure it has access to bucket-watch with Actions: Read and write, then paste it again.", "wait"); }
+});
+$("#key-forget").addEventListener("click", ()=>{ setKey(""); setStatus("Saved key removed from this browser."); });
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && !busy) loadData().then(showAge).catch(()=>{}); });
+loadData().then(showAge).catch(()=>setStatus("Couldn't load prices. Tap Refresh to try again.", "wait"));
+
+// ---- eBay market ----
+let mktPick = null;
+function renderMarket(){
+  const items = (liveData && liveData.items) || [];
+  if(!items.length){ $("#mkt-sum").innerHTML = `<tr><td colspan="8">No price search yet.</td></tr>`; return; }
+  if(!mktPick || !items.some(f=>f.id===mktPick)) mktPick = items[0].id;
+  $("#mkt-sum").innerHTML = items.map(f=>`<tr data-id="${f.id}" class="${f.id===mktPick?"on":""}">
+    <td>${esc(f.name)}</td><td class="mono">${f.listings}</td><td class="mono">${money(f.low_ask)}</td><td class="mono">${money(f.median_ask)}</td>
+    <td class="mono">${f.units_sold}</td><td class="mono">${money(f.sold_avg)}</td><td class="mono">${money(f.cost)}</td>
+    <td class="mono"><b class="net ${(f.profit??0)<15?"neg":""}" style="color:${(f.profit??0)<15?"var(--warn)":"var(--ok)"}">${signed(f.profit)}</b></td></tr>`).join("");
+  document.querySelectorAll("#mkt-sum tr").forEach(tr=>tr.onclick=()=>{ mktPick=tr.dataset.id; renderMarket(); $("#mkt-select").scrollIntoView({block:"nearest"}); });
+  $("#mkt-select").innerHTML = items.map(f=>`<option value="${f.id}" ${f.id===mktPick?"selected":""}>${esc(f.name)}</option>`).join("");
+  const f = items.find(x=>x.id===mktPick), by = $("#mkt-sort").value;
+  const rows = (f.market||[]).slice().sort(by==="sold" ? (a,b)=>(b.sold-a.sold)||(a.price-b.price) : (a,b)=>(a.price+a.ship)-(b.price+b.ship));
+  const sellers = rows.filter(r=>r.sold>0).length;
+  const canList = SELL_CATALOG.some(c=>c.id===f.id);
+  $("#mkt-detail").innerHTML = `<p class="mkt-head"><b>${f.listings}</b> listed from <b>${money(f.low_ask)}</b> to <b>${money(f.high_ask)}</b>, typical ask <b>${money(f.median_ask)}</b>.
+      ${f.units_sold?`<b>${f.units_sold}</b> sold through ${sellers} listing${sellers===1?"":"s"}${f.sold_avg?` at <b>${money(f.sold_avg)}</b> on average`:""}.`:"No confirmed sales yet."}
+      At ${money(f.est_sell)} you'd net about <b>${signed(f.profit)}</b> each on ${money2(f.cost)} (${esc(f.cost_label)}).
+      <a href="${safeUrl(f.ebay)}" target="_blank" rel="noopener">eBay sold listings ↗</a>${canList?` · <a href="#sell" data-list="${f.id}" class="listit">List this bucket</a>`:""}</p>
+    <div class="mkt-list">${rows.length ? rows.map(r=>`<a class="mrow" href="${safeUrl(r.link)}" target="_blank" rel="noopener">
+        ${/^https:\/\/i\.ebayimg\.com\//.test(r.img||"") ? `<img src="${r.img}" alt="" loading="lazy">` : `<span></span>`}
+        <span><span class="t">${esc(r.title)}</span>
+          <span class="m">${r.format==="auction"?`Auction${r.bids?` · ${r.bids} bid${r.bids===1?"":"s"}`:""}`:"Buy It Now"}${r.sold?` · <span class="sold">${r.sold} sold</span>`:""}</span></span>
+        <span class="p">${money2(r.price)}<small>${r.ship?"+ "+money2(r.ship)+" ship":"free ship"}</small></span></a>`).join("")
+      : `<p class="sub">Listing details show up after the next Refresh.</p>`}</div>`;
+  document.querySelectorAll(".listit").forEach(a=>a.onclick=()=>addSellItem(a.dataset.list));
+}
+$("#mkt-select").addEventListener("change", e=>{ mktPick=e.target.value; renderMarket(); });
+$("#mkt-sort").addEventListener("change", renderMarket);
+
+// ---- Sell on eBay ----
+// Each action: (photos upload to the repo) -> eBay sign-in -> ebay.html hands back a one-time code
+// -> start the "Sell on eBay" workflow with it -> wait -> reload sell.json.
+const SELL_WF = "ebay-sell.yml";
+const EBAY_APP = "JacobKat-bucketwa-PRD-076b6e384-117e1592", RUNAME = "Jacob_Katz-JacobKat-bucket-crpngn";
+const EBAY_SCOPES = ["https://api.ebay.com/oauth/api_scope", "https://api.ebay.com/oauth/api_scope/sell.inventory",
+                     "https://api.ebay.com/oauth/api_scope/sell.account"];
+// Every bucket the tracker follows can be listed (keep in step with LISTINGS in sell.py)
+const SELL_CATALOG = [
+  {sku:"bw-doom-statue", id:"doom-statue", name:"Doctor Doom statue popcorn bucket", store:"Regal", price:109.99,
+   title:"Avengers Doomsday Doctor Doom Statue Popcorn Bucket 2026 Regal AMC NEW Marvel"},
+  {sku:"bw-doom-throne", id:"doom-throne", name:"Doom's Throne popcorn bucket (Regal exclusive)", store:"Regal", price:94.99,
+   title:"Avengers Doomsday Doom's Throne Popcorn Bucket Regal Exclusive 2026 NEW Marvel"},
+  {sku:"bw-doom-sentinel", id:"doom-sentinel", name:"Sentinel Head popcorn bucket (AMC exclusive)", store:"AMC", price:109.99,
+   title:"Avengers Doomsday Sentinel Head Popcorn Bucket AMC Exclusive 2026 NEW Marvel"},
+  {sku:"bw-dune-sandworm", id:"dune-sandworm", name:"Dune: Part Three Double Sandworm popcorn bucket (AMC exclusive)", store:"AMC", price:59.99,
+   title:"Dune Part Three Double Sandworm Popcorn Bucket AMC Exclusive 2026 NEW Shai-Hulud"},
+  {sku:"bw-dune-navigator", id:"dune-navigator", name:"Dune: Part Three Navigator popcorn bucket (Regal exclusive)", store:"Regal", price:79.99,
+   title:"Dune Part Three Spacing Guild Navigator Popcorn Bucket Regal Exclusive 2026 NEW"},
+  {sku:"bw-dune-imax", id:"dune-imax", name:"Dune: Part Three IMAX projector popcorn bucket", store:"the IMAX Fan Shop", price:139.99,
+   title:"Dune Part Three IMAX 70mm Film Projector Popcorn Bucket 2026 NEW IMAX Exclusive"},
+  {sku:"bw-werwulf-claw", id:"werwulf-claw", name:"Werwulf claw popcorn bucket", store:"Regal", price:79.99,
+   title:"Werwulf Claw Popcorn Bucket 2026 Robert Eggers Werewolf Paw NEW Regal AMC"},
+  {sku:"bw-godzilla", id:"godzilla", name:"Godzilla Minus Zero giant figure popcorn bucket", store:"Regal", price:339.99,
+   title:"Godzilla Minus Zero Giant Figure Popcorn Bucket 19.5 in 2026 NEW Toho"},
+  {sku:"bw-hg-tin", id:"hg-tin", name:"Hunger Games: Sunrise on the Reaping book popcorn tin (Regal exclusive)", store:"Regal", price:74.99,
+   title:"Hunger Games Sunrise on the Reaping Book Popcorn Tin Regal Exclusive 2026 NEW"}];
+const defaultDesc = c => `Brand new, unused ${c.name}, purchased at ${c.store}. Never used for food. Popcorn not included.\nShips double-boxed with padding to arrive in perfect condition. Ships within 1 business day.`;
+const liveItem = id => liveData && (liveData.items||[]).find(x=>x.id===id);
+function suggestPrice(f){   // a price that should sell: just under what real buyers paid, else under the typical ask
+  if(!f) return null;
+  if(f.units_sold>=3 && f.sold_avg) return {price: Math.max(1, Math.floor(f.sold_avg)-0.01), why:`${f.units_sold} sold at ${money(f.sold_avg)} on average`};
+  if(f.median_ask) return {price: Math.max(1, Math.floor(f.median_ask*0.95)-0.01), why:`5% under the typical ask of ${money(f.median_ask)} (few confirmed sales)`};
+  return null;
+}
+let sellExtra = []; try{ sellExtra = JSON.parse(localStorage.getItem("bw-sell-extra")||"[]"); }catch(e){}
+function addSellItem(id){
+  const c = SELL_CATALOG.find(x=>x.id===id); if(!c) return;
+  if(!sellExtra.includes(c.sku)){ sellExtra.push(c.sku); try{ localStorage.setItem("bw-sell-extra", JSON.stringify(sellExtra)); }catch(e){} }
+  renderSell(); setTimeout(()=>{ const el=document.querySelector(`.sellitem[data-sku="${c.sku}"]`); if(el) el.scrollIntoView({behavior:"smooth"}); }, 50);
+}
+let sellState = null, sellBusy = false;
+const ss = { get(k){ try{ return JSON.parse(sessionStorage.getItem(k)||"null"); }catch(e){ return null; } },
+             set(k,v){ try{ v==null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+function sellMsg(html, cls){ const el=$("#sell-status"); el.innerHTML=html; el.className="rstatus"+(cls?" "+cls:""); }
+async function loadSell(){
+  let d=null;
+  if(getKey()){ try{ const r=await gh("/contents/sell.json?ref=main&t="+Date.now(), {headers:{"Accept":"application/vnd.github.raw+json"}}); if(r.ok) d=await r.json(); }catch(e){} }
+  if(!d){ try{ const r=await fetch("sell.json?t="+Date.now(), {cache:"no-store"}); if(r.ok) d=await r.json(); }catch(e){} }
+  sellState = d; renderSell(); return d;
+}
+const ozToLbOz = oz => [Math.floor((oz||48)/16), Math.round((oz||48)%16)];
+function renderSell(){
+  const st = sellState || {items:{}};
+  $("#sell-prepare").textContent = st.policies ? "Sign in to eBay and re-prepare drafts" : "Sign in to eBay and prepare listings";
+  if(!sellBusy){
+    if(!getKey()) sellMsg("First do the one-time GitHub key setup under <b>Refresh settings</b> at the top of the page.");
+    else if(st.last) sellMsg(`${st.last.ok?"<b>Done:</b> ":"<b>Last try didn't work:</b> "}${esc(st.last.message)} <span class="conf">(${ago(st.last.at)})</span>`, st.last.ok?"ok":"wait");
+    else sellMsg("Not connected yet. Tap the button to set up your eBay shipping, payment and return settings and create the three listings.");
+  }
+  const known = Object.keys(st.items||{});
+  const shown = SELL_CATALOG.filter(c=>known.includes(c.sku) || sellExtra.includes(c.sku));
+  const others = SELL_CATALOG.filter(c=>!shown.includes(c));
+  $("#sell-items").innerHTML = shown.map(c=>{
+    const it = {...c, ...(st.items||{})[c.sku]}, f = liveItem(c.id), sug = suggestPrice(f);
+    const status = it.status || "none";
+    const [lb,oz] = ozToLbOz(it.weight_oz), d = it.dims || [14,12,12];
+    const badge = status==="live" ? `<span class="badge live">Live</span>` : status==="draft" ? `<span class="badge draft">Ready to publish</span>` : `<span class="badge">New</span>`;
+    const title = it.title || c.title, desc = it.description || defaultDesc(c);
+    const b = BUY[c.id] || {};
+    return `<div class="sellitem" data-sku="${c.sku}">${thumb(c.id,"fthumb")}<h4>${esc(c.name)}${badge}</h4>
+      <p class="meta">${status==="live"&&it.url?`<a href="${safeUrl(it.url)}" target="_blank" rel="noopener">View on eBay ↗</a> · `:""}${status==="none"?"Not on eBay yet":`$${Number(it.price).toFixed(2)} · qty ${it.qty||1}`}${f?` · you pay ${money2(f.cost)} (${esc(f.cost_label)}) <button class="paidbtn inline" type="button" data-id="${c.id}">change</button>`:""}${b.url?` · ${buyLink(b.url, b.label)}`:""}</p>
+      <form class="sellform" data-sku="${c.sku}" data-id="${c.id}">
+        <label class="wide">Title <span class="count">${title.length}/80</span><input name="title" maxlength="80" value="${esc(title)}"></label>
+        <label class="wide">Description<textarea name="description" rows="3">${esc(desc)}</textarea></label>
+        <label>Price ($)<input name="price" inputmode="decimal" value="${it.price}"></label>
+        <label>Quantity<input name="qty" inputmode="numeric" value="${it.qty||1}"></label>
+        <label>Weight (lb)<input name="lb" inputmode="numeric" value="${lb}"></label>
+        <label>+ oz<input name="oz" inputmode="numeric" value="${oz}"></label>
+        <label>Box L×W×H (in)<input name="dims" value="${d.join("x")}"></label>
+        <p class="wide assist">${sug?`<button class="rlink asbtn usesug" type="button" data-p="${sug.price.toFixed(2)}">Use suggested price ${money2(sug.price)}</button> <span>based on ${esc(sug.why)}.</span>`:""}
+          <span class="preview"></span></p>
+        <label class="wide">Photos${status==="live"?" (only to replace them)":" (at least 1, up to 12)"}<input name="photos" type="file" accept="image/*" multiple></label>
+        <button class="rbtn" type="submit">${status==="live"?"Update on eBay":"Publish on eBay"}</button>
+      </form></div>`;
+  }).join("") + (others.length ? `<div class="sellitem addmore"><label>List another bucket <select id="sell-add"><option value="">Choose a bucket…</option>${others.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label></div>` : "");
+  const add = $("#sell-add"); if(add) add.onchange = ()=>{ if(add.value) addSellItem(add.value); };
+  document.querySelectorAll(".sellitem .paidbtn").forEach(b=>b.onclick=()=>editPaid(b.dataset.id));
+  document.querySelectorAll(".sellform").forEach(fm=>{
+    const f = liveItem(fm.dataset.id), price = fm.elements.price, out = fm.querySelector(".preview");
+    const upd = ()=>{ const p = parseFloat(price.value);
+      out.innerHTML = f && p>0 ? `At ${money2(p)} you'd net about <b class="${netAt(p,f,f.cost)<15?"warnt":"okt"}">${signed(netAt(p,f,f.cost))}</b> each after eBay fees, on your ${money2(f.cost)} cost.${f.median_ask?` Typical ask right now: ${money(f.median_ask)}.`:""}` : ""; };
+    price.addEventListener("input", upd); upd();
+    const sb = fm.querySelector(".usesug"); if(sb) sb.onclick = ()=>{ price.value = sb.dataset.p; upd(); };
+    const t = fm.elements.title, cnt = fm.querySelector(".count"); t.addEventListener("input", ()=>{ cnt.textContent = t.value.length+"/80"; });
+  });
+  document.querySelectorAll(".sellform").forEach(f=>f.addEventListener("submit", e=>{ e.preventDefault(); publish(f); }));
+}
+function toJpeg(file){   // shrink to 1600px and re-encode: also strips the photo's location data
+  return new Promise((ok,bad)=>{
+    const img=new Image(), url=URL.createObjectURL(file);
+    img.onload=()=>{ const k=Math.min(1, 1600/Math.max(img.width,img.height)); const c=document.createElement("canvas");
+      c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg",0.88).split(",")[1]); };
+    img.onerror=()=>bad(new Error("Couldn't read "+file.name)); img.src=url; });
+}
+async function uploadPhotos(sku, files){
+  const paths=[], stamp=Date.now();
+  for(let i=0;i<files.length && i<12;i++){
+    sellMsg(`<b>Uploading photo ${i+1} of ${Math.min(files.length,12)}…</b>`, "wait");
+    const path=`photos/${sku}-${stamp}-${i+1}.jpg`;
+    const r=await gh("/contents/"+path, {method:"PUT", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:"Add listing photo", content: await toJpeg(files[i]), branch:"main"})});
+    if(r.status===403||r.status===404) throw new Error("perm");
+    if(!r.ok) throw new Error("GitHub error "+r.status);
+    paths.push(path);
+  }
+  return paths;
+}
+function ebaySignIn(action, payload){
+  const state = Math.random().toString(36).slice(2);
+  ss.set("bw-ebay-pending", {action, payload, state, at:Date.now()});
+  location.href = "https://auth.ebay.com/oauth2/authorize?" + new URLSearchParams({client_id:EBAY_APP, response_type:"code",
+    redirect_uri:RUNAME, scope:EBAY_SCOPES.join(" "), state}).toString();
+}
+async function publish(f){
+  if(sellBusy) return;
+  if(!getKey()){ sellMsg("Do the GitHub key setup under <b>Refresh settings</b> first.", "wait"); return; }
+  const v = n => f.elements[n].value.trim();
+  const dims = v("dims").split(/[x×*, ]+/).map(Number).filter(n=>n>0);
+  const price = parseFloat(v("price")), qty = parseInt(v("qty"),10), weight = (parseFloat(v("lb"))||0)*16 + (parseFloat(v("oz"))||0);
+  if(!(price>0) || !(qty>0) || !(weight>0) || dims.length!==3){ sellMsg("<b>Check the form:</b> price, quantity, weight and a box size like 14x12x12 are all needed.", "wait"); return; }
+  const files = f.elements.photos.files, sku = f.dataset.sku;
+  if(!(sellState&&sellState.policies)){ sellMsg("<b>Tap “Sign in to eBay and prepare listings” first</b> so your shipping and payment settings exist.", "wait"); return; }
+  if(!f.elements.title.value.trim()){ sellMsg("<b>Add a title</b> first.", "wait"); return; }
+  const live = ((sellState||{}).items||{})[sku]?.status==="live";
+  if(!files.length && !live){ sellMsg("<b>Add at least one photo</b> before publishing.", "wait"); return; }
+  sellBusy = true; f.querySelector("button").disabled = true;
+  try{
+    const photos = files.length ? await uploadPhotos(sku, files) : [];
+    sellMsg("<b>Opening eBay sign-in…</b>", "wait");
+    ebaySignIn("publish", {sku, price:price.toFixed(2), qty, weight_oz:weight, dims, photos,
+                           title:f.elements.title.value.trim(), description:f.elements.description.value.trim()});
+  }catch(e){
+    sellBusy=false; f.querySelector("button").disabled=false;
+    sellMsg(e.message==="perm" ? "<b>Your GitHub key can't upload photos.</b> Edit the token on GitHub and add <b>Contents: Read and write</b> (Settings → Developer settings → Fine-grained tokens → Bucket Watch refresh → Edit), then try again."
+                               : "<b>Photo upload failed:</b> "+esc(e.message), "wait");
+  }
+}
+async function latestSellRun(){
+  const r = await gh(`/actions/workflows/${SELL_WF}/runs?per_page=1`); if(!r.ok) return null;
+  return ((await r.json()).workflow_runs||[])[0] || null;
+}
+async function finishSignIn(){
+  const got = ss.get("bw-ebay-code"), pend = ss.get("bw-ebay-pending");
+  if(!got) return;
+  ss.set("bw-ebay-code", null); ss.set("bw-ebay-pending", null);
+  if(!pend || got.state!==pend.state){ sellMsg("<b>That eBay sign-in didn't match a request from this page.</b> Start again.", "wait"); return; }
+  if(Date.now()-got.at > 4*60000){ sellMsg("<b>The eBay sign-in expired.</b> Tap the button again.", "wait"); return; }
+  sellBusy = true; location.hash = "sell"; $("#sell").scrollIntoView();
+  const t0 = Date.now(), before = (sellState||{}).updated;
+  const r = await gh(`/actions/workflows/${SELL_WF}/dispatches`, {method:"POST", headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({ref:"main", inputs:{action:pend.action, code:got.code, payload: pend.payload ? JSON.stringify(pend.payload) : ""}})});
+  if(!r.ok){ sellBusy=false; sellMsg(`<b>GitHub didn't start it</b> (error ${r.status}). Check your GitHub key under Refresh settings.`, "wait"); return; }
+  while(Date.now()-t0 < 8*60000){
+    await sleep(10000);
+    const secs=Math.round((Date.now()-t0)/1000);
+    sellMsg(`<b>Working with eBay…</b> ${Math.floor(secs/60)}:${String(secs%60).padStart(2,"0")} so far. Usually under a minute.`, "wait");
+    const run = await latestSellRun().catch(()=>null);
+    if(run && run.status==="completed" && Date.parse(run.created_at) >= t0-60000){
+      for(let i=0;i<6;i++){ const d = await loadSell(); if(d && d.updated!==before) break; await sleep(5000); }
+      sellBusy=false; renderSell();
+      if(run.conclusion!=="success" && !(sellState&&sellState.last&&sellState.last.ok===false))
+        sellMsg(`<b>It didn't finish.</b> <a class="rlink" href="${run.html_url}" target="_blank" rel="noopener">See what happened ↗</a>`, "wait");
+      return;
+    }
+  }
+  sellBusy=false; sellMsg("<b>This is taking longer than usual.</b> Check back in a few minutes.", "wait");
+}
+$("#sell-prepare").addEventListener("click", ()=>{
+  if(!getKey()){ sellMsg("Do the GitHub key setup under <b>Refresh settings</b> first.", "wait"); return; }
+  sellMsg("<b>Opening eBay sign-in…</b>", "wait"); ebaySignIn("prepare", null);
+});
+loadSell().then(finishSignIn);
+</script>
+</body></html>

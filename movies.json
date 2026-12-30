@@ -1,0 +1,282 @@
+{
+ "checked": "2026-12-30",
+ "note": "Facts for the Bucket Watch page. Prices are store prices before tax. 'stock' is the chain's online store as of 'checked'. 'item' links a bucket to its eBay price tracking (tracker.py ITEMS id). 'prices' is your cost basis per tracked bucket: the cheapest way to buy it near Hewlett, NY.",
+ "prices": {
+  "doom-statue": {
+   "price": 87.95,
+   "src": "Regal price"
+  },
+  "doom-throne": {
+   "price": 82.95,
+   "src": "Regal price"
+  },
+  "doom-sentinel": {
+   "price": 64.99,
+   "src": "AMC price"
+  },
+  "dune-sandworm": {
+   "price": 39.95,
+   "src": "AMC price"
+  },
+  "dune-navigator": {
+   "price": 42.95,
+   "src": "Regal price"
+  },
+  "dune-imax": {
+   "price": 50.0,
+   "src": "IMAX store price"
+  },
+  "werwulf-claw": {
+   "price": 59.99,
+   "src": "AMC price"
+  },
+  "godzilla": {
+   "price": 98.99,
+   "src": "Regal price"
+  },
+  "hg-tin": {
+   "price": 30.0,
+   "src": "estimate"
+  }
+ },
+ "movies": [
+  {
+   "id": "werwulf",
+   "title": "Werwulf",
+   "open": "2026-12-25",
+   "about": "One design at every chain: a furry, bloodied werewolf-paw bucket. Still in stock everywhere.",
+   "buckets": [
+    {
+     "chain": "AMC",
+     "name": "Claw Collectible",
+     "item": "werwulf-claw",
+     "price": 59.99,
+     "stock": "in stock",
+     "note": "Comes with popcorn in theaters.",
+     "url": "https://amctheatresshop.com/products/werwulf-collectible-popcorn-bucket-claw"
+    },
+    {
+     "chain": "Regal",
+     "name": "Werwulf claw bucket",
+     "item": "werwulf-claw",
+     "price": 62.95,
+     "stock": "in stock",
+     "note": "Comes with a large popcorn in theaters.",
+     "url": "https://store.regmovies.com/products/werwulf-popcorn-bucket-claw"
+    },
+    {
+     "chain": "Cinemark",
+     "name": "Werwulf claw bucket (online)",
+     "item": "werwulf-claw",
+     "price": 49.95,
+     "stock": "in stock",
+     "note": "Cheapest, but online only for you (no Cinemark nearby); shipping extra.",
+     "url": "https://shop.cinemark.com/products/werwulf-popcorn-bucket-claw"
+    }
+   ]
+  },
+  {
+   "id": "angry3",
+   "title": "The Angry Birds Movie 3",
+   "open": "2026-12-23",
+   "about": "Kid combos only (printed tubs, slingshot cup toppers, mystery straws). Fun to keep; these rarely resell for a profit.",
+   "buckets": []
+  },
+  {
+   "id": "doomsday",
+   "title": "Avengers: Doomsday",
+   "open": "2026-12-18",
+   "about": "AMC's online Doomsday buckets are sold out. Regal still sells the Doom bust and Doom's Throne online.",
+   "buckets": [
+    {
+     "chain": "Regal",
+     "name": "Doctor Doom bust (LED)",
+     "item": "doom-statue",
+     "price": 87.95,
+     "stock": "in stock",
+     "note": "Comes with a large popcorn in theaters.",
+     "url": "https://store.regmovies.com/products/avengers-doomsday-popcorn-bucket-dr-doom-bust-with-led"
+    },
+    {
+     "chain": "AMC",
+     "name": "Doctor Doom bust (LED)",
+     "item": "doom-statue",
+     "price": 84.95,
+     "stock": "sold out",
+     "note": "Ask your theater; online is sold out.",
+     "url": "https://amctheatresshop.com/products/avengers-doomsday-light-up-doctor-doom-bust-popcorn-bucket"
+    },
+    {
+     "chain": "Regal",
+     "name": "Doom's Throne (Regal only)",
+     "item": "doom-throne",
+     "price": 82.95,
+     "stock": "in stock",
+     "note": "LED, 130 oz.",
+     "url": "https://store.regmovies.com/products/avengers-doomsday-dr-doom-throne-popcorn-container"
+    },
+    {
+     "chain": "AMC",
+     "name": "Sentinel LED bucket (AMC only)",
+     "item": "doom-sentinel",
+     "price": 64.99,
+     "stock": "sold out",
+     "note": "Sold out at many AMCs on day one.",
+     "url": "https://amctheatresshop.com/products/avengers-doomsday-sentinel-led-popcorn-bucket"
+    }
+   ]
+  },
+  {
+   "id": "dune3",
+   "title": "Dune: Part Three",
+   "open": "2026-12-18",
+   "about": "AMC's sandworms are sold out online. Regal's Navigator, Cinemark's Worm Wrap and the IMAX projector are still available.",
+   "buckets": [
+    {
+     "chain": "IMAX",
+     "name": "IMAX projector bucket (online)",
+     "item": "dune-imax",
+     "price": 50.0,
+     "stock": "in stock",
+     "note": "Ships January 2027.",
+     "url": "https://store.imax.com/products/dune-part-three-x-imax-film-projector-popcorn-bucket"
+    },
+    {
+     "chain": "Regal",
+     "name": "Spacing Guild Navigator (Regal only)",
+     "item": "dune-navigator",
+     "price": 42.95,
+     "stock": "in stock",
+     "note": "Light-up, 105 oz.",
+     "url": "https://store.regmovies.com/products/dune-part-three-popcorn-bucket-spacing-guild-navigator"
+    },
+    {
+     "chain": "AMC",
+     "name": "Double Sandworm (AMC only)",
+     "item": "dune-sandworm",
+     "price": 39.95,
+     "stock": "sold out",
+     "note": "",
+     "url": "https://amctheatresshop.com/products/dune-part-three-popcorn-bucket-double-sandworm"
+    },
+    {
+     "chain": "AMC",
+     "name": "Sandworm and Thumper (AMC only)",
+     "price": 41.95,
+     "stock": "sold out",
+     "note": "",
+     "url": "https://amctheatresshop.com/products/dune-part-three-popcorn-bucket-sandworm-and-thumper"
+    },
+    {
+     "chain": "Cinemark",
+     "name": "Worm Wrap copper sandworm (online)",
+     "price": 34.95,
+     "stock": "in stock",
+     "note": "Online only for you; not price-tracked.",
+     "url": "https://shop.cinemark.com/products/dune-part-three-popcorn-bucket-worm-wrap"
+    }
+   ]
+  },
+  {
+   "id": "godzilla",
+   "title": "Godzilla Minus Zero",
+   "open": "2026-11-06",
+   "about": "The giant figure bucket is sold out everywhere, so it's resale only. A black-and-white version (pre-orders closed Dec 21) ships March 30, 2027.",
+   "buckets": [
+    {
+     "chain": "Regal",
+     "name": "Giant 19.5\" Godzilla figure",
+     "item": "godzilla",
+     "price": 98.99,
+     "stock": "sold out",
+     "note": "Sold out at AMC, Regal and Cinemark.",
+     "url": "https://store.regmovies.com/collections/popcorn-buckets"
+    }
+   ]
+  }
+ ],
+ "watch": [
+  {
+   "title": "Children of Blood and Bone",
+   "date": "2027-01-15"
+  },
+  {
+   "title": "Ice Age: Boiling Point",
+   "date": "2027-02-05",
+   "likely": true
+  },
+  {
+   "title": "Narnia: The Magician's Nephew",
+   "date": "2027-02-12",
+   "note": "date varies by source"
+  },
+  {
+   "title": "Star Wars: A New Hope 50th anniversary re-release",
+   "date": "2027-02-19",
+   "likely": true
+  },
+  {
+   "title": "Sonic the Hedgehog 4",
+   "date": "2027-03-19",
+   "likely": true,
+   "note": "Sonic 3 had buckets at all three big chains"
+  },
+  {
+   "title": "Godzilla x Kong: Supernova",
+   "date": "2027-03-26",
+   "likely": true
+  },
+  {
+   "title": "The Legend of Zelda",
+   "date": "2027-04-30",
+   "likely": true
+  },
+  {
+   "title": "How to Train Your Dragon 2",
+   "date": "2027-05-21",
+   "likely": true,
+   "note": "some sources still say June 11"
+  },
+  {
+   "title": "Star Wars: Starfighter",
+   "date": "2027-05-28",
+   "likely": true
+  },
+  {
+   "title": "Spider-Man: Beyond the Spider-Verse",
+   "date": "2027-06-18",
+   "likely": true
+  },
+  {
+   "title": "Shrek 5",
+   "date": "2027-06-30",
+   "likely": true
+  }
+ ],
+ "sources": [
+  {
+   "name": "Fantasy Land News bucket tracker (Dec 27)",
+   "url": "https://www.fantasylandnews.com/movie-theater-popcorn-buckets/"
+  },
+  {
+   "name": "Fantasy Land News: Doomsday prices (Dec 29)",
+   "url": "https://www.fantasylandnews.com/2026/12/14/avengers-doomsday-popcorn-bucket-prices-where-to-buy-doctor-doom-bucket/"
+  },
+  {
+   "name": "Resell Calendar: Dune buckets",
+   "url": "https://resellcalendar.com/news/news/dune-3-popcorn-bucket-guide-amc-regal-sandworm-imax/"
+  },
+  {
+   "name": "Haunted Attraction Network: Godzilla (Dec 27)",
+   "url": "https://hauntedattractionnetwork.com/godzilla-minus-zero-popcorn-bucket/"
+  },
+  {
+   "name": "Attractions Magazine: Werwulf",
+   "url": "https://attractionsmagazine.com/werwulf-popcorn-bucket-2026/"
+  },
+  {
+   "name": "AMC, Regal, Cinemark and IMAX online stores (checked Dec 30)",
+   "url": "https://store.regmovies.com/collections/popcorn-buckets"
+  }
+ ]
+}
