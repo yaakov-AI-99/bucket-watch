@@ -67,7 +67,7 @@ td a{color:var(--stripe);font-weight:600;text-decoration:none}
 .costsrc{display:block;font:500 11px var(--body);color:var(--muted);margin:-2px 0 2px}
 .paidbtn{display:block;margin:0 0 8px auto;background:none;border:0;padding:0;font:600 12px var(--body);color:var(--stripe);cursor:pointer}
 @media (max-width:620px){.paidbtn{margin-left:0}}
-.verdict.skip{background:var(--line);color:var(--muted)}
+.verdict.skip,.verdict.soldout{background:var(--line);color:var(--muted)}
 .flip a{color:var(--stripe);font-weight:600;font-size:13px;text-decoration:none}
 h3.minor{font-family:var(--display);font-size:1.1rem;margin:28px 0 10px}
 h3.minor + .sub{margin-top:-6px}
@@ -180,7 +180,7 @@ h3.minor + .sub{margin-top:-6px}
   </div>
 
   <h2 id="resale">Resale outlook</h2>
-  <p class="sub">Buckets ranked by expected profit each, from live eBay listings. Where buckets have actually sold, the sell price comes from those sales. Where they haven't yet, it's 80% of the typical asking price, since asking prices run higher than what sells. What you pay at the theater is my estimate until prices are announced.</p>
+  <p class="sub">Buckets ranked by expected profit each, from live eBay listings. Where buckets have actually sold, the sell price comes from those sales. Where they haven't yet, it's 80% of the typical asking price, since asking prices run higher than what sells. What you pay is the store price plus tax, or what you entered as paid. Buckets that are sold out everywhere are marked resale only.</p>
   <div class="livebar" id="live-status" hidden></div>
   <div class="flips" id="flips"></div>
   <p class="sub" id="retired"></p>
@@ -215,7 +215,7 @@ h3.minor + .sub{margin-top:-6px}
 
 <script>
 const TODAY = new Date();
-const VLABEL = {buy:"Best bet", maybe:"Maybe", skip:"Keep, don't flip"};
+const VLABEL = {buy:"Best bet", maybe:"Maybe", skip:"Keep, don't flip", soldout:"Sold out · resale only"};
 
 const $ = s => document.querySelector(s);
 const fmt = d => d ? new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}) : "date not announced";
@@ -246,6 +246,7 @@ const TAX = 0.08625, EFEE = 0.1325, ORDER_FEE = 0.40;   // Nassau sales tax; eBa
 let PRICES = {};   // what each bucket costs at the theater, from movies.json: {id:{price, src}}
 let PAID = {}, paidSha = null;
 const netAt = (price, f, cost) => price - EFEE*(price + (f.ship_est ?? 12)) - ORDER_FEE - cost;
+let SOLDOUT = new Set();
 function adjustLive(d){
   (d.items||[]).forEach(f=>{
     if(f.cost0===undefined){ f.cost0 = f.cost; f.cost_label0 = f.cost_label || (f.price_src ? f.price_src+" + tax" : "estimate + tax"); }
@@ -255,8 +256,9 @@ function adjustLive(d){
     else { f.cost = f.cost0; f.cost_label = f.cost_label0; }   // movies.json didn't load: use the tracker's cost
     f.profit = f.est_sell ? Math.round(netAt(f.est_sell, f, f.cost)*100)/100 : null;
     f.verdict = f.profit!=null && f.profit>=30 && f.confidence!=="low" ? "buy" : f.profit!=null && f.profit>=15 ? "maybe" : "skip";
+    if(SOLDOUT.has(f.id)) f.verdict = "soldout";
   });
-  (d.items||[]).sort((a,b)=>(b.profit??-1e9)-(a.profit??-1e9));
+  (d.items||[]).sort((a,b)=>((a.verdict==="soldout")-(b.verdict==="soldout")) || (b.profit??-1e9)-(a.profit??-1e9));
   return d;
 }
 async function loadPaid(){
@@ -273,6 +275,8 @@ async function loadPrices(){
     if(getKey()){ const r = await gh("/contents/movies.json?ref=main&t="+Date.now(), {headers:{"Accept":"application/vnd.github.raw+json"}}); if(r.ok) m = await r.json(); }
     if(!m){ const r = await fetch("movies.json?t="+Date.now(), {cache:"no-store"}); if(r.ok) m = await r.json(); }
     if(m && m.prices && typeof m.prices==="object") PRICES = m.prices;
+    if(m && m.movies){ const st = {}; m.movies.forEach(mv=>(mv.buckets||[]).forEach(b=>{ if(b.item){ st[b.item] = st[b.item] || b.stock==="in stock"; } }));
+      SOLDOUT = new Set(Object.keys(st).filter(k=>!st[k])); }
   }catch(e){}
 }
 async function editPaid(id){
@@ -303,7 +307,7 @@ function renderNews(d){
 function renderLive(d){
   renderNews(d);
   const when = new Date(d.updated);
-  $("#live-status").innerHTML = `<span><span class="dot"></span>Live eBay data</span><span>Updated ${when.toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</span><span>Profit takes out eBay's ${(d.fee_pct*100).toFixed(1)}% fee. Buyer pays shipping.</span>`;
+  $("#live-status").innerHTML = `<span><span class="dot"></span>eBay data from ${ago(d.updated)}</span><span>Updated ${when.toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</span><span>Profit takes out eBay's ${(d.fee_pct*100).toFixed(1)}% fee. Buyer pays shipping.</span>`;
   $("#live-status").hidden = false;
   $("#flips").innerHTML = d.items.map((f,i)=>{
     const top = (f.top||[])[0];

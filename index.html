@@ -51,7 +51,7 @@ h2{font-family:var(--display);font-weight:800;font-size:1.4rem;margin:36px 0 6px
 .now ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .now li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:baseline;font-size:15px}
 .now li .k{font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:2px 0;color:var(--muted)}
-.now li .k.buy{color:var(--ok)}.now li .k.skip{color:var(--warn)}
+.now li .k.buy{color:var(--ok)}.now li .k.maybe,.now li .k.skip{color:var(--warn)}
 .now .fresh{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 /* movies */
 .movies{display:grid;gap:14px}
@@ -105,6 +105,9 @@ td.mono{font-family:var(--mono);font-size:13px;white-space:nowrap}
   <h1>Bucket <span>Watch</span></h1>
   <p class="lede">Which movie popcorn buckets are worth buying to resell, where to get them near work, and what they sell for on eBay.</p>
 
+  <h2>What to do now</h2>
+  <div class="card now"><ul id="now"><li><span class="k"></span><span>Loading…</span></li></ul><p class="fresh" id="fresh"></p></div>
+
   <div class="refresh card" id="refresh-box">
     <button class="rbtn" id="refresh-btn" type="button">↻ Refresh prices</button>
     <span class="rstatus" id="refresh-status" role="status" aria-live="polite">Loading…</span>
@@ -126,16 +129,13 @@ td.mono{font-family:var(--mono);font-size:13px;white-space:nowrap}
     </form>
   </div>
 
-  <h2>What to do now</h2>
-  <div class="card now"><ul id="now"><li><span class="k"></span><span>Loading…</span></li></ul><p class="fresh" id="fresh"></p></div>
-
   <h2>In theaters now</h2>
   <p class="sub">Every bucket you can still get, what it costs with tax, and what it sells for on eBay after fees. Stock is each chain's online store; call the theater to check in person.</p>
   <div class="movies" id="current"></div>
 
   <h2>Coming up</h2>
   <div id="upcoming"></div>
-  <p class="sub" style="margin-top:14px">Big releases to watch. Chains usually reveal buckets 1–3 weeks before opening.</p>
+  <p class="sub" id="watch-sub" style="margin-top:14px">Next big releases. Chains usually reveal buckets 1–3 weeks before opening; the daily check adds them here.</p>
   <div class="card tablewrap"><table>
     <thead><tr><th>Movie</th><th>Opens</th><th>Bucket</th></tr></thead>
     <tbody id="watch"></tbody>
@@ -228,10 +228,11 @@ function renderMovies(){
   }).join("") : `<div class="card empty">Nothing worth tracking is in theaters right now.</div>`;
 
   const up = (M.movies||[]).filter(m => day(m.open) > TODAY).sort((a,b)=>a.open.localeCompare(b.open));
-  $("#upcoming").innerHTML = up.length ? `<div class="movies">${up.map(m=>`<article class="card movie"><h3>${esc(m.title)}</h3>
+  $("#upcoming").innerHTML = up.length ? `<div class="movies" style="margin-bottom:14px">${up.map(m=>`<article class="card movie"><h3>${esc(m.title)}</h3>
       <div class="when">Opens ${fmt(m.open)}${m.sale?` · buckets on sale ${fmt(m.sale)}`:""}</div><p class="about">${esc(m.about)}</p>
       <div class="rows">${m.buckets.map(b=>`<div class="row"><div class="ph"></div><div><div class="nm"><span class="tag ${esc(b.chain)}">${esc(b.chain)}</span>${esc(b.name)}</div><div class="nt">${esc(b.note||"")}</div></div><div class="num"><b>${b.price?money2(b.price):"price TBA"}</b></div></div>`).join("")}</div></article>`).join("")}</div>`
-    : `<div class="card empty">No chain has announced a bucket for an upcoming movie yet (checked ${fmtShort(M.checked)}).</div>`;
+    : "";
+  $("#watch-sub").textContent = up.length ? "Other big releases to watch. Chains usually reveal buckets 1–3 weeks before opening." : `No chain has announced a bucket for an upcoming movie yet (checked ${fmtShort(M.checked)}). Next big releases to watch; chains usually reveal buckets 1–3 weeks before opening.`;
 
   const watch = (M.watch||[]).filter(w => day(w.date) >= TODAY);
   $("#watch").innerHTML = watch.map(w=>`<tr><td>${esc(w.title)}${w.note?`<div style="font-size:12px;color:var(--muted)">${esc(w.note)}</div>`:""}</td><td class="mono">${fmtShort(w.date)}</td><td>${w.likely?`<span class="likely">Likely</span> · not announced`:"Not announced"}</td></tr>`).join("");
@@ -247,11 +248,13 @@ function renderNow(){
   const buys = Object.values(best).filter(x=>x.e.verdict!=="skip").sort((a,b)=>b.e.profit-a.e.profit).slice(0,3);
   buys.forEach(({b,e})=>{
     const where = NEAR[b.chain] ? `${NEAR[b.chain].name} (${NEAR[b.chain].mi} mi)` : `the ${b.chain} online store`;
-    L.push(["buy", `${e.verdict==="buy"?"Buy":"Maybe buy"} the <b>${esc(b.movie)} ${esc(b.name)}</b> at ${esc(where)} for ${money2(b.price)} + tax. It sells for about ${money(e.sell)} on eBay, so about <b>${signed(e.profit)}</b> profit each.`]);
+    L.push([e.verdict, `${e.verdict==="buy"?"Buy":"Maybe buy"} the <b>${esc(b.movie)} ${esc(b.name)}</b> at ${esc(where)} for ${money2(b.price)} + tax. It sells for about ${money(e.sell)} on eBay, so about <b>${signed(e.profit)}</b> profit each${/ships/i.test(b.note||"")?` (it ${esc(b.note.replace(/\.$/,"").replace(/^S/,"s"))}, so you can't sell it right away)`:""}.`]);
   });
   if(!buys.length) L.push(["skip", "Nothing in stock right now clears a $10 profit after eBay fees. Hold off on buying."]);
   const skips = Object.values(best).filter(x=>x.e.verdict==="skip").sort((a,b)=>a.e.profit-b.e.profit);
-  if(skips.length) L.push(["skip", `Skip ${skips.map(x=>`the ${esc(x.b.name)} (${signed(x.e.profit)})`).join(", ")}. After fees they sell for about what they cost.`]);
+  if(skips.length) L.push(["skip", `Skip ${skips.map(x=>`the ${esc(x.b.name)} (${signed(x.e.profit)})`).join(", ")}. You'd lose money on them after eBay fees.`]);
+  const noData = shownMovies().filter(m=>m.buckets.some(b=>b.item && b.stock==="in stock" && !itemOf(b.item)));
+  if(noData.length) L.push(["next", `No eBay prices yet for ${noData.map(m=>`<b>${esc(m.title)}</b>`).join(", ")}. Tap <b>Refresh prices</b> to get them.`]);
   // your eBay listings
   const live = SELL ? Object.values(SELL.items||{}).filter(x=>x.status==="live") : [];
   live.forEach(x=>{
@@ -267,19 +270,27 @@ function renderNow(){
     L.push(["sell", msg]);
   });
   const drafts = SELL ? Object.values(SELL.items||{}).filter(x=>x.status==="draft") : [];
-  if(drafts.length) L.push(["sell", `${drafts.length} listing${drafts.length===1?" is":"s are"} ready to publish in <a href="tools.html#sell">Selling tools</a> (${drafts.map(x=>esc(x.name.split(" (")[0])).join(", ")}).`]);
+  drafts.forEach(x=>{
+    const id = x.sku.replace(/^bw-/,""), f = itemOf(id), nm = esc(x.name.split(" (")[0]);
+    const myCost = PAID[id] ?? ((M.prices[id]||{}).price||0)*(1+TAX);
+    const at = pr => Math.round(pr - EFEE*(pr+(f.ship_est??12)) - ORDER_FEE - myCost);
+    if(!f || !f.est_sell){ L.push(["sell", `Draft ready: ${nm} at ${money2(x.price)} in <a href="tools.html#sell">Selling tools</a>.`]); return; }
+    const target = f.units_sold>=3 && f.sold_avg ? Math.floor(f.sold_avg)-0.01 : Math.floor(f.est_sell)-0.01;
+    L.push(["sell", `Draft ready: ${nm} at ${money2(x.price)}. It sells for about ${money(f.est_sell)}${at(target)<0?`, so you'd lose about $${Math.abs(at(target))} if you buy one now; only publish one you already own`:`; list it at <b>${money2(target)}</b> for about ${signed(at(target))} profit`} (<a href="tools.html#sell">Selling tools</a>).`]);
+  });
   // what's next
   const up = (M.movies||[]).filter(m => day(m.open) > TODAY).sort((a,b)=>a.open.localeCompare(b.open))[0];
-  const next = (M.watch||[]).filter(w=>w.likely && day(w.date) >= TODAY).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  const soon = (M.watch||[]).filter(w=>day(w.date) >= TODAY).sort((a,b)=>a.date.localeCompare(b.date));
+  const next = soon[0], nextLikely = soon.find(w=>w.likely);
   if(up) L.push(["next", `Next bucket: <b>${esc(up.title)}</b>, opening ${fmt(up.open)}.`]);
-  else if(next) L.push(["next", `No new buckets announced yet. Next likely one: <b>${esc(next.title)}</b> (${fmtShort(next.date)}).`]);
-  $("#now").innerHTML = L.map(([k,t])=>`<li><span class="k ${k}">${{buy:"Buy",skip:"Skip",sell:"eBay",next:"Next"}[k]}</span><span>${t}</span></li>`).join("");
+  else if(next) L.push(["next", `No new buckets announced yet. Next release: <b>${esc(next.title)}</b> (${fmtShort(next.date)})${nextLikely && nextLikely!==next?`; next likely bucket: <b>${esc(nextLikely.title)}</b> (${fmtShort(nextLikely.date)})`:""}.`]);
+  $("#now").innerHTML = L.map(([k,t])=>`<li><span class="k ${k}">${{buy:"Buy",maybe:"Maybe",skip:"Skip",sell:"eBay",next:"Next"}[k]}</span><span>${t}</span></li>`).join("");
   $("#fresh").innerHTML = `Movie facts checked ${fmt(M.checked)} · eBay prices from ${D?ago(D.updated):"–"}. Profit = eBay sale price − eBay fees − what you pay with tax${Object.keys(PAID).length?` (or what you actually paid)`:""}.`;
 }
 
 $("#comps").innerHTML = [
   ["Dune: Part Two sandworm (AMC, 2024)","$24.99","$64 avg, first 4 days","2.6×"],
-  ["Godzilla Minus Zero figure (Nov 2026)","$99","$150–$314","1.5–3×"],
+  ["Godzilla Minus Zero figure (Nov 2026)","$99","$150 at launch, ~$330 now","1.5–3.3×"],
   ["Avatar: Fire and Ash Banshee","$80","~$120","1.5×"],
   ["Top Gun 40th helmet","$35","~$70","2×"],
   ["Darth Vader, Revenge of the Sith (AMC)","~$30","$50–70","~2×"]

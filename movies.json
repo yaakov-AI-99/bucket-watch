@@ -103,7 +103,7 @@
      "item": "doom-statue",
      "price": 84.95,
      "stock": "sold out",
-     "note": "Ask your theater; online is sold out.",
+     "note": "Ask your theater.",
      "url": "https://amctheatresshop.com/products/avengers-doomsday-light-up-doctor-doom-bust-popcorn-bucket"
     },
     {
@@ -229,7 +229,8 @@
   {
    "title": "The Legend of Zelda",
    "date": "2027-04-30",
-   "likely": true
+   "likely": true,
+   "note": "some sources say May 7"
   },
   {
    "title": "How to Train Your Dragon 2",
@@ -275,7 +276,7 @@
    "url": "https://attractionsmagazine.com/werwulf-popcorn-bucket-2026/"
   },
   {
-   "name": "AMC, Regal, Cinemark and IMAX online stores (checked Dec 30)",
+   "name": "Regal popcorn bucket store (checked Dec 30)",
    "url": "https://store.regmovies.com/collections/popcorn-buckets"
   }
  ]
