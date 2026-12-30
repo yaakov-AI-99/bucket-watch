@@ -234,7 +234,10 @@ def best_category(app, q):
     if cats:
         return cats.most_common(1)[0][0]
     _, s = app.call("GET", "/commerce/taxonomy/v1/category_tree/0/get_category_suggestions?" + urllib.parse.urlencode({"q": "popcorn bucket"}))
-    return s["categorySuggestions"][0]["category"]["categoryId"]
+    sug = (s or {}).get("categorySuggestions") or []
+    if not sug:
+        raise EbayError("eBay suggested no category for this bucket. Try again in a few minutes.")
+    return sug[0]["category"]["categoryId"]
 
 # ---------- listings ----------
 def desc_of(L):
@@ -306,6 +309,16 @@ def main():
                 cur = st["items"].get(L["sku"], {})
                 if cur.get("status") == "live":
                     continue     # don't touch a live listing from "prepare"
+                have = find_offer(c, L["sku"])
+                if have and have.get("status") == "PUBLISHED":
+                    # live on eBay even though sell.json missed it (e.g. a run cut off after publishing):
+                    # record it, and don't overwrite its photos, price or quantity
+                    lid = (have.get("listing") or {}).get("listingId")
+                    st["items"][L["sku"]] = {**cur, "sku": L["sku"], "name": L["name"], "title": cur.get("title") or L["title"],
+                                             "price": cur.get("price") or L["price"], "qty": cur.get("qty") or 1,
+                                             "status": "live", "offerId": have.get("offerId"), "listingId": lid,
+                                             **({"url": f"https://www.ebay.com/itm/{lid}"} if lid else {})}
+                    continue
                 offer_id, _ = upsert(c, L, st, L["price"], 1, DEFAULT_BOX["weight_oz"], DEFAULT_BOX["dims"], None)
                 st["items"][L["sku"]] = {"sku": L["sku"], "name": L["name"], "title": L["title"], "price": L["price"],
                                          "qty": 1, "status": "draft", "offerId": offer_id, **DEFAULT_BOX}
@@ -349,6 +362,9 @@ def main():
     except EbayError as e:
         save(st, action, False, str(e.args[0]))
         sys.exit(1)
+    except Exception as e:   # anything unexpected: still save what was done (policies, listings already made)
+        save(st, action, False, f"Something went wrong talking to eBay ({type(e).__name__}). Try again; nothing already listed was lost.")
+        raise
 
 if __name__ == "__main__":
     main()

@@ -31,9 +31,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Hide the sign-in code in the log
-        env:
-          CODE: ${{ inputs.code }}
-        run: echo "::add-mask::$CODE"
+        run: echo "::add-mask::${{ inputs.code }}"
 
       - uses: actions/checkout@v4
 

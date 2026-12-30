@@ -21,13 +21,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Pull eBay + Google Trends data
+      - name: Pull eBay prices and bucket news
         env:
           EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          SHIP_ZIP: ${{ secrets.SHIP_ZIP }}
           BW_SCHEDULED: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: |
+          if { [ -n "$EBAY_CLIENT_ID" ] && [ -z "$EBAY_CLIENT_SECRET" ]; } || { [ -z "$EBAY_CLIENT_ID" ] && [ -n "$EBAY_CLIENT_SECRET" ]; }; then
+            echo "::error::Only one of EBAY_CLIENT_ID and EBAY_CLIENT_SECRET is set. Add both as repository secrets (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
           if [ -z "$EBAY_CLIENT_ID$SERPAPI_KEY" ]; then
             echo "::error::Add your eBay keys (EBAY_CLIENT_ID and EBAY_CLIENT_SECRET) as repository secrets (Settings > Secrets and variables > Actions)."
             exit 1

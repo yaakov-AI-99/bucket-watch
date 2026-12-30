@@ -1,6 +1,6 @@
 {
  "checked": "2026-12-30",
- "note": "Facts for the Bucket Watch page. Prices are store prices before tax. 'stock' is the chain's online store as of 'checked'. 'item' links a bucket to its eBay price tracking (tracker.py ITEMS id). 'prices' is your cost basis per tracked bucket: the cheapest way to buy it near Hewlett, NY.",
+ "note": "Facts for the Bucket Watch page. Prices are store prices before tax. 'stock' is the chain's online store as of 'checked'. 'item' links a bucket to its eBay price tracking (tracker.py ITEMS id). 'prices' is your cost basis per tracked bucket: the cheapest way to buy it near Hewlett, NY. A 'prices' entry for a bucket whose movie is no longer listed can carry 'stock' (the chain's online store).",
  "prices": {
   "doom-statue": {
    "price": 87.95,
@@ -35,8 +35,9 @@
    "src": "Regal price"
   },
   "hg-tin": {
-   "price": 30.0,
-   "src": "estimate"
+   "price": 22.95,
+   "src": "Regal price",
+   "stock": "sold out"
   }
  },
  "movies": [
@@ -119,7 +120,7 @@
    "id": "angry3",
    "title": "The Angry Birds Movie 3",
    "open": "2026-12-23",
-   "about": "Kid combos only (printed tubs, slingshot cup toppers, mystery straws). Fun to keep; these rarely resell for a profit.",
+   "about": "Kid combos only at nearby chains (printed tubs, slingshot cup toppers, mystery straws). Fun to keep; these rarely resell for a profit.",
    "buckets": []
   },
   {
@@ -163,6 +164,38 @@
      "stock": "sold out",
      "note": "Sold out at many AMCs on day one.",
      "url": "https://amctheatresshop.com/products/avengers-doomsday-sentinel-led-popcorn-bucket"
+    },
+    {
+     "chain": "Cinemark",
+     "name": "Doom's Popcorn Chest (online)",
+     "price": 99.95,
+     "stock": "sold out",
+     "note": "LED, 130 oz. Online only for you; not price-tracked.",
+     "url": "https://shop.cinemark.com/products/avengers-doomsday-dooms-popcorn-chest"
+    },
+    {
+     "chain": "AMC",
+     "name": "Avengers Icon bucket",
+     "price": 34.95,
+     "stock": "sold out",
+     "note": "Not price-tracked.",
+     "url": "https://amctheatresshop.com/products/avengers-doomsday-popcorn-bucket-avengers-icon"
+    },
+    {
+     "chain": "AMC",
+     "name": "X-Men Icon bucket",
+     "price": 34.95,
+     "stock": "sold out",
+     "note": "Not price-tracked.",
+     "url": "https://amctheatresshop.com/products/avengers-doomsday-popcorn-bucket-x-men-icon"
+    },
+    {
+     "chain": "AMC",
+     "name": "Fantastic Four Icon bucket",
+     "price": 34.95,
+     "stock": "sold out",
+     "note": "Not price-tracked.",
+     "url": "https://amctheatresshop.com/products/avengers-doomsday-popcorn-bucket-fantastic-four-icon"
     }
    ]
   },
@@ -229,8 +262,16 @@
      "item": "godzilla",
      "price": 98.99,
      "stock": "sold out",
-     "note": "Sold out at AMC, Regal and Cinemark.",
-     "url": "https://store.regmovies.com/collections/popcorn-buckets"
+     "note": "Sold out at AMC, Regal and Cinemark; the store pages are gone.",
+     "url": "https://hauntedattractionnetwork.com/godzilla-minus-zero-popcorn-bucket/"
+    },
+    {
+     "chain": "Regal",
+     "name": "Black-and-white Minus Zero/C figure (online pre-order)",
+     "price": 99.99,
+     "stock": "sold out",
+     "note": "Pre-orders closed Dec 21 (same at AMC and Cinemark); ships March 30, 2027. Not price-tracked.",
+     "url": "https://store.regmovies.com/products/godzilla-minus-zero-popcorn-bucket-monster-figurine"
     }
    ]
   }
@@ -248,11 +289,16 @@
   {
    "title": "Narnia: The Magician's Nephew",
    "date": "2027-02-12",
-   "note": "date varies by source"
+   "note": "IMAX previews Feb 10"
   },
   {
    "title": "Star Wars: A New Hope 50th anniversary re-release",
    "date": "2027-02-19",
+   "likely": true
+  },
+  {
+   "title": "Gatto (Pixar)",
+   "date": "2027-03-05",
    "likely": true
   },
   {
@@ -302,6 +348,10 @@
   {
    "name": "Fantasy Land News: Doomsday prices (Dec 29)",
    "url": "https://www.fantasylandnews.com/2026/12/14/avengers-doomsday-popcorn-bucket-prices-where-to-buy-doctor-doom-bucket/"
+  },
+  {
+   "name": "Cinemark Doom's Popcorn Chest (checked Dec 30)",
+   "url": "https://shop.cinemark.com/products/avengers-doomsday-dooms-popcorn-chest"
   },
   {
    "name": "Resell Calendar: Dune buckets",

@@ -63,11 +63,11 @@ td a{color:var(--stripe);font-weight:600;text-decoration:none}
 .flip .nums .net.neg{color:var(--warn)}
 .verdict{display:inline-block;font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
 .verdict.buy{background:var(--ok-soft);color:var(--ok)}
-.verdict.maybe{background:var(--warn-soft);color:var(--warn)}
+.verdict.maybe,.verdict.unknown{background:var(--warn-soft);color:var(--warn)}
 .costsrc{display:block;font:500 11px var(--body);color:var(--muted);margin:-2px 0 2px}
 .paidbtn{display:block;margin:0 0 8px auto;background:none;border:0;padding:0;font:600 12px var(--body);color:var(--stripe);cursor:pointer}
 @media (max-width:620px){.paidbtn{margin-left:0}}
-.verdict.skip,.verdict.soldout{background:var(--line);color:var(--muted)}
+.verdict.skip,.verdict.soldout,.verdict.nodata{background:var(--line);color:var(--muted)}
 .flip a{color:var(--stripe);font-weight:600;font-size:13px;text-decoration:none}
 h3.minor{font-family:var(--display);font-size:1.1rem;margin:28px 0 10px}
 h3.minor + .sub{margin-top:-6px}
@@ -214,8 +214,8 @@ h3.minor + .sub{margin-top:-6px}
 </div>
 
 <script>
-const TODAY = new Date();
-const VLABEL = {buy:"Best bet", maybe:"Maybe", skip:"Keep, don't flip", soldout:"Sold out · resale only"};
+let TODAY = new Date();
+const VLABEL = {buy:"Best bet", maybe:"Maybe", skip:"Keep, don't flip", soldout:"Sold out · resale only", unknown:"Check stock first", nodata:"No eBay data yet"};
 
 const $ = s => document.querySelector(s);
 const fmt = d => d ? new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}) : "date not announced";
@@ -234,8 +234,8 @@ const OFFICIAL = /^https:\/\/((www\.)?regmovies\.com|store\.regmovies\.com|amcth
 const imgOf = id => { const f = liveData && (liveData.items||[]).find(x=>x.id===id); const im = f && f.image;
   return im && /^https:\/\/i\.ebayimg\.com\//.test(im.src||"") ? im : null; };
 function thumb(id, cls){ const im = imgOf(id); if(!im) return "";
-  return `<a class="${cls}" href="${safeUrl(im.link)}" target="_blank" rel="noopener" title="Photo from an eBay listing: ${esc(im.title)}"><img src="${im.src}" alt="${esc(im.title)}" loading="lazy"></a>`; }
-const buyLink = (url, label) => url && OFFICIAL.test(url) ? `<a class="buylink" href="${url}" target="_blank" rel="noopener">${label||"Theater's page"} ↗</a>` : "";
+  return `<a class="${cls}" href="${esc(safeUrl(im.link))}" target="_blank" rel="noopener" title="Photo from an eBay listing: ${esc(im.title)}"><img src="${esc(im.src)}" alt="${esc(im.title)}" loading="lazy"></a>`; }
+const buyLink = (url, label) => url && OFFICIAL.test(url) ? `<a class="buylink" href="${esc(url)}" target="_blank" rel="noopener">${esc(label||"Theater's page")} ↗</a>` : "";
 let liveData = null;
 // ---- Live data (written by the tracker into data.json each time Refresh runs a search, saved next to this page) ----
 const money = v => v==null ? "–" : "$"+Math.round(v);
@@ -243,31 +243,44 @@ const money2 = v => v==null ? "–" : "$"+Number(v).toFixed(2);
 const signed = v => v==null ? "–" : (v<0 ? "−$"+Math.abs(Math.round(v)) : "$"+Math.round(v));
 // ---- Real cost and profit (recomputed here so a price you enter shows up right away) ----
 const TAX = 0.08625, EFEE = 0.1325, ORDER_FEE = 0.40;   // Nassau sales tax; eBay fee on item + shipping
+const BUY_AT = 30, MAYBE_AT = 15, NO_SHIP = 12;          // same as tracker.py and index.html
+const ONLINE_SHIP = 10;                                  // rough shipping you pay buying from an online-only store (same as index.html)
 let PRICES = {};   // what each bucket costs at the theater, from movies.json: {id:{price, src}}
 let PAID = {}, paidSha = null;
-const netAt = (price, f, cost) => price - EFEE*(price + (f.ship_est ?? 12)) - ORDER_FEE - cost;
-let SOLDOUT = new Set();
+const netAt = (price, f, cost) => price - EFEE*(price + (f.ship_est ?? NO_SHIP)) - ORDER_FEE - cost;
+let SOLDOUT = new Set(), INSTOCK = new Set();   // from movies.json; a bucket in neither has unknown stock
 function adjustLive(d){
   (d.items||[]).forEach(f=>{
-    if(f.cost0===undefined){ f.cost0 = f.cost; f.cost_label0 = f.cost_label || (f.price_src ? f.price_src+" + tax" : "estimate + tax"); }
+    if(f.cost0===undefined){ f.cost0 = f.cost; f.cost_label0 = f.cost_label || f.cost_src || (f.price_src ? f.price_src+" + tax" : "estimate + tax"); }
     const lp = PRICES[f.id];
     if(PAID[f.id]){ f.cost = +PAID[f.id]; f.cost_label = "what you paid"; }
-    else if(lp && lp.price>0){ f.cost = Math.round(lp.price*(1+TAX)*100)/100; f.cost_label = (lp.src||"store price")+" + tax"; }
+    else if(lp && lp.price>0){ const ship = /online/i.test(f.chain||"") ? ONLINE_SHIP : 0;   // online-only store: you pay shipping too
+      f.cost = Math.round((lp.price*(1+TAX) + ship)*100)/100; f.cost_label = (lp.src||"store price")+" + tax"+(ship?` + ~$${ship} shipping`:""); }
     else { f.cost = f.cost0; f.cost_label = f.cost_label0; }   // movies.json didn't load: use the tracker's cost
     f.profit = f.est_sell ? Math.round(netAt(f.est_sell, f, f.cost)*100)/100 : null;
-    f.verdict = f.profit!=null && f.profit>=30 && f.confidence!=="low" ? "buy" : f.profit!=null && f.profit>=15 ? "maybe" : "skip";
+    f.verdict = f.profit==null ? "nodata" : f.profit>=BUY_AT && f.confidence!=="low" ? "buy" : f.profit>=MAYBE_AT ? "maybe" : "skip";
     if(SOLDOUT.has(f.id)) f.verdict = "soldout";
+    else if(!INSTOCK.has(f.id) && (f.verdict==="buy" || f.verdict==="maybe")) f.verdict = "unknown";   // never "Best bet" without known stock
   });
-  (d.items||[]).sort((a,b)=>((a.verdict==="soldout")-(b.verdict==="soldout")) || (b.profit??-1e9)-(a.profit??-1e9));
+  const last = v => v==="soldout" || v==="nodata";
+  (d.items||[]).sort((a,b)=>(last(a.verdict)-last(b.verdict)) || (b.profit??-1e9)-(a.profit??-1e9));
   return d;
 }
+// Prices saved on this device sit on top of paid.json; a null saved here means "cleared" (index.html merges the same way)
+const localPaid = () => { try{ return JSON.parse(localStorage.getItem("bw-paid")||"{}") || {}; }catch(e){ return {}; } };
+const setLocalPaid = o => { try{ Object.keys(o).length ? localStorage.setItem("bw-paid", JSON.stringify(o)) : localStorage.removeItem("bw-paid"); }catch(e){} };
 async function loadPaid(){
+  let repo = {};
   try{
+    let got = false;
     if(getKey()){ const r = await gh("/contents/paid.json?ref=main&t="+Date.now());
-      if(r.ok){ const j = await r.json(); paidSha = j.sha; PAID = JSON.parse(atob(j.content.replace(/\s/g,""))); return; } }
-    const r = await fetch("paid.json?t="+Date.now(), {cache:"no-store"}); if(r.ok) PAID = await r.json();
+      if(r.ok){ const j = await r.json(); paidSha = j.sha; repo = JSON.parse(atob(j.content.replace(/\s/g,""))); got = true; } }
+    if(!got){ const r = await fetch("paid.json?t="+Date.now(), {cache:"no-store"}); if(r.ok) repo = await r.json(); }
   }catch(e){}
-  try{ Object.assign(PAID, JSON.parse(localStorage.getItem("bw-paid")||"{}")); }catch(e){}
+  const out = {...(repo||{})};
+  Object.entries(localPaid()).forEach(([k,v])=>{ if(v==null) delete out[k]; else out[k]=v; });
+  Object.keys(out).forEach(k=>{ if(out[k]==null || out[k]==="") delete out[k]; });
+  PAID = out;
 }
 async function loadPrices(){
   try{
@@ -276,23 +289,24 @@ async function loadPrices(){
     if(!m){ const r = await fetch("movies.json?t="+Date.now(), {cache:"no-store"}); if(r.ok) m = await r.json(); }
     if(m && m.prices && typeof m.prices==="object") PRICES = m.prices;
     if(m && m.movies){ const st = {}; m.movies.forEach(mv=>(mv.buckets||[]).forEach(b=>{ if(b.item){ st[b.item] = st[b.item] || b.stock==="in stock"; } }));
-      SOLDOUT = new Set(Object.keys(st).filter(k=>!st[k])); }
+      Object.entries(PRICES).forEach(([k,p])=>{ if(!(k in st) && p && p.stock) st[k] = p.stock==="in stock"; });   // movie no longer listed
+      SOLDOUT = new Set(Object.keys(st).filter(k=>!st[k])); INSTOCK = new Set(Object.keys(st).filter(k=>st[k])); }
   }catch(e){}
 }
 async function editPaid(id){
   const f = liveData && liveData.items.find(x=>x.id===id); if(!f) return;
-  const v = prompt(`What did you pay for the ${f.name}, including tax?\n(Leave empty to go back to the list price + tax.)`, PAID[id] ?? f.cost.toFixed(2));
+  const v = prompt(`What did you pay for the ${f.name}, including tax?\n(Leave empty to go back to the list price + tax.)`, PAID[id] ?? (f.cost!=null ? f.cost.toFixed(2) : ""));
   if(v===null) return;
   const n = parseFloat(String(v).replace(/[$,]/g,""));
   if(v.trim() && !(n>0)){ alert("Type a price like 95 or 94.50."); return; }
   if(v.trim()) PAID[id] = Math.round(n*100)/100; else delete PAID[id];
   adjustLive(liveData); renderLive(liveData); renderSell(); renderMarket();
-  if(!getKey()){ try{ localStorage.setItem("bw-paid", JSON.stringify(PAID)); }catch(e){}
+  if(!getKey()){ const lp = localPaid(); lp[id] = PAID[id] ?? null; setLocalPaid(lp);   // null = cleared on this device
     setStatus("<b>Saved on this device only.</b> Set up the GitHub key under Refresh settings so price searches use it too.", "wait"); return; }
   const body = {message:"Update what I paid", content:btoa(JSON.stringify(PAID, null, 1)), branch:"main"};
   if(paidSha) body.sha = paidSha;
   const r = await gh("/contents/paid.json", {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)}).catch(()=>null);
-  if(r && r.ok){ paidSha = (await r.json()).content.sha; setStatus(`<b>Saved:</b> you paid ${money2(PAID[id])} for the ${esc(f.name)}. Profit updated.`, "ok"); }
+  if(r && r.ok){ paidSha = (await r.json()).content.sha; const lp = localPaid(); delete lp[id]; setLocalPaid(lp); setStatus(`<b>Saved:</b> you paid ${money2(PAID[id])} for the ${esc(f.name)}. Profit updated.`, "ok"); }
   else setStatus("<b>Couldn't save it to GitHub.</b> Your key needs Contents: Read and write.", "wait");
 }
 const esc = s => String(s??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -307,7 +321,7 @@ function renderNews(d){
 function renderLive(d){
   renderNews(d);
   const when = new Date(d.updated);
-  $("#live-status").innerHTML = `<span><span class="dot"></span>eBay data from ${ago(d.updated)}</span><span>Updated ${when.toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</span><span>Profit takes out eBay's ${(d.fee_pct*100).toFixed(1)}% fee. Buyer pays shipping.</span>`;
+  $("#live-status").innerHTML = `<span><span class="dot"></span>eBay data from ${ago(d.updated)}</span><span>Updated ${when.toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</span><span>Profit takes out eBay's ${((+d.fee_pct || EFEE)*100).toFixed(2)}% fee (on price + shipping) and $${ORDER_FEE.toFixed(2)} an order. Buyer pays shipping.</span>`;
   $("#live-status").hidden = false;
   $("#flips").innerHTML = d.items.map((f,i)=>{
     const top = (f.top||[])[0];
@@ -318,8 +332,8 @@ function renderLive(d){
         <div class="stats"><span><b>${f.listings}</b> listings</span><span>median ask <b>${money(f.median_ask)}</b></span>
           <span><b>${f.units_sold}</b> sold${f.sold_avg?` at <b>${money(f.sold_avg)}</b> avg`:""}</span>${f.watchers?`<span><b>${f.watchers}</b> watching</span>`:""}
           ${f.ask_vs_sold_pct>15?`<span class="gap">Asks are ${f.ask_vs_sold_pct}% above real sales</span>`:""}</div>
-        <p><a href="${safeUrl(f.ebay)}" target="_blank" rel="noopener">eBay sold listings →</a>${top?` · <a href="${safeUrl(top.link)}" target="_blank" rel="noopener">Top listing (${money(top.price)})</a>`:""}${BUY[f.id]?` · ${buyLink(BUY[f.id].url, BUY[f.id].label)}`:""}</p></div>
-      <div class="nums">You pay <b>${money2(f.cost)}</b><span class="costsrc">${esc(f.cost_label)}</span><button class="paidbtn" type="button" data-id="${f.id}">${PAID[f.id]?"Change what I paid":"I paid a different price"}</button>Sells for <b>${money(f.est_sell)}</b>Profit each <b class="net ${(f.profit??0)<15?"neg":""}">${signed(f.profit)}</b></div></div>`;
+        <p><a href="${esc(safeUrl(f.ebay))}" target="_blank" rel="noopener">eBay sold listings →</a>${top?` · <a href="${esc(safeUrl(top.link))}" target="_blank" rel="noopener">Top listing (${money(top.price)})</a>`:""}${BUY[f.id]?` · ${buyLink(BUY[f.id].url, BUY[f.id].label)}`:""}</p></div>
+      <div class="nums">You pay <b>${money2(f.cost)}</b><span class="costsrc">${esc(f.cost_label)}</span><button class="paidbtn" type="button" data-id="${esc(f.id)}">${PAID[f.id]?"Change what I paid":"I paid a different price"}</button>Sells for <b>${money(f.est_sell)}</b>Profit each <b class="net ${(f.profit??0)<15?"neg":""}">${signed(f.profit)}</b></div></div>`;
   }).join("");
   document.querySelectorAll(".paidbtn").forEach(b=>b.onclick=()=>editPaid(b.dataset.id));
 
@@ -348,6 +362,7 @@ function setStatus(html, cls){ const el=$("#refresh-status"); el.innerHTML=html;
 function showAge(){ if(lastUpdated) setStatus(`eBay prices from <b>${ago(lastUpdated)}</b>${getKey()?"":" · tap Refresh settings to turn on live searches"}`); }
 let paidReady = Promise.resolve();
 async function loadData(){
+  TODAY = new Date();
   paidReady = Promise.all([loadPaid(), loadPrices()]);
   let d = null;
   if(getKey()){ // straight from the repo: no GitHub Pages cache delay
@@ -367,6 +382,7 @@ async function newSearch(){
   setStatus("<b>Starting a new eBay search…</b>", "wait");
   let run = await latestRun().catch(()=>null);
   const alreadyRunning = run && run.status !== "completed";
+  const watchId = alreadyRunning ? run.id : null;   // follow the run that's already going
   if(!alreadyRunning){
     const r = await gh(`/actions/workflows/${WF}/dispatches`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ref:"main"})});
     if(r.status===401 || r.status===403 || r.status===404){
@@ -380,11 +396,11 @@ async function newSearch(){
     await sleep(15000);
     const secs = Math.round((Date.now()-t0)/1000);
     run = await latestRun().catch(()=>null);
-    if(run && run.status==="completed" && run.conclusion && run.conclusion!=="success" && Date.parse(run.created_at) >= t0-60000){
-      setStatus(`<b>The search failed on GitHub.</b> <a class="rlink" href="${run.html_url}" target="_blank" rel="noopener">See what happened ↗</a>`, "wait"); return;
+    if(run && run.status==="completed" && run.conclusion && run.conclusion!=="success" && (run.id===watchId || Date.parse(run.created_at) >= t0-60000)){
+      setStatus(`<b>The search failed on GitHub.</b> <a class="rlink" href="${esc(run.html_url)}" target="_blank" rel="noopener">See what happened ↗</a>`, "wait"); return;
     }
     try{ const d = await loadData(); if(d.updated!==startedWith){ setStatus(`<b>New prices loaded</b> (searched ${ago(d.updated)})`, "ok"); return; } }catch(e){}
-    setStatus(`<b>Searching eBay and Google Trends…</b> ${Math.floor(secs/60)}:${String(secs%60).padStart(2,"0")} so far. This usually takes 2–3 minutes. The page updates by itself.`, "wait");
+    setStatus(`<b>Searching eBay…</b> ${Math.floor(secs/60)}:${String(secs%60).padStart(2,"0")} so far. This usually takes 2–3 minutes. The page updates by itself.`, "wait");
   }
   setStatus("<b>The search is taking longer than usual.</b> Tap Refresh again in a few minutes.", "wait");
 }
@@ -412,7 +428,7 @@ $("#key-box").addEventListener("submit", async e=>{
 });
 $("#key-forget").addEventListener("click", ()=>{ setKey(""); setStatus("Saved key removed from this browser."); });
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && !busy) loadData().then(showAge).catch(()=>{}); });
-loadData().then(showAge).catch(()=>setStatus("Couldn't load prices. Tap Refresh to try again.", "wait"));
+loadData().then(showAge).catch(()=>{ renderMarket(); setStatus("Couldn't load prices. Tap Refresh to try again.", "wait"); });
 
 // ---- eBay market ----
 let mktPick = null;
@@ -420,12 +436,12 @@ function renderMarket(){
   const items = (liveData && liveData.items) || [];
   if(!items.length){ $("#mkt-sum").innerHTML = `<tr><td colspan="8">No price search yet.</td></tr>`; return; }
   if(!mktPick || !items.some(f=>f.id===mktPick)) mktPick = items[0].id;
-  $("#mkt-sum").innerHTML = items.map(f=>`<tr data-id="${f.id}" class="${f.id===mktPick?"on":""}">
+  $("#mkt-sum").innerHTML = items.map(f=>`<tr data-id="${esc(f.id)}" class="${f.id===mktPick?"on":""}">
     <td>${esc(f.name)}</td><td class="mono">${f.listings}</td><td class="mono">${money(f.low_ask)}</td><td class="mono">${money(f.median_ask)}</td>
     <td class="mono">${f.units_sold}</td><td class="mono">${money(f.sold_avg)}</td><td class="mono">${money(f.cost)}</td>
     <td class="mono"><b class="net ${(f.profit??0)<15?"neg":""}" style="color:${(f.profit??0)<15?"var(--warn)":"var(--ok)"}">${signed(f.profit)}</b></td></tr>`).join("");
   document.querySelectorAll("#mkt-sum tr").forEach(tr=>tr.onclick=()=>{ mktPick=tr.dataset.id; renderMarket(); $("#mkt-select").scrollIntoView({block:"nearest"}); });
-  $("#mkt-select").innerHTML = items.map(f=>`<option value="${f.id}" ${f.id===mktPick?"selected":""}>${esc(f.name)}</option>`).join("");
+  $("#mkt-select").innerHTML = items.map(f=>`<option value="${esc(f.id)}" ${f.id===mktPick?"selected":""}>${esc(f.name)}</option>`).join("");
   const f = items.find(x=>x.id===mktPick), by = $("#mkt-sort").value;
   const rows = (f.market||[]).slice().sort(by==="sold" ? (a,b)=>(b.sold-a.sold)||(a.price-b.price) : (a,b)=>(a.price+a.ship)-(b.price+b.ship));
   const sellers = rows.filter(r=>r.sold>0).length;
@@ -433,9 +449,9 @@ function renderMarket(){
   $("#mkt-detail").innerHTML = `<p class="mkt-head"><b>${f.listings}</b> listed from <b>${money(f.low_ask)}</b> to <b>${money(f.high_ask)}</b>, typical ask <b>${money(f.median_ask)}</b>.
       ${f.units_sold?`<b>${f.units_sold}</b> sold through ${sellers} listing${sellers===1?"":"s"}${f.sold_avg?` at <b>${money(f.sold_avg)}</b> on average`:""}.`:"No confirmed sales yet."}
       At ${money(f.est_sell)} you'd net about <b>${signed(f.profit)}</b> each on ${money2(f.cost)} (${esc(f.cost_label)}).
-      <a href="${safeUrl(f.ebay)}" target="_blank" rel="noopener">eBay sold listings ↗</a>${canList?` · <a href="#sell" data-list="${f.id}" class="listit">List this bucket</a>`:""}</p>
-    <div class="mkt-list">${rows.length ? rows.map(r=>`<a class="mrow" href="${safeUrl(r.link)}" target="_blank" rel="noopener">
-        ${/^https:\/\/i\.ebayimg\.com\//.test(r.img||"") ? `<img src="${r.img}" alt="" loading="lazy">` : `<span></span>`}
+      <a href="${esc(safeUrl(f.ebay))}" target="_blank" rel="noopener">eBay sold listings ↗</a>${canList?` · <a href="#sell" data-list="${esc(f.id)}" class="listit">List this bucket</a>`:""}</p>
+    <div class="mkt-list">${rows.length ? rows.map(r=>`<a class="mrow" href="${esc(safeUrl(r.link))}" target="_blank" rel="noopener">
+        ${/^https:\/\/i\.ebayimg\.com\//.test(r.img||"") ? `<img src="${esc(r.img)}" alt="" loading="lazy">` : `<span></span>`}
         <span><span class="t">${esc(r.title)}</span>
           <span class="m">${r.format==="auction"?`Auction${r.bids?` · ${r.bids} bid${r.bids===1?"":"s"}`:""}`:"Buy It Now"}${r.sold?` · <span class="sold">${r.sold} sold</span>`:""}</span></span>
         <span class="p">${money2(r.price)}<small>${r.ship?"+ "+money2(r.ship)+" ship":"free ship"}</small></span></a>`).join("")
@@ -516,12 +532,12 @@ function renderSell(){
     const title = it.title || c.title, desc = it.description || defaultDesc(c);
     const b = BUY[c.id] || {};
     return `<div class="sellitem" data-sku="${c.sku}">${thumb(c.id,"fthumb")}<h4>${esc(c.name)}${badge}</h4>
-      <p class="meta">${status==="live"&&it.url?`<a href="${safeUrl(it.url)}" target="_blank" rel="noopener">View on eBay ↗</a> · `:""}${status==="none"?"Not on eBay yet":`$${Number(it.price).toFixed(2)} · qty ${it.qty||1}`}${f?` · you pay ${money2(f.cost)} (${esc(f.cost_label)}) <button class="paidbtn inline" type="button" data-id="${c.id}">change</button>`:""}${b.url?` · ${buyLink(b.url, b.label)}`:""}</p>
+      <p class="meta">${status==="live"&&it.url?`<a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">View on eBay ↗</a> · `:""}${status==="none"?"Not on eBay yet":`$${Number(it.price).toFixed(2)} · qty ${it.qty||1}`}${f?` · you pay ${money2(f.cost)} (${esc(f.cost_label)}) <button class="paidbtn inline" type="button" data-id="${c.id}">change</button>`:""}${b.url?` · ${buyLink(b.url, b.label)}`:""}</p>
       <form class="sellform" data-sku="${c.sku}" data-id="${c.id}">
         <label class="wide">Title <span class="count">${title.length}/80</span><input name="title" maxlength="80" value="${esc(title)}"></label>
         <label class="wide">Description<textarea name="description" rows="3">${esc(desc)}</textarea></label>
-        <label>Price ($)<input name="price" inputmode="decimal" value="${it.price}"></label>
-        <label>Quantity<input name="qty" inputmode="numeric" value="${it.qty||1}"></label>
+        <label>Price ($)<input name="price" inputmode="decimal" value="${esc(it.price)}"></label>
+        <label>Quantity<input name="qty" inputmode="numeric" value="${esc(it.qty||1)}"></label>
         <label>Weight (lb)<input name="lb" inputmode="numeric" value="${lb}"></label>
         <label>+ oz<input name="oz" inputmode="numeric" value="${oz}"></label>
         <label>Box L×W×H (in)<input name="dims" value="${d.join("x")}"></label>
@@ -618,7 +634,7 @@ async function finishSignIn(){
       for(let i=0;i<6;i++){ const d = await loadSell(); if(d && d.updated!==before) break; await sleep(5000); }
       sellBusy=false; renderSell();
       if(run.conclusion!=="success" && !(sellState&&sellState.last&&sellState.last.ok===false))
-        sellMsg(`<b>It didn't finish.</b> <a class="rlink" href="${run.html_url}" target="_blank" rel="noopener">See what happened ↗</a>`, "wait");
+        sellMsg(`<b>It didn't finish.</b> <a class="rlink" href="${esc(run.html_url)}" target="_blank" rel="noopener">See what happened ↗</a>`, "wait");
       return;
     }
   }

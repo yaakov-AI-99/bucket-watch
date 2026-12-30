@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """Bucket Watch resale tracker.
 
-Pulls live eBay listings (asks, sold counts, bids) and Google Trends interest, then
+Pulls live eBay listings (asks, sold counts, bids) and bucket news headlines, then
 estimates resale profit per bucket.
 
 eBay data:
   * EBAY_CLIENT_ID + EBAY_CLIENT_SECRET set: eBay's free official Browse API
     (listing prices plus eBay's estimated quantity sold per listing). No monthly cap.
   * Otherwise: eBay results through SerpApi (1 search per bucket).
-Google Trends always comes through SerpApi (1 search per run); if that fails the run continues.
+News headlines come through SerpApi (1 search, at most every 12 hours); if that fails the run continues.
 
-Buckets phase out on their own: a bucket stops being tracked once its movie has been out
-KEEP_DAYS days AND the last run said it isn't worth flipping ("skip").
+Buckets phase out on their own: a bucket stops being tracked once it has been on sale
+KEEP_DAYS days AND the last SKIP_RUNS runs with real eBay data said it isn't worth flipping
+("skip"). A failed or empty search never counts, and a bucket you have listed on eBay
+(live or draft in sell.json) is never phased out.
 
 Two ways to reach SerpApi:
   * GitHub Actions / your own computer: set SERPAPI_KEY and it calls serpapi.com directly.
@@ -20,7 +22,7 @@ Two ways to reach SerpApi:
 
 Usage: python3 tracker.py out.json [--reuse]
 """
-import json, os, ssl, statistics, sys, time, urllib.request, urllib.parse, urllib.error, math
+import json, os, re, ssl, statistics, sys, time, urllib.request, urllib.parse, urllib.error, math
 from datetime import datetime, timezone
 
 MCP = "https://mcp.serpapi.com/mcp"
@@ -32,27 +34,34 @@ PER_ORDER_FEE = 0.40
 # What you actually paid (paid.json, set from the page) always wins over these.
 ITEMS = [
   {"id":"dune-sandworm","name":"Dune: Part Three Double Sandworm","chain":"AMC","store":"AMC Fantasy 5","sale":"2026-12-17","retail":39.95,"price_src":"AMC list price",
-   "q":"dune sandworm popcorn bucket","must":["sandworm"],"also":["three","part 3","dune 3","double","2026","part three"]},
+   "q":"dune double sandworm popcorn bucket","must":["sandworm"],"also":["double","twin","two headed","two-headed","2 headed"],
+   "exclude":["thumper","wrap","copper","cinemark","regal","imax"]},
   {"id":"dune-navigator","name":"Dune: Part Three Navigator","chain":"Regal","store":"Regal Lynbrook","sale":"2026-12-17","retail":42.95,"price_src":"Regal list price",
    "q":"dune navigator popcorn bucket","must":["navigator"]},
   {"id":"doom-throne","name":"Doomsday: Doom's Throne","chain":"Regal","store":"Regal Lynbrook","sale":"2026-12-17","retail":82.95,"price_src":"Regal list price",
-   "q":"doom throne popcorn bucket","must":["throne","doom"],"exclude":["led","totem","cinemark","skeletor","masters"]},
-  {"id":"doom-sentinel","name":"Doomsday: Sentinel Head","chain":"AMC","store":"AMC Fantasy 5","sale":"2026-12-17","retail":64.99,"price_src":"estimate (AMC hasn't published it)",
+   "q":"doom throne popcorn bucket","must":["throne","doom"],"exclude":["totem","cinemark","skeletor","masters","disney","disneyland","doomstadt","case"]},
+  {"id":"doom-sentinel","name":"Doomsday: Sentinel Head","chain":"AMC","store":"AMC Fantasy 5","sale":"2026-12-17","retail":64.99,"price_src":"AMC list price",
    "q":"sentinel popcorn bucket doomsday","must":["sentinel"],"exclude":["cup","drink","vessel"]},
   {"id":"doom-statue","name":"Doomsday: Doctor Doom statue","chain":"All chains","store":"Regal Lynbrook","sale":"2026-12-17","retail":87.95,"price_src":"Regal list price",
-   "q":"doctor doom statue popcorn bucket","must":["doom"],"also":["statue","bust"],"exclude":["throne","led","sentinel","combo"]},
+   "q":"doctor doom statue popcorn bucket","must":["doom"],"also":["statue","bust"],"exclude":["throne","sentinel","chest","icon","funko","disney"]},
   {"id":"dune-imax","name":"Dune: Part Three IMAX projector bucket","chain":"IMAX (online)","store":"IMAX Fan Shop online","sale":"2026-12-18","retail":50,"price_src":"IMAX list price",
-   "q":"imax projector popcorn bucket dune","must":["imax"],"also":["projector","70mm"]},
-  {"id":"werwulf-claw","name":"Werwulf claw bucket","chain":"All chains","store":"Regal Lynbrook","sale":"2026-12-18","retail":62.95,"price_src":"Regal online price",
+   "q":"imax projector popcorn bucket dune","must":["imax","dune"],"also":["projector","70mm"]},
+  {"id":"werwulf-claw","name":"Werwulf claw bucket","chain":"All chains","store":"AMC Fantasy 5","sale":"2026-12-18","retail":59.99,"price_src":"AMC list price",
    "q":"werwulf popcorn bucket","must":["werwulf"],"also":["claw","paw","bucket","popcorn"]},
   {"id":"godzilla","name":"Godzilla Minus Zero giant figure bucket","chain":"AMC / Regal","store":"Regal Lynbrook","sale":"2026-11-06","retail":98.99,"price_src":"Regal list price",
-   "q":"godzilla minus zero popcorn bucket","must":["godzilla"],"also":["giant","3d","19"],"exclude":["ghidorah","tin"]},
-  {"id":"hg-tin","name":"Hunger Games: book tin","chain":"Regal","store":"Regal Lynbrook","sale":"2026-11-18","retail":30,"price_src":"estimate",
-   "q":"hunger games sunrise reaping popcorn","must":["hunger"],"also":["tin","bucket","book"]},
+   "q":"godzilla minus zero popcorn bucket","must":["godzilla"],"also":["giant","3d","19"],"exclude":["ghidorah","tin","minus color","black and white","black & white","b&w","monochrome","zero/c"]},
+  {"id":"hg-tin","name":"Hunger Games: book tin","chain":"Regal","store":"Regal Lynbrook","sale":"2026-11-18","retail":22.95,"price_src":"Regal list price",
+   "q":"hunger games sunrise reaping popcorn","must":["hunger"],"also":["tin","bucket","book"],
+   "exclude":["songbird","songbirds","mockingjay","blanket"]},
 ]
 KEEP_DAYS = 21   # after this many days on sale, a bucket is dropped once it stops being a profitable flip
-GLOBAL_EXCLUDE = ["poster","sticker","pin ","keychain","magnet","lot of","full set","print","shirt","card","replacement lid","lid only","3d print","stl","decal","photo"]
-TRENDS = ["dune popcorn bucket","doomsday popcorn bucket","godzilla popcorn bucket","werwulf popcorn bucket","imax popcorn bucket"]
+SKIP_RUNS = 2    # ...and only after this many runs in a row with real eBay data said "skip"
+BUY_AT, MAYBE_AT = 30, 15   # profit thresholds for Buy / Maybe (index.html and tools.html use the same)
+NO_SHIP_DEFAULT = 12        # shipping estimate when no listing shows one (the pages use the same)
+# Matched as whole words, so "led" would not hit "sealed". Bundles and cups would skew the bucket's price.
+GLOBAL_EXCLUDE = ["poster","posters","sticker","stickers","pin","pins","keychain","magnet","lot","lots","lot of","full set","set of",
+    "print","prints","shirt","card","cards","replacement lid","lid only","3d print","stl","decal","photo",
+    "cup","cups","tumbler","tumblers","combo","bundle","bundles","& cup","with cup","topper"]
 DISCOVER_Q = "popcorn bucket 2026"
 
 searches_used = 0
@@ -100,11 +109,15 @@ def ebay_key_hint():
         return "EBAY_CLIENT_SECRET doesn't look like a Production Cert ID (it should start with PRD-). Make sure you copied the Cert ID, not the Dev ID."
     return "The keys are the right shape, so the Production keyset may not be switched on yet: finish the Marketplace Account Deletion step (choose the exemption) on developer.ebay.com, then try again."
 
+# Buyer location for shipping costs: without it eBay leaves calculated shipping out of search results.
+SHIP_ZIP = os.environ.get("SHIP_ZIP", "").strip() or "11557"
+
 def ebay_get(path, params=None):
     global ebay_calls
     url = EBAY_API + path + ("?" + urllib.parse.urlencode(params) if params else "")
     req = urllib.request.Request(url, headers={"Authorization":"Bearer "+ebay_token(),
-        "X-EBAY-C-MARKETPLACE-ID":"EBAY_US", "Accept":"application/json"})
+        "X-EBAY-C-MARKETPLACE-ID":"EBAY_US", "Accept":"application/json",
+        "X-EBAY-C-ENDUSERCTX":"contextualLocation=" + urllib.parse.quote(f"country=US,zip={SHIP_ZIP}")})
     ebay_calls += 1
     with urllib.request.urlopen(req, timeout=30, context=CTX) as r:
         return json.loads(r.read().decode())
@@ -226,12 +239,20 @@ def price_of(x):
     if "from" in p: return p["from"].get("extracted")
     return None
 
+_WRE = {}
+def has(t, w):
+    """Whole-word (or whole-phrase) match, so 'led' doesn't match 'sealed' and 'tin' doesn't match 'printing'."""
+    r = _WRE.get(w)
+    if r is None:
+        r = _WRE[w] = re.compile(r"(?<![a-z0-9])" + re.escape(w) + r"(?![a-z0-9])")
+    return bool(r.search(t))
+
 def relevant(item, title):
     t = title.lower()
-    if any(w in t for w in GLOBAL_EXCLUDE + item.get("exclude", [])): return False
-    if "popcorn" not in t and "bucket" not in t and "tin" not in t: return False
-    if not all(w in t for w in item["must"]): return False
-    if item.get("also") and not any(w in t for w in item["also"]): return False
+    if any(has(t, w) for w in GLOBAL_EXCLUDE + item.get("exclude", [])): return False
+    if not any(has(t, w) for w in ("popcorn", "bucket", "buckets", "tin")): return False
+    if not all(has(t, w) for w in item["must"]): return False
+    if item.get("also") and not any(has(t, w) for w in item["also"]): return False
     return True
 
 def analyze(item, data):
@@ -256,7 +277,7 @@ def analyze(item, data):
     bids = sum(r["bids"] if isinstance(r["bids"], int) else 0 for r in rows)
     sold_avg = round(sum(r["price"]*r["sold"] for r in rows)/units, 2) if units else None
     med_ask = round(statistics.median(asks), 2) if asks else None
-    med_ship = statistics.median([r["ship"] for r in rows]) if rows else 10
+    med_ship = statistics.median([r["ship"] for r in rows]) if rows else NO_SHIP_DEFAULT
     # what you can realistically get: proven sold price if enough sales, else a discount off asking
     if units >= 3:
         est, basis, conf = sold_avg, f"{units} sold at an average of ${sold_avg:.0f}", "high" if units >= 10 else "medium"
@@ -274,8 +295,9 @@ def analyze(item, data):
     demand = math.log1p(units + watchers/5 + bids/2)
     weight = {"high":1.0,"medium":0.8,"low":0.5,"none":0}[conf]
     score = round((profit or 0) * weight * (0.5 + demand), 1)
-    verdict = ("buy" if profit and profit >= 30 and conf != "low" else
-               "maybe" if profit and profit >= 15 else "skip")
+    verdict = ("nodata" if est is None else
+               "buy" if profit >= BUY_AT and conf != "low" else
+               "maybe" if profit >= MAYBE_AT else "skip")
     top = sorted(rows, key=lambda r:(r["sold"], r["watchers"]), reverse=True)[:5]
     # photo of the bucket: from the best-selling matching listing that has one
     pic = next((r for r in sorted(rows, key=lambda r:(r["sold"], r["watchers"]), reverse=True) if r.get("img")), None)
@@ -289,25 +311,6 @@ def analyze(item, data):
         "market":[{k:r.get(k) for k in ("title","price","ship","sold","bids","format","link","img")}
                   for r in sorted(rows, key=lambda r:r["price"]+r["ship"])[:40]],
         "ebay":"https://www.ebay.com/sch/i.html?_nkw="+urllib.parse.quote_plus(item["q"])+"&LH_Sold=1&LH_Complete=1"}
-
-def trends():
-    global searches_used
-    if not KEY and USE_EBAY_API:
-        return []   # no SerpApi key on this machine
-    try:
-        d = mcp_search({"engine":"google_trends","q":",".join(TRENDS),"date":"today 3-m","data_type":"TIMESERIES"})
-        if not KEY: searches_used += 1
-    except Exception as e:  # includes QuotaError: trends are nice to have, never worth failing the run
-        print("  trends skipped:", e, file=sys.stderr); return []
-    tl = d.get("interest_over_time", {}).get("timeline_data", [])
-    out = []
-    for i, q in enumerate(TRENDS):
-        s = [ (pt["values"][i].get("extracted_value") or 0) for pt in tl if len(pt.get("values",[]))>i ]
-        last7, prev7 = s[-7:], s[-14:-7]
-        cur = round(sum(last7)/max(len(last7),1),1)
-        prev = sum(prev7)/max(len(prev7),1)
-        out.append({"q":q,"current":cur,"change_pct":round((cur-prev)/prev*100) if prev else None,"series":s[-45:]})
-    return out
 
 NEWS_Q = "popcorn bucket"
 
@@ -341,26 +344,39 @@ def discover(data):
     for x in (data or {}).get("organic_results", []):
         t = (x.get("title") or "")
         p = price_of(x)
-        if not p or any(w in t.lower() for w in GLOBAL_EXCLUDE) or "popcorn" not in t.lower(): continue
+        if not p or any(has(t.lower(), w) for w in GLOBAL_EXCLUDE) or "popcorn" not in t.lower(): continue
         rows.append({"title":t[:110],"price":p,"sold":x.get("extracted_quantity_sold") or 0,
                      "watchers":x.get("extracted_watchers") or 0,"link":x.get("link")})
     rows.sort(key=lambda r:(r["sold"]*3 + r["watchers"]), reverse=True)
     return [r for r in rows if r["sold"] or r["watchers"]][:10]
 
+def listed_ids(out_path):
+    """Buckets you have a live or draft eBay listing for (sell.json): never phase these out."""
+    try: sell = json.load(open(os.path.join(os.path.dirname(os.path.abspath(out_path)), "sell.json")))
+    except Exception: return set()
+    return {v.get("sku", k)[3:] for k, v in (sell.get("items") or {}).items()
+            if v.get("status") in ("live", "draft") and str(v.get("sku", k)).startswith("bw-")}
+
+def skip_streak(item):
+    """How many runs in a row with real eBay data said skip (older data.json files have no counter)."""
+    if item.get("verdict") != "skip" or item.get("confidence") == "none": return 0
+    return item.get("skip_runs", 0)
+
 def active_items(out_path):
-    """Drop buckets that have been on sale KEEP_DAYS+ days and were not worth flipping last run."""
+    """Drop buckets on sale KEEP_DAYS+ days that the last SKIP_RUNS real checks said aren't worth flipping."""
     try: prev_data = json.load(open(out_path))
     except Exception: prev_data = {}
     prev = {i["id"]: i for i in prev_data.get("items", [])}
-    already = {r["id"]: r for r in prev_data.get("retired", [])}
+    listed = listed_ids(out_path)
+    already = {r["id"]: r for r in prev_data.get("retired", []) if r["id"] not in listed}
     today = datetime.now(timezone.utc).date()
     keep, retired = [], []
     for it in ITEMS:
         age = (today - datetime.fromisoformat(it["sale"]).date()).days
         last = prev.get(it["id"], {})
-        if it["id"] in already:          # once phased out, it stays out
+        if it["id"] in already:          # once phased out, it stays out (unless you list it on eBay)
             retired.append(already[it["id"]])
-        elif age > KEEP_DAYS and last.get("verdict") == "skip":
+        elif age > KEEP_DAYS and it["id"] not in listed and skip_streak(last) >= SKIP_RUNS:
             retired.append({"id":it["id"], "name":it["name"],
                 "reason":f"on sale {age} days and last check put profit at ${last.get('profit') or 0:.0f}"})
         else:
@@ -421,13 +437,23 @@ def main(out_path):
 
 def finish(out_path, results, retired=()):
     got = sum(1 for it in ITEMS if results.get(it["id"]))
-    if got < max(1, len(ITEMS)//2):
+    if ITEMS and got < max(1, len(ITEMS)//2):
         print(f"::error::Only {got} of {len(ITEMS)} eBay searches came back. Keeping the last good data.", file=sys.stderr)
         sys.exit(3)
-    items = [analyze(it, results.get(it["id"])) for it in ITEMS]
-    items.sort(key=lambda r: r["score"], reverse=True)
     try: prev = json.load(open(out_path))
     except Exception: prev = {}
+    prev_items = {i["id"]: i for i in prev.get("items", [])}
+    items = []
+    for it in ITEMS:
+        old = prev_items.get(it["id"])
+        if results.get(it["id"]) is None and old:
+            # this bucket's search failed: keep last run's numbers rather than calling it a skip
+            items.append({**old, "stale": True})
+            continue
+        row = analyze(it, results.get(it["id"]))
+        row["skip_runs"] = skip_streak(old or {}) + 1 if row["verdict"] == "skip" and row["confidence"] != "none" else 0
+        items.append(row)
+    items.sort(key=lambda r: r["score"], reverse=True)
     prev_news, news_at = prev.get("news", []), prev.get("news_at")
     fresh = news_at and (datetime.now(timezone.utc) - datetime.fromisoformat(news_at)).total_seconds() < 12*3600
     if fresh and prev_news:
@@ -439,7 +465,9 @@ def finish(out_path, results, retired=()):
             "source":"eBay API" if USE_EBAY_API else "SerpApi",
             "searches_used":searches_used,"ebay_calls":ebay_calls,"fee_pct":EBAY_FEE,
             "items":items,"retired":list(retired),"hot":discover(results.get("discover")),"news":nw,"news_at":news_at}
-    json.dump(data, open(out_path,"w"), indent=1)
+    tmp = out_path + ".tmp"
+    with open(tmp, "w") as f: json.dump(data, f, indent=1)
+    os.replace(tmp, out_path)   # never leave a half-written data.json
     print("Wrote", out_path, "| SerpApi searches:", searches_used, "| eBay API calls:", ebay_calls, file=sys.stderr)
 
 if __name__ == "__main__":
