@@ -426,13 +426,19 @@ def finish(out_path, results, retired=()):
         sys.exit(3)
     items = [analyze(it, results.get(it["id"])) for it in ITEMS]
     items.sort(key=lambda r: r["score"], reverse=True)
-    try: prev_news = json.load(open(out_path)).get("news", [])
-    except Exception: prev_news = []
-    nw = news(prev_news)
+    try: prev = json.load(open(out_path))
+    except Exception: prev = {}
+    prev_news, news_at = prev.get("news", []), prev.get("news_at")
+    fresh = news_at and (datetime.now(timezone.utc) - datetime.fromisoformat(news_at)).total_seconds() < 12*3600
+    if fresh and prev_news:
+        nw = prev_news           # headlines at most every 12 hours: saves SerpApi searches when the page refreshes often
+    else:
+        nw = news(prev_news)
+        if nw is not prev_news: news_at = datetime.now(timezone.utc).isoformat(timespec="minutes")
     data = {"updated":datetime.now(timezone.utc).isoformat(timespec="minutes"),
             "source":"eBay API" if USE_EBAY_API else "SerpApi",
             "searches_used":searches_used,"ebay_calls":ebay_calls,"fee_pct":EBAY_FEE,
-            "items":items,"retired":list(retired),"hot":discover(results.get("discover")),"news":nw}
+            "items":items,"retired":list(retired),"hot":discover(results.get("discover")),"news":nw,"news_at":news_at}
     json.dump(data, open(out_path,"w"), indent=1)
     print("Wrote", out_path, "| SerpApi searches:", searches_used, "| eBay API calls:", ebay_calls, file=sys.stderr)
 

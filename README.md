@@ -4,8 +4,8 @@ Live page: https://yaakov-ai-99.github.io/bucket-watch/
 
 - `index.html` – the main page: what to do now, buckets in theaters (price with tax, online stock, eBay sale price, profit), what's coming up, past resale results and tips.
 - `tools.html` – Selling tools: profit per bucket with "I paid" editing, bucket news, Sell on eBay, and every live eBay listing.
-- `movies.json` – the facts: movies, buckets, store prices, online stock, store links, watch list. A daily Claude check updates it.
-- `tracker.py` – eBay prices (free eBay API) and bucket news headlines (1 SerpApi search); writes `data.json`. Runs when you tap Refresh.
+- `movies.json` – the facts: movies, buckets, store prices, online stock, store links, watch list. A scheduled Claude check updates it 3 times a day (5:23 AM, 1:23 PM, 7:23 PM New York time).
+- `tracker.py` – eBay prices (free eBay API) and bucket news headlines (1 SerpApi search); writes `data.json`. Runs when you tap Refresh, and by itself when you open the page and prices are over 4 hours old (headlines at most every 12 hours).
 - `paid.json` – what you actually paid per bucket (set on the Selling tools page).
 
 ## One-time setup

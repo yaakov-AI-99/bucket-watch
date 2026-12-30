@@ -368,7 +368,16 @@ $("#key-box").addEventListener("submit", async e=>{
   else { setKey(""); setStatus("<b>That key didn't work.</b> It needs access to bucket-watch with Actions and Contents set to Read and write.", "wait"); }
 });
 $("#key-forget").addEventListener("click", ()=>{ setKey(""); setStatus("Saved key removed from this browser."); });
-document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && !busy) loadAll().then(showAge).catch(()=>{}); });
-loadAll().then(showAge).catch(()=>setStatus("Couldn't load the data. Tap Refresh to try again.", "wait"));
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && !busy) loadAll().then(()=>{ showAge(); autoRefresh(); }).catch(()=>{}); });
+// Opening the page starts a new price search by itself when prices are over 4 hours old (needs the saved key).
+const STALE_HOURS = 4;
+async function autoRefresh(){
+  if(busy || !getKey() || !D) return;
+  if((Date.now() - new Date(D.updated)) / 36e5 < STALE_HOURS) return;
+  busy = true; const b=$("#refresh-btn"); b.disabled=true;
+  try{ await newSearch(); }catch(e){}
+  b.disabled=false; busy=false;
+}
+loadAll().then(()=>{ showAge(); autoRefresh(); }).catch(()=>setStatus("Couldn't load the data. Tap Refresh to try again.", "wait"));
 </script>
 </body></html>
