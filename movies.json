@@ -76,6 +76,46 @@
    ]
   },
   {
+   "id": "jumanji3",
+   "title": "Jumanji: Open World",
+   "open": "2026-12-25",
+   "about": "A board-game tin at all three chains (cheapest at Cinemark online) plus a Regal light-up TV; AMC's tin is sold out online.",
+   "buckets": [
+    {
+     "chain": "Regal",
+     "name": "Board Game Popcorn Bucket (tin)",
+     "price": 58.99,
+     "stock": "in stock",
+     "note": "Limit 3 online; comes with a large popcorn in theaters.",
+     "url": "https://store.regmovies.com/products/jumanji-open-world-board-game-popcorn-bucket"
+    },
+    {
+     "chain": "Regal",
+     "name": "Light Up TV bucket (Regal only)",
+     "price": 54.99,
+     "stock": "in stock",
+     "note": "145 oz.",
+     "url": "https://store.regmovies.com/products/jumanji-open-world-light-up-tv-popcorn-bucket"
+    },
+    {
+     "chain": "AMC",
+     "name": "Board Game tin with magnetic pieces",
+     "price": 39.99,
+     "stock": "sold out",
+     "note": "Ask your theater.",
+     "url": "https://amctheatresshop.com/products/jumanji-open-world-board-game-tin-with-magnetic-game-pieces"
+    },
+    {
+     "chain": "Cinemark",
+     "name": "Board Game tin (online)",
+     "price": 39.95,
+     "stock": "in stock",
+     "note": "Online only for you; shipping extra. Not price-tracked.",
+     "url": "https://shop.cinemark.com/products/jumanji-open-world-board-game-popcorn-bucket"
+    }
+   ]
+  },
+  {
    "id": "angry3",
    "title": "The Angry Birds Movie 3",
    "open": "2026-12-23",
@@ -270,6 +310,10 @@
   {
    "name": "Haunted Attraction Network: Godzilla (Dec 27)",
    "url": "https://hauntedattractionnetwork.com/godzilla-minus-zero-popcorn-bucket/"
+  },
+  {
+   "name": "Haunted Attraction Network: Jumanji (Dec 28)",
+   "url": "https://hauntedattractionnetwork.com/jumanji-popcorn-bucket/"
   },
   {
    "name": "Attractions Magazine: Werwulf",
