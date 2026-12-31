@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "note": "Facts for the Bucket Watch page. Prices are store prices before tax. 'stock' is the chain's online store as of 'checked'. 'item' links a bucket to its eBay price tracking (tracker.py ITEMS id). 'prices' is your cost basis per tracked bucket: the cheapest way to buy it near Hewlett, NY. A 'prices' entry for a bucket whose movie is no longer listed can carry 'stock' (the chain's online store).",
  "prices": {
   "doom-statue": {
@@ -32,7 +32,8 @@
   },
   "godzilla": {
    "price": 98.99,
-   "src": "Regal price"
+   "src": "Regal price",
+   "stock": "sold out"
   },
   "hg-tin": {
    "price": 22.95,
@@ -45,15 +46,15 @@
    "id": "werwulf",
    "title": "Werwulf",
    "open": "2026-12-25",
-   "about": "One design at every chain: a furry, bloodied werewolf-paw bucket. Still in stock everywhere.",
+   "about": "One design at every chain: a furry, bloodied werewolf-paw bucket. Sold out at AMC online; Regal and Cinemark still have it.",
    "buckets": [
     {
      "chain": "AMC",
      "name": "Claw Collectible",
      "item": "werwulf-claw",
      "price": 59.99,
-     "stock": "in stock",
-     "note": "Comes with popcorn in theaters.",
+     "stock": "sold out",
+     "note": "Sold out online; ask your theater (comes with popcorn there).",
      "url": "https://amctheatresshop.com/products/werwulf-collectible-popcorn-bucket-claw"
     },
     {
@@ -249,31 +250,6 @@
      "url": "https://shop.cinemark.com/products/dune-part-three-popcorn-bucket-worm-wrap"
     }
    ]
-  },
-  {
-   "id": "godzilla",
-   "title": "Godzilla Minus Zero",
-   "open": "2026-11-06",
-   "about": "The giant figure bucket is sold out everywhere, so it's resale only. A black-and-white version (pre-orders closed Dec 21) ships March 30, 2027.",
-   "buckets": [
-    {
-     "chain": "Regal",
-     "name": "Giant 19.5\" Godzilla figure",
-     "item": "godzilla",
-     "price": 98.99,
-     "stock": "sold out",
-     "note": "Sold out at AMC, Regal and Cinemark; the store pages are gone.",
-     "url": "https://hauntedattractionnetwork.com/godzilla-minus-zero-popcorn-bucket/"
-    },
-    {
-     "chain": "Regal",
-     "name": "Black-and-white Minus Zero/C figure (online pre-order)",
-     "price": 99.99,
-     "stock": "sold out",
-     "note": "Pre-orders closed Dec 21 (same at AMC and Cinemark); ships March 30, 2027. Not price-tracked.",
-     "url": "https://store.regmovies.com/products/godzilla-minus-zero-popcorn-bucket-monster-figurine"
-    }
-   ]
   }
  ],
  "watch": [
@@ -356,10 +332,6 @@
   {
    "name": "Resell Calendar: Dune buckets",
    "url": "https://resellcalendar.com/news/news/dune-3-popcorn-bucket-guide-amc-regal-sandworm-imax/"
-  },
-  {
-   "name": "Haunted Attraction Network: Godzilla (Dec 27)",
-   "url": "https://hauntedattractionnetwork.com/godzilla-minus-zero-popcorn-bucket/"
   },
   {
    "name": "Haunted Attraction Network: Jumanji (Dec 28)",
