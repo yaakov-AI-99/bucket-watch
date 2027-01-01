@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "note": "Facts for the Bucket Watch page. Prices are store prices before tax. 'stock' is the chain's online store as of 'checked'. 'item' links a bucket to its eBay price tracking (tracker.py ITEMS id). 'prices' is your cost basis per tracked bucket: the cheapest way to buy it near Hewlett, NY. A 'prices' entry for a bucket whose movie is no longer listed can carry 'stock' (the chain's online store).",
  "prices": {
   "doom-statue": {
